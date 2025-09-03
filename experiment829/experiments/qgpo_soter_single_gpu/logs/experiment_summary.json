@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu! (when checking argument for argument mat1 in method wrapper_CUDA_addmm)",
+  "error_type": "RuntimeError",
+  "experiment_end_time": "2025-08-29T13:29:57.553505",
+  "total_epochs": 0
+}

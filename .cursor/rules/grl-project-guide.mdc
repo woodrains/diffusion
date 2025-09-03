@@ -1,0 +1,57 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# GRL-TensorTuring 项目指南
+
+## 项目概述
+本项目结合了RTL优化、EDA工具链和生成式强化学习，主要包含GenerativeRL库的集成和Verilog代码优化。
+
+## 核心目录结构
+- [GenerativeRL/](mdc:GenerativeRL) - 主要的生成式强化学习库
+  - [GenerativeRL/grl/](mdc:GenerativeRL/grl) - 核心库代码
+  - [GenerativeRL/grl_pipelines/](mdc:GenerativeRL/grl_pipelines) - 算法管道和配置
+  - [GenerativeRL/README.zh.md](mdc:GenerativeRL/README.zh.md) - 中文文档
+
+## 关键技术约束
+
+### GPU使用规范
+- **必须使用GPU4 (cuda:4)** 进行所有GPU计算任务
+- 所有模型加载、训练、推理都应指定 `device="cuda:4"`
+- GPU4几乎空闲，其他GPU有较高内存占用
+
+### EDA工具链集成
+- 已集成Yosys、ABC、OpenSTA三个EDA工具
+- 工作流程：RTL → Yosys(CMOS库)综合 → ABC优化 → OpenSTA(Nangate45库)分析
+- Nangate45工艺库在Yosys中有兼容性问题，需要分阶段使用不同库
+
+### 测试用例管理
+- 基线模型和三元微调对比使用20个verilog-eval测试用例
+- 测试用例保存在 `test_cases_for_comparison.json` 文件中
+- 包含Prob001_zero到Prob020_mt2015_eq2等标准测试
+
+## 开发约定
+
+### 语言和响应
+- **必须使用中文简体回复**
+- 技术术语可保留英文原文
+
+### 文件管理
+- 不要预设文件存放位置
+- 用户会在需要时自己指定文件保存位置
+- 避免强制规定文件必须保存在特定目录
+
+### 环境保护
+- 尽量避免改变服务器环境
+- 只在绝对必要时才安装或更新包
+- 优先使用现有已安装的包
+
+## 成本优化建议
+- DeepSeek API批量处理建议在UTC 16:30-00:30优惠时段进行
+- 可节省约50%成本（约$2.5 vs $5）
+
+## 性能注意事项
+- RTL优化过程中，复杂模块的EDA工具链处理可能较慢
+- 建议对复杂模块设置合理的超时时间
+- 可先进行局部优化再整体验证

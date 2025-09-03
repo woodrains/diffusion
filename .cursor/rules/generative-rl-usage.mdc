@@ -1,0 +1,65 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# GenerativeRL 库使用指南
+
+## 库概述
+[GenerativeRL](mdc:GenerativeRL) 是一个用于使用生成式模型（如扩散模型和流模型）解决强化学习问题的Python库。
+
+## 核心组件
+
+### 算法模块
+- [GenerativeRL/grl/algorithms/](mdc:GenerativeRL/grl/algorithms) - 核心算法实现
+  - QGPO (Q-guided Policy Optimization)
+  - IDQL (Implicit Diffusion Q-learning)
+  - SRPO (Score-based Reward-guided Policy Optimization)
+  - GMPO (Generative Model Policy Optimization)
+  - GMPG (Generative Model Policy Gradient)
+
+### 生成模型
+- [GenerativeRL/grl/generative_models/](mdc:GenerativeRL/grl/generative_models) - 生成模型实现
+  - 扩散模型 (Diffusion Models)
+  - 流模型 (Flow Models)
+  - 条件流匹配 (Conditional Flow Matching)
+
+### 数据集和环境
+- [GenerativeRL/grl/datasets/](mdc:GenerativeRL/grl/datasets) - 数据集处理
+- [GenerativeRL/grl/agents/](mdc:GenerativeRL/grl/agents) - 智能体实现
+
+## 安装和使用
+
+### 安装方式
+```bash
+cd GenerativeRL
+pip install -e .
+```
+
+### 基础用法示例
+```python
+from grl.algorithms.qgpo import QGPOAlgorithm
+from grl.datasets import QGPOCustomizedTensorDictDataset
+from grl_pipelines.diffusion_model.configurations.lunarlander_continuous_qgpo import config
+
+# 创建算法实例
+qgpo = QGPOAlgorithm(config, dataset=dataset)
+qgpo.train()
+
+# 部署智能体
+agent = qgpo.deploy()
+```
+
+## 配置和管道
+- [GenerativeRL/grl_pipelines/](mdc:GenerativeRL/grl_pipelines) - 预配置的训练管道
+- 包含各种环境的配置文件
+- 支持自定义配置和超参数调优
+
+## GPU使用注意
+- 所有GPU相关操作必须指定 `device="cuda:4"`
+- 确保模型加载和训练过程使用正确的GPU设备
+
+## 日志和监控
+- 默认使用WandB进行日志记录
+- 可通过 `wandb offline` 禁用在线日志
+- 建议保留日志记录以跟踪训练进度

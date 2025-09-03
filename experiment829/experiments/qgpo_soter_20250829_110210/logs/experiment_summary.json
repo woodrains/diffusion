@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "'EasyDict' object has no attribute 'device'",
+  "error_type": "AttributeError",
+  "experiment_end_time": "2025-08-29T11:02:10.975415",
+  "total_epochs": 0
+}

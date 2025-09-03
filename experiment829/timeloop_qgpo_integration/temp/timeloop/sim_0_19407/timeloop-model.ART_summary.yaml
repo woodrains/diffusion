@@ -1,0 +1,21 @@
+ART_summary:
+    version: '0.4'
+    table_summary:
+      - name: System.Chip.PE[0..15].InputBuffer
+        area: 49286.0
+        primitive_estimations: Aladdin_table
+      - name: System.Chip.PE[0..15].WeightBuffer
+        area: 232966.0
+        primitive_estimations: Aladdin_table
+      - name: System.Chip.PE[0..15].AccumulationBuffer
+        area: 16806.0
+        primitive_estimations: Aladdin_table
+      - name: System.Chip.PE[0..15].MACC[0..63]
+        area: 1.0
+        primitive_estimations: dummy
+      - name: System.Chip.GlobalBuffer
+        area: 347932.0
+        primitive_estimations: CactiSRAM
+      - name: System.DRAM
+        area: 1.0
+        primitive_estimations: dummy

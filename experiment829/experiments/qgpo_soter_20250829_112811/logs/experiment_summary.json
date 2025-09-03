@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "Subtraction, the `-` operator, with a bool tensor is not supported. If you are trying to invert a mask, use the `~` or `logical_not()` operator instead.",
+  "error_type": "RuntimeError",
+  "experiment_end_time": "2025-08-29T11:28:12.983371",
+  "total_epochs": 0
+}

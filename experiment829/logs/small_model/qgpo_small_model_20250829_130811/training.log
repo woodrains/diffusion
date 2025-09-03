@@ -1,0 +1,110 @@
+W0829 13:08:26.321638 140679646938944 torch/distributed/run.py:779] 
+W0829 13:08:26.321638 140679646938944 torch/distributed/run.py:779] *****************************************
+W0829 13:08:26.321638 140679646938944 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0829 13:08:26.321638 140679646938944 torch/distributed/run.py:779] *****************************************
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:23: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(TreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:24: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(FastTreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:23: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(TreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:24: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(FastTreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:23: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(TreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:24: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(FastTreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:23: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(TreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:24: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(FastTreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:23: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(TreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:24: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(FastTreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:23: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(TreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:24: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(FastTreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:23: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(TreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:24: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(FastTreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:23: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(TreeValue)
+/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/treevalue/tree/integration/torch.py:24: FutureWarning: `torch.utils._pytree._register_pytree_node` is deprecated. Please use `torch.utils._pytree.register_pytree_node` instead.
+  register_for_torch(FastTreeValue)
+Traceback (most recent call last):
+  File "train_small_model.py", line 32, in <module>
+    from utils.metrics_tracker import MetricsTracker
+ModuleNotFoundError: No module named 'utils.metrics_tracker'
+Traceback (most recent call last):
+  File "train_small_model.py", line 32, in <module>
+    from utils.metrics_tracker import MetricsTracker
+ModuleNotFoundError: No module named 'utils.metrics_tracker'
+Traceback (most recent call last):
+  File "train_small_model.py", line 32, in <module>
+    from utils.metrics_tracker import MetricsTracker
+ModuleNotFoundError: No module named 'utils.metrics_tracker'
+Traceback (most recent call last):
+  File "train_small_model.py", line 32, in <module>
+    from utils.metrics_tracker import MetricsTracker
+ModuleNotFoundError: No module named 'utils.metrics_tracker'
+Traceback (most recent call last):
+  File "train_small_model.py", line 32, in <module>
+    from utils.metrics_tracker import MetricsTracker
+ModuleNotFoundError: No module named 'utils.metrics_tracker'
+Traceback (most recent call last):
+  File "train_small_model.py", line 32, in <module>
+    from utils.metrics_tracker import MetricsTracker
+ModuleNotFoundError: No module named 'utils.metrics_tracker'
+Traceback (most recent call last):
+  File "train_small_model.py", line 32, in <module>
+    from utils.metrics_tracker import MetricsTracker
+ModuleNotFoundError: No module named 'utils.metrics_tracker'
+Traceback (most recent call last):
+  File "train_small_model.py", line 32, in <module>
+    from utils.metrics_tracker import MetricsTracker
+ModuleNotFoundError: No module named 'utils.metrics_tracker'
+W0829 13:08:34.337777 140679646938944 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3829676 closing signal SIGTERM
+W0829 13:08:34.338178 140679646938944 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3829677 closing signal SIGTERM
+W0829 13:08:34.338280 140679646938944 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3829678 closing signal SIGTERM
+W0829 13:08:34.338354 140679646938944 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3829679 closing signal SIGTERM
+W0829 13:08:34.338423 140679646938944 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3829680 closing signal SIGTERM
+W0829 13:08:34.338732 140679646938944 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3829681 closing signal SIGTERM
+E0829 13:08:34.570191 140679646938944 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 6 (pid: 3829682) of binary: /root/miniconda3/envs/rtl_pilot/bin/python
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/rtl_pilot/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 348, in wrapper
+    return f(*args, **kwargs)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/launcher/api.py", line 133, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train_small_model.py FAILED
+------------------------------------------------------------
+Failures:
+[1]:
+  time      : 2025-08-29_13:08:34
+  host      : aae9b130f54b
+  rank      : 7 (local_rank: 7)
+  exitcode  : 1 (pid: 3829683)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-08-29_13:08:34
+  host      : aae9b130f54b
+  rank      : 6 (local_rank: 6)
+  exitcode  : 1 (pid: 3829682)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

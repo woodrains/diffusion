@@ -1,0 +1,55 @@
+mapping:
+- target: PsumRegFile
+  type: temporal
+  factors: H=1 R=1 S=1 P=1 Q=1 C=1 K=8 N=1
+  permutation: HRSPQCKN
+- target: WeightRegFile
+  type: temporal
+  factors: H=1 R=3 S=3 P=1 Q=1 C=16 K=1 N=1
+  permutation: HRSPQCKN
+- target: InputRegFile
+  type: temporal
+  factors: H=1 R=1 S=1 P=8 Q=8 C=1 K=1 N=1
+  permutation: HRSPQCKN
+- target: GlobalBuffer
+  type: temporal
+  factors: H=1 R=1 S=1 P=2 Q=2 C=4 K=2 N=1
+  permutation: HRSPQCKN
+- target: DRAM
+  type: temporal
+  factors: H=1 R=1 S=1 P=1 Q=1 C=1 K=1 N=1
+  permutation: HRSPQCKN
+- target: PsumRegFile
+  type: datatype
+  keep:
+  - Outputs
+  bypass:
+  - Weights
+  - Inputs
+- target: WeightRegFile
+  type: datatype
+  keep:
+  - Weights
+  bypass:
+  - Inputs
+  - Outputs
+- target: InputRegFile
+  type: datatype
+  keep:
+  - Inputs
+  bypass:
+  - Weights
+  - Outputs
+- target: GlobalBuffer
+  type: datatype
+  keep:
+  - Inputs
+  - Outputs
+  bypass:
+  - Weights
+- target: DRAM
+  type: datatype
+  keep:
+  - Inputs
+  - Outputs
+  - Weights

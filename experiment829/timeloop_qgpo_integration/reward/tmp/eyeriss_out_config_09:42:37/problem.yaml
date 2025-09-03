@@ -1,0 +1,30 @@
+problem:
+  data-spaces:
+  - name: Weights
+    projection:
+    - - - C
+    - - - K
+    - - - R
+    - - - S
+  - name: Inputs
+    projection:
+    - - - N
+    - - - C
+    - - - P
+    - - - Q
+  - name: Outputs
+    projection:
+    - - - N
+    - - - K
+    - - - P
+    - - - Q
+  shape:
+    dimensions:
+    - N: 1
+    - K: 64
+    - C: 64
+    - P: 56
+    - Q: 56
+    - R: 3
+    - S: 3
+    name: CNN-Layer

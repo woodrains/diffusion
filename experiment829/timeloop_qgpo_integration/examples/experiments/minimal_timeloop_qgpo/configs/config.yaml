@@ -1,0 +1,579 @@
+!!python/object/new:easydict.EasyDict
+dictitems:
+  base: &id038 !!python/object/new:easydict.EasyDict
+    dictitems:
+      device: cuda
+      experiment_name: deepbench_minimal
+      project_name: timeloop-qgpo-minimal
+      save_dir: ./experiments/minimal_timeloop_qgpo
+      use_wandb: false
+    state:
+      device: cuda
+      experiment_name: deepbench_minimal
+      project_name: timeloop-qgpo-minimal
+      save_dir: ./experiments/minimal_timeloop_qgpo
+      use_wandb: false
+  cache: &id039 !!python/object/new:easydict.EasyDict
+    dictitems:
+      dir: ./cache/minimal
+      enabled: true
+      max_size: 500
+      max_size_mb: 100
+      persistent: true
+    state:
+      dir: ./cache/minimal
+      enabled: true
+      max_size: 500
+      max_size_mb: 100
+      persistent: true
+  dataset: &id040 !!python/object/new:easydict.EasyDict
+    dictitems:
+      batch_size: 8
+      benchmarks_path: /root/Soter/Benchmarks
+      cache_processed: true
+      data_filtering: &id004 !!python/object/new:easydict.EasyDict
+        dictitems:
+          compatible_accelerators: &id001
+          - Simba
+          enable_filtering: true
+          exclude_complex_workloads: true
+          max_files_per_workload: 10
+          max_problem_size: 1024
+          preferred_workloads: &id002
+          - deepbench_workload
+        state:
+          compatible_accelerators: *id001
+          enable_filtering: true
+          exclude_complex_workloads: true
+          max_files_per_workload: 10
+          max_problem_size: 1024
+          preferred_workloads: *id002
+      dimension_alignment: &id005 !!python/object/new:easydict.EasyDict
+        dictitems:
+          target_dims: &id003
+          - N
+          - C
+          - H
+          - W
+          - K
+          - R
+          - S
+        state:
+          target_dims: *id003
+      dimension_order: &id006
+      - N
+      - C
+      - H
+      - W
+      - K
+      - R
+      - S
+      normalization: &id007 !!python/object/new:easydict.EasyDict
+        dictitems:
+          method: standard
+          save_stats: true
+          stats_file: ./experiments/minimal_timeloop_qgpo/normalization_stats.pkl
+        state:
+          method: standard
+          save_stats: true
+          stats_file: ./experiments/minimal_timeloop_qgpo/normalization_stats.pkl
+      normalize: true
+      num_workers: 1
+      preprocessing: &id008 !!python/object/new:easydict.EasyDict
+        dictitems:
+          align_dimensions: true
+          normalize: true
+        state:
+          align_dimensions: true
+          normalize: true
+      soter_path: /root/Soter
+      soter_v4_path: /root/Soter
+      spatial_accelerators_path: /root/Soter/SpatialAccelerators
+      tensor_computations_path: /root/Soter/Benchmarks
+      train_ratio: 0.8
+      workload_name: deepbench_workload
+      workload_types: &id009
+      - deepbench_workload
+      - bertlarge_workload
+    state:
+      batch_size: 8
+      benchmarks_path: /root/Soter/Benchmarks
+      cache_processed: true
+      data_filtering: *id004
+      dimension_alignment: *id005
+      dimension_order: *id006
+      normalization: *id007
+      normalize: true
+      num_workers: 1
+      preprocessing: *id008
+      soter_path: /root/Soter
+      soter_v4_path: /root/Soter
+      spatial_accelerators_path: /root/Soter/SpatialAccelerators
+      tensor_computations_path: /root/Soter/Benchmarks
+      train_ratio: 0.8
+      workload_name: deepbench_workload
+      workload_types: *id009
+  env: &id041 !!python/object/new:easydict.EasyDict
+    dictitems:
+      action_space: &id017 !!python/object/new:easydict.EasyDict
+        dictitems:
+          action_bounds: &id012 !!python/object/new:easydict.EasyDict
+            dictitems:
+              high: &id010
+              - 16
+              - 16
+              - 64
+              - 64
+              - 64
+              - 64
+              - 64
+              - 64
+              low: &id011
+              - 1
+              - 1
+              - 1
+              - 1
+              - 1
+              - 1
+              - 1
+              - 1
+            state:
+              high: *id010
+              low: *id011
+          action_dim: 336
+          bounds: &id013
+          - -1.0
+          - 1.0
+          dim: 16
+          type: continuous
+        state:
+          action_bounds: *id012
+          action_dim: 336
+          bounds: *id013
+          dim: 16
+          type: continuous
+      constraints: &id018 !!python/object/new:easydict.EasyDict
+        dictitems:
+          compute_limit: 1000000000.0
+          memory_limit: 1000000.0
+        state:
+          compute_limit: 1000000000.0
+          memory_limit: 1000000.0
+      max_episode_length: 100
+      reward_function: null
+      state_space: &id019 !!python/object/new:easydict.EasyDict
+        dictitems:
+          dim: 32
+          dimension_size: 7
+          max_prime_factors: 10
+          num_buffer_levels: 6
+          state_bounds: &id016 !!python/object/new:easydict.EasyDict
+            dictitems:
+              high: &id014
+              - 64
+              - 512
+              - 224
+              - 224
+              - 512
+              - 7
+              - 7
+              low: &id015
+              - 1
+              - 1
+              - 1
+              - 1
+              - 1
+              - 1
+              - 1
+            state:
+              high: *id014
+              low: *id015
+          state_dim: 7
+          steps_per_level: 8
+          type: continuous
+        state:
+          dim: 32
+          dimension_size: 7
+          max_prime_factors: 10
+          num_buffer_levels: 6
+          state_bounds: *id016
+          state_dim: 7
+          steps_per_level: 8
+          type: continuous
+    state:
+      action_space: *id017
+      constraints: *id018
+      max_episode_length: 100
+      reward_function: null
+      state_space: *id019
+  environment: &id042 !!python/object/new:easydict.EasyDict
+    dictitems:
+      action_space: &id021 !!python/object/new:easydict.EasyDict
+        dictitems:
+          action_dim_per_step: 17
+          bounds: &id020
+          - -1.0
+          - 1.0
+          dim: 16
+          num_buffer_levels: 3
+          num_primes: 8
+          steps_per_level: 4
+          type: continuous
+        state:
+          action_dim_per_step: 17
+          bounds: *id020
+          dim: 16
+          num_buffer_levels: 3
+          num_primes: 8
+          steps_per_level: 4
+          type: continuous
+      constraints: &id022 !!python/object/new:easydict.EasyDict
+        dictitems:
+          compute_limit: 1000000000.0
+          max_spatial_tile: 64
+          max_tile_size: 1024
+          memory_limit: 1000000.0
+        state:
+          compute_limit: 1000000000.0
+          max_spatial_tile: 64
+          max_tile_size: 1024
+          memory_limit: 1000000.0
+      state_space: &id023 !!python/object/new:easydict.EasyDict
+        dictitems:
+          dim: 32
+          type: continuous
+        state:
+          dim: 32
+          type: continuous
+    state:
+      action_space: *id021
+      constraints: *id022
+      state_space: *id023
+  experiment: &id043 !!python/object/new:easydict.EasyDict
+    dictitems:
+      checkpoint_interval: 100
+      eval_interval: 1
+      experiment_name: deepbench_minimal
+      log_level: INFO
+      name: minimal_timeloop_qgpo
+      output_dir: ./experiments/minimal_timeloop_qgpo
+      project_name: timeloop-qgpo-minimal
+      save_checkpoints: true
+      save_interval: 2
+      use_wandb: false
+    state:
+      checkpoint_interval: 100
+      eval_interval: 1
+      experiment_name: deepbench_minimal
+      log_level: INFO
+      name: minimal_timeloop_qgpo
+      output_dir: ./experiments/minimal_timeloop_qgpo
+      project_name: timeloop-qgpo-minimal
+      save_checkpoints: true
+      save_interval: 2
+      use_wandb: false
+  logging: &id044 !!python/object/new:easydict.EasyDict
+    dictitems:
+      level: INFO
+      log_dir: ./logs
+      log_interval: 10
+      log_level: INFO
+      save_logs: true
+      use_wandb: false
+    state:
+      level: INFO
+      log_dir: ./logs
+      log_interval: 10
+      log_level: INFO
+      save_logs: true
+      use_wandb: false
+  monitoring: &id045 !!python/object/new:easydict.EasyDict
+    dictitems:
+      enabled: true
+    state:
+      enabled: true
+  parallel: &id046 !!python/object/new:easydict.EasyDict
+    dictitems:
+      enabled: true
+      num_workers: 2
+      use_processes: false
+    state:
+      enabled: true
+      num_workers: 2
+      use_processes: false
+  project: &id047 !!python/object/new:easydict.EasyDict
+    dictitems:
+      description: Minimal example for Timeloop-QGPO integration
+      name: timeloop_qgpo_minimal
+    state:
+      description: Minimal example for Timeloop-QGPO integration
+      name: timeloop_qgpo_minimal
+  qgpo: &id048 !!python/object/new:easydict.EasyDict
+    dictitems:
+      diffusion_model: &id026 !!python/object/new:easydict.EasyDict
+        dictitems:
+          hidden_dim: 128
+          num_heads: 4
+          num_layers: 2
+          time_embed_dim: 64
+          type: DiT
+        state:
+          hidden_dim: 128
+          num_heads: 4
+          num_layers: 2
+          time_embed_dim: 64
+          type: DiT
+      diffusion_policy: &id027 !!python/object/new:easydict.EasyDict
+        dictitems:
+          activation: relu
+          backbone: unet
+          beta_end: 0.02
+          beta_schedule: linear
+          beta_start: 0.0001
+          dropout: 0.1
+          guidance_scale: 1.0
+          hidden_dim: 128
+          num_heads: 4
+          num_layers: 2
+          num_sample_steps: 20
+          num_timesteps: 50
+          temperature: 1.0
+        state:
+          activation: relu
+          backbone: unet
+          beta_end: 0.02
+          beta_schedule: linear
+          beta_start: 0.0001
+          dropout: 0.1
+          guidance_scale: 1.0
+          hidden_dim: 128
+          num_heads: 4
+          num_layers: 2
+          num_sample_steps: 20
+          num_timesteps: 50
+          temperature: 1.0
+      policy: &id028 !!python/object/new:easydict.EasyDict
+        dictitems:
+          action_dim: 336
+          activation: relu
+          beta_end: 0.02
+          beta_schedule: linear
+          beta_start: 0.0001
+          dropout: 0.1
+          guidance_scale: 1.0
+          hidden_dim: 128
+          hidden_dims: &id024
+          - 128
+          - 128
+          num_heads: 4
+          num_layers: 2
+          num_sample_steps: 20
+          num_timesteps: 50
+          state_dim: 7
+        state:
+          action_dim: 336
+          activation: relu
+          beta_end: 0.02
+          beta_schedule: linear
+          beta_start: 0.0001
+          dropout: 0.1
+          guidance_scale: 1.0
+          hidden_dim: 128
+          hidden_dims: *id024
+          num_heads: 4
+          num_layers: 2
+          num_sample_steps: 20
+          num_timesteps: 50
+          state_dim: 7
+      q_network: &id029 !!python/object/new:easydict.EasyDict
+        dictitems:
+          activation: relu
+          architecture: mlp
+          dropout: 0.1
+          hidden_dim: 128
+          hidden_dims: &id025
+          - 128
+          - 128
+          layer_norm: false
+          num_layers: 2
+          q_network_type: single
+          residual: false
+          use_dueling: false
+          use_target_network: true
+        state:
+          activation: relu
+          architecture: mlp
+          dropout: 0.1
+          hidden_dim: 128
+          hidden_dims: *id025
+          layer_norm: false
+          num_layers: 2
+          q_network_type: single
+          residual: false
+          use_dueling: false
+          use_target_network: true
+      sampling: &id030 !!python/object/new:easydict.EasyDict
+        dictitems:
+          beta_schedule: linear
+          guidance_scale: 1.0
+          num_steps: 50
+        state:
+          beta_schedule: linear
+          guidance_scale: 1.0
+          num_steps: 50
+      training: &id031 !!python/object/new:easydict.EasyDict
+        dictitems:
+          batch_size: 16
+          bc_weight: 0.1
+          critic_lr: 0.0003
+          discount_factor: 0.99
+          gamma: 0.99
+          grad_clip: 1.0
+          gradient_clip: 1.0
+          learning_rate: 0.0001
+          max_checkpoints: 3
+          max_epochs: 5
+          num_epochs: 5
+          online_buffer_size: 500
+          online_data_interval: 3
+          policy_lr: 0.0001
+          save_interval: 2
+          target_update_tau: 0.005
+          use_bc_loss: true
+          use_lr_scheduler: true
+          val_interval: 1
+          weight_decay: 1.0e-05
+        state:
+          batch_size: 16
+          bc_weight: 0.1
+          critic_lr: 0.0003
+          discount_factor: 0.99
+          gamma: 0.99
+          grad_clip: 1.0
+          gradient_clip: 1.0
+          learning_rate: 0.0001
+          max_checkpoints: 3
+          max_epochs: 5
+          num_epochs: 5
+          online_buffer_size: 500
+          online_data_interval: 3
+          policy_lr: 0.0001
+          save_interval: 2
+          target_update_tau: 0.005
+          use_bc_loss: true
+          use_lr_scheduler: true
+          val_interval: 1
+          weight_decay: 1.0e-05
+    state:
+      diffusion_model: *id026
+      diffusion_policy: *id027
+      policy: *id028
+      q_network: *id029
+      sampling: *id030
+      training: *id031
+  reward: &id049 !!python/object/new:easydict.EasyDict
+    dictitems:
+      penalties: &id032 !!python/object/new:easydict.EasyDict
+        dictitems:
+          invalid_mapping: -10.0
+          overflow: -3.0
+          timeout: -5.0
+        state:
+          invalid_mapping: -10.0
+          overflow: -3.0
+          timeout: -5.0
+      performance: &id033 !!python/object/new:easydict.EasyDict
+        dictitems:
+          log_transform: true
+        state:
+          log_transform: true
+      weights: &id034 !!python/object/new:easydict.EasyDict
+        dictitems:
+          diversity: 0.05
+          performance: 1.0
+          validity: 0.1
+        state:
+          diversity: 0.05
+          performance: 1.0
+          validity: 0.1
+    state:
+      penalties: *id032
+      performance: *id033
+      weights: *id034
+  timeloop: &id050 !!python/object/new:easydict.EasyDict
+    dictitems:
+      accelerator_type: Simba
+      accelerators_path: /root/Soter/SpatialAccelerators
+      bin_dir: /root/Soter_v4/Soter_v4/timeloop-v2.0/bin
+      cache_dir: ./cache/timeloop_minimal
+      cache_max_size_mb: 50
+      cache_size: 100
+      enable_cache: true
+      enable_monitoring: true
+      enable_parallel: false
+      enable_persistent_cache: true
+      execution: &id035 !!python/object/new:easydict.EasyDict
+        dictitems:
+          enable_parallel: false
+          num_workers: 1
+          timeout: 30.0
+        state:
+          enable_parallel: false
+          num_workers: 1
+          timeout: 30.0
+      lib_dir: /root/Soter_v4/Soter_v4/timeloop-v2.0/lib
+      num_workers: 1
+      optimization_objectives: &id036
+      - cycles
+      - energy
+      output: &id037 !!python/object/new:easydict.EasyDict
+        dictitems:
+          output_dir: ./timeloop_outputs
+          save_results: true
+        state:
+          output_dir: ./timeloop_outputs
+          save_results: true
+      parallel_workers: 1
+      primary_objective: edp
+      temp_dir: ./temp/timeloop
+      timeloop_base_path: /root/Soter_v4/Soter_v4/timeloop-v2.0
+      timeout: 30.0
+      timeout_seconds: 30.0
+      use_processes: false
+    state:
+      accelerator_type: Simba
+      accelerators_path: /root/Soter/SpatialAccelerators
+      bin_dir: /root/Soter_v4/Soter_v4/timeloop-v2.0/bin
+      cache_dir: ./cache/timeloop_minimal
+      cache_max_size_mb: 50
+      cache_size: 100
+      enable_cache: true
+      enable_monitoring: true
+      enable_parallel: false
+      enable_persistent_cache: true
+      execution: *id035
+      lib_dir: /root/Soter_v4/Soter_v4/timeloop-v2.0/lib
+      num_workers: 1
+      optimization_objectives: *id036
+      output: *id037
+      parallel_workers: 1
+      primary_objective: edp
+      temp_dir: ./temp/timeloop
+      timeloop_base_path: /root/Soter_v4/Soter_v4/timeloop-v2.0
+      timeout: 30.0
+      timeout_seconds: 30.0
+      use_processes: false
+state:
+  base: *id038
+  cache: *id039
+  dataset: *id040
+  env: *id041
+  environment: *id042
+  experiment: *id043
+  logging: *id044
+  monitoring: *id045
+  parallel: *id046
+  project: *id047
+  qgpo: *id048
+  reward: *id049
+  timeloop: *id050

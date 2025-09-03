@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "'EasyDict' object has no attribute 'state_space'",
+  "error_type": "AttributeError",
+  "experiment_end_time": "2025-08-29T11:13:31.880609",
+  "total_epochs": 0
+}

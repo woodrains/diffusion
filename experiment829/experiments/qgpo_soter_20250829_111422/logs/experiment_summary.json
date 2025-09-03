@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "'EasyDict' object has no attribute 'diffusion_policy'",
+  "error_type": "AttributeError",
+  "experiment_end_time": "2025-08-29T11:14:23.209718",
+  "total_epochs": 0
+}

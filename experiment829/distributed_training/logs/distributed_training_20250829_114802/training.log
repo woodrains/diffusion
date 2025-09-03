@@ -1,0 +1,10 @@
+W0829 11:48:03.426791 140288422197056 torch/distributed/run.py:779] 
+W0829 11:48:03.426791 140288422197056 torch/distributed/run.py:779] *****************************************
+W0829 11:48:03.426791 140288422197056 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0829 11:48:03.426791 140288422197056 torch/distributed/run.py:779] *****************************************
+[11:48:09] INFO     Starting distributed training on 8 GPUs                                   train_distributed.py:483
+           INFO     Random seed set to: 42                                                    train_distributed.py:484
+           INFO     Loading configuration from: ../config.py                                  train_distributed.py:489
+           INFO     Experiment directory: ../experiments/qgpo_soter_8gpu_20250829_114758      train_distributed.py:500
+           INFO     Configuration saved to:                                                   train_distributed.py:506
+                    ../experiments/qgpo_soter_8gpu_20250829_114758/config.json                                        

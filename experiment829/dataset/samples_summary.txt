@@ -1,0 +1,23 @@
+Soter_v4 Dataset Summary
+======================
+
+Total samples: 5436
+Accelerator configurations: 12
+Workload configurations: 453
+
+Accelerator types: Specifical, TensorCore, Simba, Eyeriss
+Workload types: resnet50_problems, resnext50_32x4d_problems, unet_problems, densenet161_problems, mobilenetv2_problems, vgg16_problems, transformer_problems, deepbench_problems, gpt1_problems, bertlarge_problems
+
+Sample breakdown by accelerator:
+  Eyeriss/eyeriss: 453 samples
+  Eyeriss/eyeriss_16x: 453 samples
+  Eyeriss/eyeriss_2x: 453 samples
+  Eyeriss/eyeriss_4x: 453 samples
+  Eyeriss/eyeriss_64x: 453 samples
+  Eyeriss/sparse: 453 samples
+  Simba/arch_pe: 453 samples
+  Simba/sparse: 453 samples
+  Specifical/arch: 453 samples
+  Specifical/sparse: 453 samples
+  TensorCore/sparse: 453 samples
+  TensorCore/tensorcore: 453 samples

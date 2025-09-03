@@ -1,0 +1,15 @@
+ART:
+    version: '0.4'
+    tables:
+      - name: System.Chip.PE[0..15].InputBuffer
+        area: 49286.0
+      - name: System.Chip.PE[0..15].WeightBuffer
+        area: 232966.0
+      - name: System.Chip.PE[0..15].AccumulationBuffer
+        area: 16806.0
+      - name: System.Chip.PE[0..15].MACC[0..63]
+        area: 1.0
+      - name: System.Chip.GlobalBuffer
+        area: 347932.0
+      - name: System.DRAM
+        area: 1.0

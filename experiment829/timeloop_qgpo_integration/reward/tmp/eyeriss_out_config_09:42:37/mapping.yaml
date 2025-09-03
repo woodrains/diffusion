@@ -1,0 +1,21 @@
+mapping:
+- factors: R=1 S=1 C=1
+  permutation: RSC
+  target: PsumRegFile
+  type: temporal
+- factors: N=1 P=1 Q=1
+  permutation: NPQ
+  target: WeightRegFile
+  type: temporal
+- factors: K=1
+  permutation: K
+  target: InputRegFile
+  type: temporal
+- factors: N=1 K=1 C=1 P=1 Q=1 R=1 S=1
+  permutation: NKCPQRS
+  target: GlobalBuffer
+  type: temporal
+- factors: N=1 K=1 C=1 P=1 Q=1 R=1 S=1
+  permutation: NKCPQRS
+  target: DRAM
+  type: temporal

@@ -1,0 +1,384 @@
+2025-08-31 10:54:20 INFO            _                _                      
+2025-08-31 10:54:20 INFO           / \   ___ ___ ___| | ___ _ __ __ _ _   _ 
+2025-08-31 10:54:20 INFO          / _ \ / __/ __/ _ \ |/ _ \ '__/ _` | | | |
+2025-08-31 10:54:20 INFO         / ___ \ (_| (_|  __/ |  __/ | | (_| | |_| |
+2025-08-31 10:54:20 INFO        /_/   \_\___\___\___|_|\___|_|  \__, |\__, |
+2025-08-31 10:54:20 INFO                                        |___/ |___/ 
+2025-08-31 10:54:20 INFO        generating outputs according to the following specified output flags... 
+2025-08-31 10:54:20 INFO         Please use the -f flag to update the preference (default to all output files)
+2025-08-31 10:54:20 INFO        {'ERT': 1, 'ERT_summary': 1, 'ART': 1, 'ART_summary': 1, 'energy_estimation': 1, 'flattened_arch': 1}
+2025-08-31 10:54:20 INFO        Located config file at /root/.config/accelergy/accelergy_config.yaml.
+2025-08-31 10:54:20 INFO        config file located:
+2025-08-31 10:54:20 INFO        /root/.config/accelergy/accelergy_config.yaml
+2025-08-31 10:54:20 INFO        Parsing file arch.yaml for architecture info
+2025-08-31 10:54:20 WARNING     File arch.yaml is outdated. File version is 0.2, while the latest version is 0.4. 
+2025-08-31 10:54:20 WARNING      Please update the file to the latest version.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	block-size = 4
+2025-08-31 10:54:20 WARNING     	depth = 2048
+2025-08-31 10:54:20 WARNING     	width = 32
+2025-08-31 10:54:20 WARNING     	word-bits = 8
+2025-08-31 10:54:20 WARNING     	num-ports = 2
+2025-08-31 10:54:20 WARNING     	num-banks = 1
+2025-08-31 10:54:20 WARNING     	read_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	write_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	block-size = 4
+2025-08-31 10:54:20 WARNING     	depth = 8192
+2025-08-31 10:54:20 WARNING     	width = 32
+2025-08-31 10:54:20 WARNING     	word-bits = 8
+2025-08-31 10:54:20 WARNING     	num-ports = 1
+2025-08-31 10:54:20 WARNING     	num-banks = 8
+2025-08-31 10:54:20 WARNING     	read_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	write_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	block-size = 4
+2025-08-31 10:54:20 WARNING     	depth = 768
+2025-08-31 10:54:20 WARNING     	width = 96
+2025-08-31 10:54:20 WARNING     	word-bits = 24
+2025-08-31 10:54:20 WARNING     	network-word-bits = 16
+2025-08-31 10:54:20 WARNING     	num-ports = 2
+2025-08-31 10:54:20 WARNING     	num-banks = 2
+2025-08-31 10:54:20 WARNING     	read_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	write_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	word-bits = 8
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	block-size = 8
+2025-08-31 10:54:20 WARNING     	depth = 16384
+2025-08-31 10:54:20 WARNING     	width = 64
+2025-08-31 10:54:20 WARNING     	word-bits = 8
+2025-08-31 10:54:20 WARNING     	num-ports = 2
+2025-08-31 10:54:20 WARNING     	num-banks = 256
+2025-08-31 10:54:20 WARNING     	read_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	write_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: arch attribute "technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     No compound component classes specified, architecture can only contain primitive components
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class regfile attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	block-size = 4
+2025-08-31 10:54:20 WARNING     	depth = 2048
+2025-08-31 10:54:20 WARNING     	width = 32
+2025-08-31 10:54:20 WARNING     	word-bits = 8
+2025-08-31 10:54:20 WARNING     	num-ports = 2
+2025-08-31 10:54:20 WARNING     	num-banks = 1
+2025-08-31 10:54:20 WARNING     	read_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	write_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class regfile attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class regfile attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	block-size = 4
+2025-08-31 10:54:20 WARNING     	depth = 8192
+2025-08-31 10:54:20 WARNING     	width = 32
+2025-08-31 10:54:20 WARNING     	word-bits = 8
+2025-08-31 10:54:20 WARNING     	num-ports = 1
+2025-08-31 10:54:20 WARNING     	num-banks = 8
+2025-08-31 10:54:20 WARNING     	read_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	write_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class regfile attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class regfile attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	block-size = 4
+2025-08-31 10:54:20 WARNING     	depth = 768
+2025-08-31 10:54:20 WARNING     	width = 96
+2025-08-31 10:54:20 WARNING     	word-bits = 24
+2025-08-31 10:54:20 WARNING     	network-word-bits = 16
+2025-08-31 10:54:20 WARNING     	num-ports = 2
+2025-08-31 10:54:20 WARNING     	num-banks = 2
+2025-08-31 10:54:20 WARNING     	read_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	write_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class regfile attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class intmac attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	word-bits = 8
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class intmac attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 WARNING     Evaluation of "40nm" failed.
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class SRAM attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Available bindings: 
+2025-08-31 10:54:20 WARNING     	block-size = 8
+2025-08-31 10:54:20 WARNING     	depth = 16384
+2025-08-31 10:54:20 WARNING     	width = 64
+2025-08-31 10:54:20 WARNING     	word-bits = 8
+2025-08-31 10:54:20 WARNING     	num-ports = 2
+2025-08-31 10:54:20 WARNING     	num-banks = 256
+2025-08-31 10:54:20 WARNING     	read_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	write_bandwidth = 16
+2025-08-31 10:54:20 WARNING     	cluster_size = 1
+2025-08-31 10:54:20 WARNING     	global_cycle_seconds = 1e-09
+2025-08-31 10:54:20 WARNING     Failed to evaluate: 40nm
+2025-08-31 10:54:20 WARNING     Location: Architecture class SRAM attributes"technology"
+2025-08-31 10:54:20 WARNING     Problem encountered: SyntaxError: invalid decimal literal (<string>, line 1)
+2025-08-31 10:54:20 WARNING     Please ensure that the expression used is a valid Python expression.
+2025-08-31 10:54:20 WARNING     The following may have been used in the expression:
+2025-08-31 10:54:20 WARNING     	nm = UNDEFINED
+2025-08-31 10:54:20 WARNING     Strings are allowed here. If you meant to enter a string, please wrap the
+2025-08-31 10:54:20 WARNING     expression in single or double quotes:
+2025-08-31 10:54:20 WARNING         Found expression: 40nm
+2025-08-31 10:54:20 WARNING         Expression as valid string: "40nm"
+2025-08-31 10:54:20 WARNING     Expression will be treated as a string. This will be deprecated in version
+2025-08-31 10:54:20 WARNING     0.4. Please wrap quotes around the expression to specify a string.
+2025-08-31 10:54:20 INFO        Estimator plug-in identified by: /usr/local/share/accelergy/estimation_plug_ins/accelergy-table-based-plug-ins/table.estimator.yaml
+2025-08-31 10:54:20 INFO        Estimator plug-in identified by: /usr/local/share/accelergy/estimation_plug_ins/accelergy-library-plugin/library.estimator.yaml
+2025-08-31 10:54:20 INFO        Estimator plug-in identified by: /usr/local/share/accelergy/estimation_plug_ins/accelergy-aladdin-plug-in/aladdin.estimator.yaml
+2025-08-31 10:54:20 INFO        Estimator plug-in identified by: /usr/local/share/accelergy/estimation_plug_ins/dummy_tables/dummy.estimator.yaml
+2025-08-31 10:54:20 INFO        Estimator plug-in identified by: /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti.estimator.yaml
+2025-08-31 10:54:20 INFO        Estimator plug-in identified by: /usr/local/share/accelergy/estimation_plug_ins/accelergy-neurosim-plugin/neurosim.estimator.yaml
+2025-08-31 10:54:20 INFO        Estimator plug-in identified by: /usr/local/share/accelergy/estimation_plug_ins/accelergy-adc-plug-in/adc.estimator.yaml
+2025-08-31 10:54:20 INFO        Loading Python plug-in: /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_wrapper.py. Errors below are likely due to plug-in, not Accelergy.
+2025-08-31 10:54:20 INFO        Getting all estimators in module <module 'python_plug_in0' from '/usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_wrapper.py'>
+2025-08-31 10:54:20 INFO        Added estimator CactiCache that estimates cache with actions idle, read, read_access, update, update_access, write, write_access, leak
+2025-08-31 10:54:20 INFO        Added estimator CactiDRAM that estimates ['DRAM', 'dram'] with actions idle, read, update, write, leak
+2025-08-31 10:54:20 INFO        Added estimator CactiSRAM that estimates ['SRAM', 'sram'] with actions idle, read, update, write, leak
+2025-08-31 10:54:20 INFO        Done loading Python plug-ins.
+2025-08-31 10:54:20 INFO        Found estimator plug-in: DEPRECATED table-based-plug-ins. Use the Library plug-in instead. (<SetsOfTables.SetsOfTables object at 0x7fa03726d550>)
+2025-08-31 10:54:20 INFO        Found estimator plug-in: Library (<LibraryEstimator.LibraryEstimator object at 0x7fa03726e120>)
+2025-08-31 10:54:20 INFO        Found estimator plug-in: Aladdin_table (<AladdinTable.AladdinTable object at 0x7fa03726de80>)
+2025-08-31 10:54:20 INFO        Found estimator plug-in: dummy (<DummyTable.DummyTable object at 0x7fa03726e900>)
+2025-08-31 10:54:20 INFO        Found estimator plug-in: Neurosim Plug-In (<NeuroWrapper.NeuroWrapper object at 0x7fa03726f770>)
+2025-08-31 10:54:20 INFO        Found estimator plug-in: ADC Plug-In (<ADCEstimator.ADCEstimator object at 0x7fa0373541a0>)
+2025-08-31 10:54:20 INFO        Found estimator plug-in: CactiCache (<accelergy.plug_in_interface.estimator_wrapper.EstimatorWrapper object at 0x7fa0375967b0>)
+2025-08-31 10:54:20 INFO        Found estimator plug-in: CactiDRAM (<accelergy.plug_in_interface.estimator_wrapper.EstimatorWrapper object at 0x7fa03741f390>)
+2025-08-31 10:54:20 INFO        Found estimator plug-in: CactiSRAM (<accelergy.plug_in_interface.estimator_wrapper.EstimatorWrapper object at 0x7fa03741f4d0>)
+2025-08-31 10:54:20 WARNING     No action counts are specified as yaml input
+2025-08-31 10:54:20 INFO        
+2025-08-31 10:54:20 INFO        AREA ESTIMATION for regfile(block-size=4, depth=2048, width=32, word-bits=8, num-ports=2, num-banks=1, read_bandwidth=16, write_bandwidth=16, cluster_size=1, global_cycle_seconds=1e-09, technology=40nm)
+2025-08-31 10:54:20 INFO        Aladdin_table estimated 49285.98u^2 with accuracy 70%. Messages:
+2025-08-31 10:54:20 INFO        | Multiplying by n_instances 1
+2025-08-31 10:54:20 INFO        
+2025-08-31 10:54:20 INFO        AREA ESTIMATION for regfile(block-size=4, depth=8192, width=32, word-bits=8, num-ports=1, num-banks=8, read_bandwidth=16, write_bandwidth=16, cluster_size=1, global_cycle_seconds=1e-09, technology=40nm)
+2025-08-31 10:54:20 INFO        Aladdin_table estimated 232965.98u^2 with accuracy 70%. Messages:
+2025-08-31 10:54:20 INFO        | Multiplying by n_instances 1
+2025-08-31 10:54:20 INFO        
+2025-08-31 10:54:20 INFO        AREA ESTIMATION for regfile(block-size=4, depth=768, width=96, word-bits=24, network-word-bits=16, num-ports=2, num-banks=2, read_bandwidth=16, write_bandwidth=16, cluster_size=1, global_cycle_seconds=1e-09, technology=40nm)
+2025-08-31 10:54:20 INFO        Aladdin_table estimated 16805.98u^2 with accuracy 70%. Messages:
+2025-08-31 10:54:20 INFO        | Multiplying by n_instances 1
+2025-08-31 10:54:20 INFO        
+2025-08-31 10:54:20 INFO        AREA ESTIMATION for intmac(word-bits=8, cluster_size=1, global_cycle_seconds=1e-09, technology=40nm)
+2025-08-31 10:54:20 INFO        dummy estimated 1u^2 with accuracy 1%. Messages:
+2025-08-31 10:54:20 INFO        | Multiplying by n_instances 1
+2025-08-31 10:54:20 INFO        Plug-ins provided accuracy, but failed to estimate:
+2025-08-31 10:54:20 INFO        | Aladdin_table with accuracy 70% estimating value: KeyError: 'width'
+2025-08-31 10:54:20 INFO        
+2025-08-31 10:54:20 INFO        AREA ESTIMATION for SRAM(block-size=8, depth=16384, width=64, word-bits=8, num-ports=2, num-banks=256, read_bandwidth=16, write_bandwidth=16, cluster_size=1, global_cycle_seconds=1e-09, technology=40nm)
+2025-08-31 10:54:22 INFO        CactiSRAM estimated 3.479320769230769e-07 with accuracy 80%. Messages:
+2025-08-31 10:54:22 INFO        | Unused arguments (block-size, word-bits, num-ports, num-banks, read_bandwidth, write_bandwidth, cluster_size, global_cycle_seconds) provided for ['SRAM', 'sram'].__init__. Arguments used: (depth, width, technology)
+2025-08-31 10:54:22 INFO        | Interpolating technology between 32 and 45.
+2025-08-31 10:54:22 INFO        | Calling CACTI with cache_size=131072 n_rw_ports=1 block_size=8 tech_node_um=0.032 n_banks=1 tag_size=0 associativity=1
+2025-08-31 10:54:22 INFO        | Calling CACTI with input path /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmp4mfbtqts
+2025-08-31 10:54:22 INFO        | CACTI output will be written to /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpgpaocyo4
+2025-08-31 10:54:22 INFO        | CACTI executable not found at /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti/cacti
+2025-08-31 10:54:22 INFO        | Calling: cd /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in ; ./cacti -infile /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmp4mfbtqts >> /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpgpaocyo4 2>&1
+2025-08-31 10:54:22 INFO        | Calling CACTI with cache_size=131072 n_rw_ports=1 block_size=8 tech_node_um=0.045 n_banks=1 tag_size=0 associativity=1
+2025-08-31 10:54:22 INFO        | Calling CACTI with input path /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpholh_al9
+2025-08-31 10:54:22 INFO        | CACTI output will be written to /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpxqs2vb6s
+2025-08-31 10:54:22 INFO        | CACTI executable not found at /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti/cacti
+2025-08-31 10:54:22 INFO        | Calling: cd /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in ; ./cacti -infile /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpholh_al9 >> /usr/local/share/accelergy/estimation_plug_ins/accelergy-cacti-plug-in/cacti_inputs_outputs/tmpxqs2vb6s 2>&1
+2025-08-31 10:54:22 INFO        | Cache bandwidth: 8.0 bytes/cycle
+2025-08-31 10:54:22 INFO        | Cache bandwidth: 42202225761.61829 bits/second
+2025-08-31 10:54:22 INFO        | Multiplying by n_instances 1
+2025-08-31 10:54:22 INFO        
+2025-08-31 10:54:22 INFO        AREA ESTIMATION for DRAM(block-size=64, word-bits=8, read_bandwidth=2, write_bandwidth=2, cluster_size=1, global_cycle_seconds=1e-09)
+2025-08-31 10:54:22 INFO        dummy estimated 1u^2 with accuracy 1%. Messages:
+2025-08-31 10:54:22 INFO        | Multiplying by n_instances 1
+2025-08-31 10:54:22 INFO        flattened architecture is saved to:
+2025-08-31 10:54:22 INFO        ./timeloop-model.flattened_architecture.yaml
+2025-08-31 10:54:22 INFO        energy reference table is saved to:
+2025-08-31 10:54:22 INFO        ./timeloop-model.ERT.yaml
+2025-08-31 10:54:22 INFO        energy reference table summary is saved to:
+2025-08-31 10:54:22 INFO        ./timeloop-model.ERT_summary.yaml
+2025-08-31 10:54:22 WARNING     no runtime energy estimations are generated... not generating energy_estimation.yaml
+2025-08-31 10:54:22 INFO        area reference table is saved to:
+2025-08-31 10:54:22 INFO        ./timeloop-model.ART.yaml
+2025-08-31 10:54:22 INFO        area reference table summary is saved to:
+2025-08-31 10:54:22 INFO        ./timeloop-model.ART_summary.yaml

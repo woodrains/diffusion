@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "'QGPOAlgorithm' object has no attribute 'get_model_info'",
+  "error_type": "AttributeError",
+  "experiment_end_time": "2025-08-29T11:25:35.442843",
+  "total_epochs": 0
+}

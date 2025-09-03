@@ -1,0 +1,17 @@
+problem:
+  shape:
+    dimensions:
+      C: 64
+      H: 56
+      Hdilation: 1
+      Hstride: 1
+      K: 64
+      N: 1
+      P: 56
+      Q: 56
+      R: 3
+      S: 3
+      W: 56
+      Wdilation: 1
+      Wstride: 1
+    name: cnn-layer

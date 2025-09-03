@@ -1,0 +1,286 @@
+# Timeloop-QGPO模型评估配置文件
+# Evaluation Configuration for Timeloop-QGPO Models
+
+# 评估实验配置
+evaluation:
+  name: "timeloop_qgpo_eval"
+  description: "Timeloop-QGPO模型性能评估"
+  version: "1.0.0"
+  
+# 模型配置
+model:
+  # 待评估模型路径
+  checkpoint_path: null  # 将在运行时指定
+  
+  # 模型类型
+  model_type: "timeloop_qgpo"  # "timeloop_qgpo", "baseline"
+  
+  # 是否使用最佳模型
+  use_best_model: true
+
+# 数据集配置
+dataset:
+  # 评估数据集类型
+  type: "test"  # "test", "validation", "custom"
+  
+  # 数据集版本
+  version: "soter_v4"
+  
+  # SoterV4数据集配置
+  soter_v4:
+    data_root: "/root/Soter_v4/Soter_v4/Soter"
+    accelerator_types: ["eyeriss", "simba", "timeloop_accelerator"]
+    workload_types: ["alexnet", "vgg", "resnet", "mobilenet", "transformer"]
+    
+    # 评估数据加载
+    dataloader:
+      batch_size: 16  # 评估时使用较小的batch size
+      num_workers: 2
+      shuffle: false  # 评估时不需要shuffle
+      pin_memory: true
+      drop_last: false
+  
+  # 自定义测试集配置
+  custom:
+    data_path: null
+    config_files: []
+
+# 评估指标配置
+metrics:
+  # 性能指标
+  performance:
+    - "latency"          # 延迟
+    - "energy"           # 能耗
+    - "area"             # 面积
+    - "throughput"       # 吞吐量
+    - "efficiency"       # 效率
+  
+  # 优化指标
+  optimization:
+    - "reward"           # 总奖励
+    - "pareto_optimality" # 帕累托最优性
+    - "convergence_rate" # 收敛速度
+    - "solution_quality" # 解质量
+  
+  # 模型指标
+  model:
+    - "inference_time"   # 推理时间
+    - "memory_usage"     # 内存使用
+    - "model_size"       # 模型大小
+    - "flops"            # 浮点运算数
+  
+  # 比较指标
+  comparison:
+    - "improvement_ratio" # 改进比例
+    - "speedup"          # 加速比
+    - "energy_reduction" # 能耗降低
+    - "area_efficiency"  # 面积效率
+
+# Timeloop评估配置
+timeloop:
+  # Timeloop二进制文件路径
+  binary_path: "/root/timeloop-accelergy-exercises/timeloop/build/timeloop-mapper"
+  
+  # 配置模板路径
+  config_template: "/root/timeloop-accelergy-exercises/exercises/timeloop/01-model-conv1d+oc-3levelspatial/arch/1level.arch.yaml"
+  
+  # 评估参数
+  evaluation:
+    timeout_seconds: 60  # 每个评估的超时时间
+    num_trials: 5        # 每个配置的试验次数
+    parallel_jobs: 4     # 并行作业数
+  
+  # 输出配置
+  output:
+    save_detailed_stats: true
+    save_mapping_files: false
+    save_energy_breakdown: true
+
+# 基线模型配置
+baseline:
+  # 基线方法列表
+  methods:
+    - "random_search"     # 随机搜索
+    - "genetic_algorithm" # 遗传算法
+    - "simulated_annealing" # 模拟退火
+    - "timeloop_mapper"   # Timeloop原生mapper
+  
+  # 基线评估参数
+  evaluation:
+    num_samples: 1000    # 每个基线方法的样本数
+    timeout_per_sample: 30  # 每个样本的超时时间
+
+# 可视化配置
+visualization:
+  # 是否生成可视化图表
+  enabled: true
+  
+  # 图表类型
+  plots:
+    - "performance_comparison"  # 性能对比图
+    - "pareto_frontier"        # 帕累托前沿图
+    - "convergence_curve"      # 收敛曲线
+    - "heatmap"               # 热力图
+    - "distribution"          # 分布图
+    - "correlation_matrix"    # 相关性矩阵
+  
+  # 图表配置
+  settings:
+    figure_size: [12, 8]
+    dpi: 300
+    format: "png"  # "png", "pdf", "svg"
+    style: "seaborn"  # matplotlib样式
+
+# 报告生成配置
+report:
+  # 是否生成评估报告
+  enabled: true
+  
+  # 报告格式
+  formats: ["html", "pdf", "markdown"]
+  
+  # 报告内容
+  sections:
+    - "executive_summary"   # 执行摘要
+    - "methodology"        # 方法论
+    - "results"            # 结果
+    - "analysis"           # 分析
+    - "conclusions"        # 结论
+    - "appendix"           # 附录
+  
+  # 报告模板
+  template: "default"  # "default", "academic", "industrial"
+
+# 统计分析配置
+statistics:
+  # 统计测试
+  tests:
+    - "t_test"           # t检验
+    - "wilcoxon"         # Wilcoxon符号秩检验
+    - "mann_whitney"     # Mann-Whitney U检验
+    - "anova"            # 方差分析
+  
+  # 显著性水平
+  significance_level: 0.05
+  
+  # 置信区间
+  confidence_interval: 0.95
+  
+  # 效应大小
+  effect_size: true
+
+# 设备配置
+device:
+  # GPU配置
+  use_gpu: true
+  gpu_ids: [0]
+  
+  # 内存配置
+  max_memory_usage: 0.8  # 最大内存使用比例
+
+# 输出配置
+output:
+  # 结果保存路径
+  results_dir: "/root/GRL-tensortuing/experiment829/experiments/evaluation_results"
+  
+  # 保存格式
+  formats:
+    - "json"    # JSON格式
+    - "csv"     # CSV格式
+    - "pickle"  # Pickle格式
+  
+  # 详细程度
+  verbosity: "detailed"  # "minimal", "standard", "detailed"
+  
+  # 是否保存中间结果
+  save_intermediate: true
+
+# 并行配置
+parallel:
+  # 并行评估
+  enabled: true
+  
+  # 进程数
+  num_processes: 4
+  
+  # 线程数
+  num_threads: 2
+  
+  # 批处理大小
+  batch_size: 8
+
+# 缓存配置
+cache:
+  # 是否使用缓存
+  enabled: true
+  
+  # 缓存路径
+  cache_dir: "/root/GRL-tensortuing/experiment829/timeloop_qgpo_integration/cache/evaluation"
+  
+  # 缓存策略
+  strategy: "lru"  # "lru", "fifo", "lfu"
+  
+  # 缓存大小限制
+  max_size_gb: 10
+
+# 日志配置
+logging:
+  # 日志级别
+  level: "INFO"  # "DEBUG", "INFO", "WARNING", "ERROR"
+  
+  # 日志文件
+  log_file: "evaluation.log"
+  
+  # 是否记录到控制台
+  console: true
+  
+  # 日志格式
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+# 错误处理配置
+error_handling:
+  # 是否在错误时继续
+  continue_on_error: true
+  
+  # 最大重试次数
+  max_retries: 3
+  
+  # 重试间隔（秒）
+  retry_interval: 5
+  
+  # 错误报告
+  save_error_logs: true
+
+# 性能分析配置
+profiling:
+  # 是否启用性能分析
+  enabled: false
+  
+  # 分析工具
+  tools: ["cProfile", "memory_profiler"]
+  
+  # 分析输出
+  output_dir: "profiling_results"
+
+# 验证配置
+validation:
+  # 结果验证
+  validate_results: true
+  
+  # 一致性检查
+  consistency_checks: true
+  
+  # 合理性检查
+  sanity_checks: true
+  
+  # 容差设置
+  tolerance: 1e-6
+
+# 随机种子
+seed: 42
+
+# 调试配置
+debug:
+  enabled: false
+  save_debug_info: false
+  verbose_output: false

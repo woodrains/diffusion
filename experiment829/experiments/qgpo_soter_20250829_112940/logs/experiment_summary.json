@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "'EasyDict' object has no attribute 'grad_clip'",
+  "error_type": "AttributeError",
+  "experiment_end_time": "2025-08-29T11:29:45.277494",
+  "total_epochs": 0
+}

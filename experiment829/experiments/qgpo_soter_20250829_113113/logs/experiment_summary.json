@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "'EasyDict' object has no attribute 'use_bc_loss'",
+  "error_type": "AttributeError",
+  "experiment_end_time": "2025-08-29T11:31:14.942370",
+  "total_epochs": 0
+}

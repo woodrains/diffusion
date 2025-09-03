@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "mat1 and mat2 shapes cannot be multiplied (64x64 and 512x256)",
+  "error_type": "RuntimeError",
+  "experiment_end_time": "2025-08-29T11:26:44.121586",
+  "total_epochs": 0
+}

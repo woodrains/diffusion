@@ -1,0 +1,91 @@
+architecture:
+    version: '0.4'
+    local:
+      - name: system.chip.PE[0..255].InputRegFile
+        class: regfile
+        attributes:
+            depth: 3
+            width: 64
+            block-size: 4
+            word-bits: 16
+            read_bandwidth: 2
+            write_bandwidth: 2
+            cluster_size: 1
+            global_cycle_seconds: 1e-09
+            technology: 45nm
+        area_scale: 1.0
+        energy_scale: 1.0
+      - name: system.chip.PE[0..255].WeightRegFile
+        class: regfile
+        attributes:
+            depth: 48
+            width: 64
+            block-size: 4
+            word-bits: 16
+            read_bandwidth: 2
+            write_bandwidth: 2
+            cluster_size: 1
+            global_cycle_seconds: 1e-09
+            technology: 45nm
+        area_scale: 1.0
+        energy_scale: 1.0
+      - name: system.chip.PE[0..255].PsumRegFile
+        class: regfile
+        attributes:
+            depth: 4
+            width: 64
+            block-size: 4
+            word-bits: 16
+            read_bandwidth: 2
+            write_bandwidth: 2
+            cluster_size: 1
+            global_cycle_seconds: 1e-09
+            technology: 45nm
+        area_scale: 1.0
+        energy_scale: 1.0
+      - name: system.chip.PE[0..255].mac
+        class: intmac
+        attributes:
+            word-bits: 16
+            cluster_size: 1
+            global_cycle_seconds: 1e-09
+            technology: 45nm
+        area_scale: 1.0
+        energy_scale: 1.0
+      - name: system.chip.GlobalBuffer
+        class: SRAM
+        attributes:
+            depth: 32768
+            width: 64
+            n_banks: 32
+            block-size: 4
+            word-bits: 16
+            read_bandwidth: 16
+            write_bandwidth: 16
+            cluster_size: 1
+            global_cycle_seconds: 1e-09
+            technology: 45nm
+        area_scale: 1.0
+        energy_scale: 1.0
+      - name: system.chip.DummyBuffer[0..15]
+        class: regfile
+        attributes:
+            depth: 0
+            width: 64
+            word-bits: 16
+            block-size: 4
+            cluster_size: 1
+            global_cycle_seconds: 1e-09
+            technology: 45nm
+        area_scale: 1.0
+        energy_scale: 1.0
+      - name: system.DRAM
+        class: DRAM
+        attributes:
+            word-bits: 16
+            read_bandwidth: 2
+            write_bandwidth: 2
+            cluster_size: 1
+            global_cycle_seconds: 1e-09
+        area_scale: 1.0
+        energy_scale: 1.0

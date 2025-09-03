@@ -1,0 +1,156 @@
+{
+  "base": {
+    "device": "cuda:0",
+    "seed": 42,
+    "project_root": "/root/GRL-tensortuing/experiment829",
+    "timeloop_path": "/root/Soter_v4/Soter_v4/timeloop-v2.0",
+    "soter_path": "/root/Soter_v4/Soter_v4/Soter",
+    "save_dir": "/root/GRL-tensortuing/experiment829",
+    "log_dir": "/root/GRL-tensortuing/experiment829/logs",
+    "checkpoint_dir": "/root/GRL-tensortuing/experiment829/checkpoints",
+    "result_dir": "/root/GRL-tensortuing/experiment829/results",
+    "max_checkpoints": 5,
+    "use_wandb": false,
+    "project_name": "qgpo-soter",
+    "experiment_name": "qgpo_experiment"
+  },
+  "env": {
+    "timeloop": {
+      "binary_path": "/root/Soter_v4/Soter_v4/timeloop-v2.0/bin/timeloop-mapper",
+      "config_path": "/root/Soter_v4/Soter_v4/Soter/SpatialAccelerators",
+      "problem_path": "/root/Soter_v4/Soter_v4/Soter/TensorComputations",
+      "timeout": 300
+    },
+    "state_space": {
+      "num_buffer_levels": 3,
+      "steps_per_level": 7,
+      "dimension_size": 7,
+      "max_prime_factors": 20,
+      "state_dim": 64
+    },
+    "action_space": {
+      "action_dim": 8,
+      "max_tile_size": 64,
+      "normalize_actions": true
+    },
+    "reward": {
+      "energy_weight": 1.0,
+      "latency_weight": 1.0,
+      "area_weight": 0.5,
+      "invalid_penalty": -10.0,
+      "normalize_reward": true
+    }
+  },
+  "qgpo": {
+    "diffusion_policy": {
+      "backbone": "unet",
+      "hidden_dim": 256,
+      "num_layers": 6,
+      "num_heads": 8,
+      "dropout": 0.1,
+      "activation": "relu",
+      "num_timesteps": 1000,
+      "beta_schedule": "linear",
+      "beta_start": 0.0001,
+      "beta_end": 0.02,
+      "solver": "euler",
+      "num_sample_steps": 50,
+      "guidance_scale": 1.0,
+      "temperature": 1.0
+    },
+    "q_network": {
+      "hidden_dim": 256,
+      "num_layers": 3,
+      "architecture": "mlp",
+      "activation": "relu",
+      "dropout": 0.1,
+      "layer_norm": false,
+      "residual": false,
+      "use_dueling": false,
+      "q_network_type": "single",
+      "use_target_network": true,
+      "double_q": true,
+      "q_alpha": 10.0
+    },
+    "training": {
+      "batch_size": 64,
+      "learning_rate": 0.0003,
+      "policy_lr": 0.0001,
+      "critic_lr": 0.0003,
+      "q_lr": 0.0003,
+      "weight_decay": 1e-05,
+      "gamma": 0.99,
+      "tau": 0.005,
+      "use_lr_scheduler": true,
+      "min_lr": 1e-06,
+      "max_epochs": 100,
+      "behaviour_policy_epochs": 200,
+      "energy_guidance_epochs": 300,
+      "critic_epochs": 500,
+      "target_update_freq": 100,
+      "eval_freq": 50,
+      "save_freq": 100,
+      "num_action_samples": 16,
+      "fake_data_t_span": 50,
+      "grad_clip": 1.0,
+      "target_update_tau": 0.005,
+      "use_bc_loss": true,
+      "bc_weight": 0.1,
+      "distributed": true,
+      "world_size": 8,
+      "backend": "nccl",
+      "find_unused_parameters": true,
+      "num_workers": 4,
+      "pin_memory": true,
+      "drop_last": true,
+      "val_interval": 10,
+      "save_interval": 50,
+      "online_data_interval": 100
+    }
+  },
+  "dataset": {
+    "offline_dataset": {
+      "data_path": "/root/GRL-tensortuing/experiment829/data",
+      "buffer_size": 100000,
+      "min_buffer_size": 1000,
+      "prioritized_replay": true,
+      "alpha": 0.6,
+      "beta": 0.4
+    },
+    "online_collection": {
+      "num_episodes": 100,
+      "max_steps_per_episode": 21,
+      "exploration_noise": 0.1,
+      "collect_freq": 10
+    },
+    "online_buffer_size": 50000,
+    "batch_size": 64,
+    "num_workers": 4,
+    "path": "/root/Soter"
+  },
+  "eval": {
+    "num_eval_episodes": 10,
+    "guidance_scales": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "eval_problems": [
+      "resnet50_problems",
+      "mobilenetv2_problems",
+      "transformer_problems"
+    ],
+    "eval_architectures": [
+      "Eyeriss",
+      "Simba",
+      "TensorCore"
+    ],
+    "metrics": [
+      "energy",
+      "latency",
+      "area",
+      "throughput"
+    ]
+  }
+}

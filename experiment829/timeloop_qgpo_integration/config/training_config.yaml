@@ -1,0 +1,273 @@
+# Timeloop-QGPO训练配置文件
+# Training Configuration for Timeloop-QGPO Integration
+
+# 实验配置
+experiment:
+  name: "timeloop_qgpo_v1"
+  description: "Timeloop-QGPO集成训练实验"
+  version: "1.0.0"
+  tags: ["timeloop", "qgpo", "hardware_optimization"]
+
+# 数据集配置
+dataset:
+  # 数据集版本选择: "soter" 或 "soter_v4"
+  version: "soter_v4"
+  
+  # SoterV4数据集配置
+  soter_v4:
+    data_root: "/root/Soter_v4/Soter_v4/Soter"
+    path_arch: "/root/Soter_v4/Soter_v4/Soter/SpatialAccelerators"
+    path_workload: "/root/Soter_v4/Soter_v4/Soter/TensorComputations"
+    accelerator_types: ["eyeriss", "simba", "timeloop_accelerator"]
+    workload_types: ["alexnet", "vgg", "resnet", "mobilenet", "transformer"]
+    cache_dir: "/root/GRL-tensortuing/experiment829/timeloop_qgpo_integration/cache"
+    
+    # 数据预处理
+    preprocessing:
+      normalization_method: "standard"  # "standard", "minmax", "robust"
+      feature_selection: "all"  # "all", "important", "custom"
+      augmentation: true
+      cache_processed: true
+    
+    # 数据加载
+    dataloader:
+      batch_size: 32
+      num_workers: 4
+      shuffle: true
+      pin_memory: true
+      drop_last: false
+  
+  # 传统Soter数据集配置（向后兼容）
+  soter:
+    data_root: "/root/Soter/dataset"
+    batch_size: 32
+    num_workers: 4
+
+# 模型配置
+model:
+  # 状态编码器配置
+  state_encoder:
+    use_enhanced_encoder: true  # 是否使用增强状态编码器
+    
+    # 增强状态编码器配置
+    enhanced_state_encoder:
+      hidden_dim: 256
+      num_layers: 4
+      dropout: 0.1
+      output_dim: 128
+      use_attention: true
+      use_residual: true
+    
+    # 架构编码器配置
+    architecture_encoder:
+      hidden_dim: 128
+      num_layers: 3
+      dropout: 0.1
+      output_dim: 64
+    
+    # 工作负载编码器配置
+    workload_encoder:
+      hidden_dim: 128
+      num_layers: 3
+      dropout: 0.1
+      output_dim: 64
+  
+  # QGPO算法配置
+  qgpo:
+    # 扩散策略配置
+    diffusion_policy:
+      model_type: "DiT"  # "DiT", "UNet"
+      hidden_dim: 256
+      num_layers: 8
+      num_heads: 8
+      dropout: 0.1
+      
+      # 扩散过程配置
+      diffusion_steps: 100
+      beta_schedule: "cosine"  # "linear", "cosine", "sigmoid"
+      prediction_type: "epsilon"  # "epsilon", "v_prediction", "sample"
+    
+    # 价值网络配置
+    critic:
+      hidden_dim: 256
+      num_layers: 4
+      dropout: 0.1
+      ensemble_size: 2
+    
+    # QGPO特定参数
+    guidance_scale: 1.0
+    eta: 1.0
+    t_span: null
+
+# 奖励计算配置
+reward:
+  calculator_type: "enhanced"  # "basic", "enhanced"
+  
+  # 增强奖励计算器配置
+  enhanced:
+    # 多目标权重
+    weights:
+      latency: 0.4
+      energy: 0.4
+      area: 0.2
+    
+    # Timeloop配置
+    timeloop:
+      binary_path: "/root/timeloop-accelergy-exercises/timeloop/build/timeloop-mapper"
+      config_template: "/root/timeloop-accelergy-exercises/exercises/timeloop/01-model-conv1d+oc-3levelspatial/arch/1level.arch.yaml"
+      
+    # 映射生成器配置
+    mapping_generator:
+      strategy: "random"  # "random", "heuristic", "learned"
+      num_candidates: 10
+      
+    # 约束检查器配置
+    constraint_checker:
+      strict_mode: true
+      timeout_seconds: 30
+
+# 训练配置
+training:
+  # 基本训练参数
+  num_epochs: 100
+  learning_rate: 1e-4
+  weight_decay: 1e-5
+  gradient_clip_norm: 1.0
+  
+  # 学习率调度
+  scheduler:
+    type: "cosine"  # "cosine", "step", "exponential", "plateau"
+    warmup_epochs: 10
+    min_lr: 1e-6
+  
+  # 优化器配置
+  optimizer:
+    type: "adamw"  # "adam", "adamw", "sgd"
+    betas: [0.9, 0.999]
+    eps: 1e-8
+  
+  # 验证和保存
+  validation:
+    interval: 5  # 每5个epoch验证一次
+    metric: "reward"  # "reward", "loss"
+    patience: 20  # 早停耐心值
+  
+  save:
+    interval: 10  # 每10个epoch保存一次
+    keep_best: true
+    keep_last: 3  # 保留最近3个检查点
+
+# 环境配置
+environment:
+  # 状态空间配置
+  state_space:
+    state_dim: 128  # 状态向量维度
+    steps_per_level: 7
+    num_buffer_levels: 3
+    dimension_size: 7
+    max_prime_factors: 10
+  
+  # 动作空间配置
+  action_space:
+    action_dim: 84  # 动作向量维度
+    num_primes: 4
+    max_tile_size: 64
+    steps_per_level: 7
+    num_buffer_levels: 3
+
+# 设备配置
+device:
+  # GPU配置
+  use_gpu: true
+  gpu_ids: [0]  # 使用的GPU ID列表
+  mixed_precision: true  # 是否使用混合精度训练
+  
+  # 分布式训练（可选）
+  distributed: false
+  world_size: 1
+  rank: 0
+
+# 日志和监控配置
+logging:
+  # 日志级别
+  level: "INFO"  # "DEBUG", "INFO", "WARNING", "ERROR"
+  
+  # Weights & Biases配置
+  wandb:
+    enabled: false
+    project: "timeloop-qgpo"
+    entity: null  # 你的W&B用户名或团队名
+    tags: ["timeloop", "qgpo", "hardware_optimization"]
+    notes: "Timeloop-QGPO集成训练实验"
+  
+  # TensorBoard配置
+  tensorboard:
+    enabled: true
+    log_dir: "tensorboard_logs"
+  
+  # 系统监控配置
+  system_monitoring:
+    enabled: true
+    log_interval: 60  # 秒
+  
+  # 本地日志配置
+  local:
+    log_level: "INFO"  # "DEBUG", "INFO", "WARNING", "ERROR"
+    log_file: "training.log"
+    save_interval: 100  # 每100步保存一次日志
+  
+  # 指标记录
+  metrics:
+    track_gradients: false
+    track_parameters: false
+    log_frequency: 10  # 每10步记录一次指标
+
+# 路径配置
+paths:
+  # 数据路径
+  data_root: "/root/Soter_v4/Soter_v4/Soter"
+  
+  # 实验输出路径
+  experiment_root: "/root/GRL-tensortuing/experiment829/experiments"
+  
+  # 模型保存路径
+  model_save_dir: "${paths.experiment_root}/${experiment.name}/models"
+  
+  # 日志保存路径
+  log_dir: "${paths.experiment_root}/${experiment.name}/logs"
+  
+  # 结果保存路径
+  results_dir: "${paths.experiment_root}/${experiment.name}/results"
+  
+  # 缓存路径
+  cache_dir: "/root/GRL-tensortuing/experiment829/timeloop_qgpo_integration/cache"
+  
+  # Timeloop相关路径
+  timeloop:
+    binary_path: "/root/timeloop-accelergy-exercises/timeloop/build/timeloop-mapper"
+    config_dir: "/root/timeloop-accelergy-exercises/exercises/timeloop"
+    output_dir: "${paths.experiment_root}/${experiment.name}/timeloop_outputs"
+
+# 调试和开发配置
+debug:
+  enabled: false
+  save_intermediate: false
+  verbose: false
+  profile: false
+  
+# 随机种子
+seed: 42
+
+# 性能配置
+performance:
+  # 数据加载优化
+  prefetch_factor: 2
+  persistent_workers: true
+  
+  # 内存优化
+  pin_memory: true
+  non_blocking: true
+  
+  # 计算优化
+  compile_model: false  # PyTorch 2.0编译（实验性）
+  channels_last: false  # 内存格式优化

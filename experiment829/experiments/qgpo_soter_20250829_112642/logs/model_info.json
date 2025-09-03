@@ -1,0 +1,10 @@
+{
+  "policy_total_params": 6753465,
+  "policy_trainable_params": 6753465,
+  "critic_total_params": 376065,
+  "critic_trainable_params": 376065,
+  "total_model_params": 7129530,
+  "device": "cuda",
+  "policy_type": "DiffusionPolicy",
+  "critic_type": "QGPOCritic"
+}

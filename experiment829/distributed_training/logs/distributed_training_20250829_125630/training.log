@@ -1,0 +1,779 @@
+W0829 12:56:32.115679 139667230779200 torch/distributed/run.py:779] 
+W0829 12:56:32.115679 139667230779200 torch/distributed/run.py:779] *****************************************
+W0829 12:56:32.115679 139667230779200 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0829 12:56:32.115679 139667230779200 torch/distributed/run.py:779] *****************************************
+Rank 3: Setting up distributed environment...
+Rank 3: Initializing process group with backend nccl...
+Rank 3: Setting CUDA device...
+Rank 3/8 process initialized successfully
+[12:56:39] INFO     Environment initialized:                qgpo_algorithm.py:81
+                    QGPOEnvironment                                             
+Rank 1: Setting up distributed environment...
+Rank 1: Initializing process group with backend nccl...
+Rank 1: Setting CUDA device...
+[12:56:39] INFO     Starting distributed training on 8  train_distributed.py:567
+                    GPUs                                                        
+           INFO     Random seed set to: 42              train_distributed.py:568
+           INFO     Loading configuration from:         train_distributed.py:573
+                    ../config.py                                                
+Rank 4: Setting up distributed environment...
+Rank 4: Initializing process group with backend nccl...
+Rank 4: Setting CUDA device...
+Rank 1/8 process initialized successfully
+[12:56:39] INFO     Environment initialized:                qgpo_algorithm.py:81
+                    QGPOEnvironment                                             
+Rank 6: Setting up distributed environment...
+Rank 6: Initializing process group with backend nccl...
+Rank 6: Setting CUDA device...
+Rank 2: Setting up distributed environment...
+Rank 2: Initializing process group with backend nccl...
+Rank 2: Setting CUDA device...
+Rank 7: Setting up distributed environment...
+Rank 7: Initializing process group with backend nccl...
+[12:56:40] INFO     Experiment directory:               train_distributed.py:584
+                    ../experiments/qgpo_soter_8gpu_2025                         
+                    0829_125627                                                 
+Rank 7: Setting CUDA device...
+           INFO     Configuration saved to:             train_distributed.py:590
+                    ../experiments/qgpo_soter_8gpu_2025                         
+                    0829_125627/config.json                                     
+           INFO     Starting run_distributed_training   train_distributed.py:595
+                    function...                                                 
+Rank 0: Setting up distributed environment...
+Rank 0: Initializing process group with backend nccl...
+Rank 0: Setting CUDA device...
+Rank 5: Setting up distributed environment...
+Rank 5: Initializing process group with backend nccl...
+Rank 5: Setting CUDA device...
+Rank 0/8 process initialized successfully
+           INFO     Starting distributed training on 8  train_distributed.py:471
+                    GPUs                                                        
+           INFO     Experiment directory:               train_distributed.py:472
+                    ../experiments/qgpo_soter_8gpu_2025                         
+                    0829_125627                                                 
+           INFO     Creating DistributedQGPOAlgorithm   train_distributed.py:476
+                    instance...                                                 
+Rank 4/8 process initialized successfully
+[12:56:40] INFO     Environment initialized:                qgpo_algorithm.py:81
+                    QGPOEnvironment                                             
+Rank 6/8 process initialized successfully
+[12:56:41] INFO     Environment initialized:                qgpo_algorithm.py:81
+                    QGPOEnvironment                                             
+Rank 2/8 process initialized successfully
+[12:56:41] INFO     Environment initialized:                qgpo_algorithm.py:81
+                    QGPOEnvironment                                             
+Rank 7/8 process initialized successfully
+[12:56:41] INFO     Environment initialized:                qgpo_algorithm.py:81
+                    QGPOEnvironment                                             
+[12:56:41] INFO     Environment initialized:                qgpo_algorithm.py:81
+                    QGPOEnvironment                                             
+Rank 5/8 process initialized successfully
+[12:56:42] INFO     Environment initialized:                qgpo_algorithm.py:81
+                    QGPOEnvironment                                             
+[12:56:49] INFO     Policy network parameters:             qgpo_algorithm.py:140
+                    1,036,941,320                                               
+           INFO     Critic network parameters: 59,052,034  qgpo_algorithm.py:141
+[12:56:49] INFO     Policy network parameters:             qgpo_algorithm.py:140
+                    1,036,941,320                                               
+           INFO     Critic network parameters: 59,052,034  qgpo_algorithm.py:141
+[12:56:49] INFO     Policy network parameters:             qgpo_algorithm.py:140
+                    1,036,941,320                                               
+           INFO     Critic network parameters: 59,052,034  qgpo_algorithm.py:141
+[12:56:49] INFO     Policy network parameters:             qgpo_algorithm.py:140
+                    1,036,941,320                                               
+           INFO     Critic network parameters: 59,052,034  qgpo_algorithm.py:141
+[12:56:49] INFO     Policy network parameters:             qgpo_algorithm.py:140
+                    1,036,941,320                                               
+           INFO     Critic network parameters: 59,052,034  qgpo_algorithm.py:141
+[12:56:49] INFO     Policy network parameters:             qgpo_algorithm.py:140
+                    1,036,941,320                                               
+           INFO     Critic network parameters: 59,052,034  qgpo_algorithm.py:141
+           INFO     Loaded 1000 trajectories with 100000   dataset_manager.py:78
+                    transitions                                                 
+           INFO     Dataset setup complete. Dataset size: dataset_manager.py:191
+                    100000                                                      
+           INFO     Dataset and buffers initialized        qgpo_algorithm.py:159
+           INFO     Optimizers initialized                 qgpo_algorithm.py:182
+2025-08-29 12:56:49 - QGPOLogger - INFO - Logger initialized. Log directory: /root/GRL-tensortuing/experiment829/logs
+           INFO     Logger initialized. Log directory:              logger.py:50
+                    /root/GRL-tensortuing/experiment829/logs                    
+           INFO     Utility components initialized         qgpo_algorithm.py:214
+[12:56:49] INFO     Policy network parameters:             qgpo_algorithm.py:140
+                    1,036,941,320                                               
+           INFO     QGPO Algorithm initialized successfully qgpo_algorithm.py:74
+           INFO     Critic network parameters: 59,052,034  qgpo_algorithm.py:141
+           INFO     Loaded 1000 trajectories with 100000   dataset_manager.py:78
+                    transitions                                                 
+           INFO     Dataset setup complete. Dataset size: dataset_manager.py:191
+                    100000                                                      
+           INFO     Dataset and buffers initialized        qgpo_algorithm.py:159
+           INFO     Optimizers initialized                 qgpo_algorithm.py:182
+2025-08-29 12:56:49 - QGPOLogger - INFO - Logger initialized. Log directory: /root/GRL-tensortuing/experiment829/logs
+           INFO     Logger initialized. Log directory:              logger.py:50
+                    /root/GRL-tensortuing/experiment829/logs                    
+           INFO     Utility components initialized         qgpo_algorithm.py:214
+           INFO     QGPO Algorithm initialized successfully qgpo_algorithm.py:74
+           INFO     Loaded 1000 trajectories with 100000   dataset_manager.py:78
+                    transitions                                                 
+           INFO     Dataset setup complete. Dataset size: dataset_manager.py:191
+                    100000                                                      
+           INFO     Dataset and buffers initialized        qgpo_algorithm.py:159
+           INFO     Optimizers initialized                 qgpo_algorithm.py:182
+2025-08-29 12:56:49 - QGPOLogger - INFO - Logger initialized. Log directory: /root/GRL-tensortuing/experiment829/logs
+           INFO     Logger initialized. Log directory:              logger.py:50
+                    /root/GRL-tensortuing/experiment829/logs                    
+           INFO     Utility components initialized         qgpo_algorithm.py:214
+           INFO     QGPO Algorithm initialized successfully qgpo_algorithm.py:74
+           INFO     Loaded 1000 trajectories with 100000   dataset_manager.py:78
+                    transitions                                                 
+           INFO     Dataset setup complete. Dataset size: dataset_manager.py:191
+                    100000                                                      
+           INFO     Dataset and buffers initialized        qgpo_algorithm.py:159
+           INFO     Optimizers initialized                 qgpo_algorithm.py:182
+2025-08-29 12:56:49 - QGPOLogger - INFO - Logger initialized. Log directory: /root/GRL-tensortuing/experiment829/logs
+           INFO     Logger initialized. Log directory:              logger.py:50
+                    /root/GRL-tensortuing/experiment829/logs                    
+           INFO     Utility components initialized         qgpo_algorithm.py:214
+           INFO     QGPO Algorithm initialized successfully qgpo_algorithm.py:74
+[12:56:50] INFO     Loaded 1000 trajectories with 100000   dataset_manager.py:78
+                    transitions                                                 
+           INFO     Dataset setup complete. Dataset size: dataset_manager.py:191
+                    100000                                                      
+           INFO     Dataset and buffers initialized        qgpo_algorithm.py:159
+           INFO     Optimizers initialized                 qgpo_algorithm.py:182
+2025-08-29 12:56:50 - QGPOLogger - INFO - Logger initialized. Log directory: /root/GRL-tensortuing/experiment829/logs
+           INFO     Logger initialized. Log directory:              logger.py:50
+                    /root/GRL-tensortuing/experiment829/logs                    
+           INFO     Utility components initialized         qgpo_algorithm.py:214
+           INFO     QGPO Algorithm initialized successfully qgpo_algorithm.py:74
+[12:56:50] INFO     Loaded 1000 trajectories with 100000   dataset_manager.py:78
+                    transitions                                                 
+           INFO     Dataset setup complete. Dataset size: dataset_manager.py:191
+                    100000                                                      
+           INFO     Dataset and buffers initialized        qgpo_algorithm.py:159
+           INFO     Optimizers initialized                 qgpo_algorithm.py:182
+2025-08-29 12:56:50 - QGPOLogger - INFO - Logger initialized. Log directory: /root/GRL-tensortuing/experiment829/logs
+           INFO     Logger initialized. Log directory:              logger.py:50
+                    /root/GRL-tensortuing/experiment829/logs                    
+           INFO     Utility components initialized         qgpo_algorithm.py:214
+           INFO     QGPO Algorithm initialized successfully qgpo_algorithm.py:74
+aae9b130f54b:3800015:3800015 [0] NCCL INFO Bootstrap : Using eth0:172.17.0.19<0>
+aae9b130f54b:3800015:3800015 [0] NCCL INFO NET/Plugin : dlerror=libnccl-net.so: cannot open shared object file: No such file or directory No plugin found (libnccl-net.so), using internal implementation
+aae9b130f54b:3800015:3800015 [0] NCCL INFO cudaDriverVersion 12040
+NCCL version 2.20.5+cuda12.4
+[12:56:50] INFO     Policy network parameters:             qgpo_algorithm.py:140
+                    1,036,941,320                                               
+           INFO     Critic network parameters: 59,052,034  qgpo_algorithm.py:141
+aae9b130f54b:3800018:3800018 [3] NCCL INFO cudaDriverVersion 12040
+aae9b130f54b:3800018:3800018 [3] NCCL INFO Bootstrap : Using eth0:172.17.0.19<0>
+aae9b130f54b:3800016:3800016 [1] NCCL INFO cudaDriverVersion 12040
+aae9b130f54b:3800018:3800018 [3] NCCL INFO NET/Plugin : dlerror=libnccl-net.so: cannot open shared object file: No such file or directory No plugin found (libnccl-net.so), using internal implementation
+aae9b130f54b:3800016:3800016 [1] NCCL INFO Bootstrap : Using eth0:172.17.0.19<0>
+aae9b130f54b:3800016:3800016 [1] NCCL INFO NET/Plugin : dlerror=libnccl-net.so: cannot open shared object file: No such file or directory No plugin found (libnccl-net.so), using internal implementation
+aae9b130f54b:3800019:3800019 [4] NCCL INFO cudaDriverVersion 12040
+aae9b130f54b:3800019:3800019 [4] NCCL INFO Bootstrap : Using eth0:172.17.0.19<0>
+aae9b130f54b:3800019:3800019 [4] NCCL INFO NET/Plugin : dlerror=libnccl-net.so: cannot open shared object file: No such file or directory No plugin found (libnccl-net.so), using internal implementation
+aae9b130f54b:3800017:3800017 [2] NCCL INFO cudaDriverVersion 12040
+aae9b130f54b:3800017:3800017 [2] NCCL INFO Bootstrap : Using eth0:172.17.0.19<0>
+aae9b130f54b:3800017:3800017 [2] NCCL INFO NET/Plugin : dlerror=libnccl-net.so: cannot open shared object file: No such file or directory No plugin found (libnccl-net.so), using internal implementation
+aae9b130f54b:3800021:3800021 [6] NCCL INFO cudaDriverVersion 12040
+aae9b130f54b:3800021:3800021 [6] NCCL INFO Bootstrap : Using eth0:172.17.0.19<0>
+aae9b130f54b:3800021:3800021 [6] NCCL INFO NET/Plugin : dlerror=libnccl-net.so: cannot open shared object file: No such file or directory No plugin found (libnccl-net.so), using internal implementation
+[12:56:50] INFO     Loaded 1000 trajectories with 100000   dataset_manager.py:78
+                    transitions                                                 
+           INFO     Dataset setup complete. Dataset size: dataset_manager.py:191
+                    100000                                                      
+           INFO     Dataset and buffers initialized        qgpo_algorithm.py:159
+           INFO     Optimizers initialized                 qgpo_algorithm.py:182
+2025-08-29 12:56:50 - QGPOLogger - INFO - Logger initialized. Log directory: /root/GRL-tensortuing/experiment829/logs
+           INFO     Logger initialized. Log directory:              logger.py:50
+                    /root/GRL-tensortuing/experiment829/logs                    
+           INFO     Utility components initialized         qgpo_algorithm.py:214
+           INFO     QGPO Algorithm initialized successfully qgpo_algorithm.py:74
+aae9b130f54b:3800022:3800022 [7] NCCL INFO cudaDriverVersion 12040
+aae9b130f54b:3800022:3800022 [7] NCCL INFO Bootstrap : Using eth0:172.17.0.19<0>
+aae9b130f54b:3800022:3800022 [7] NCCL INFO NET/Plugin : dlerror=libnccl-net.so: cannot open shared object file: No such file or directory No plugin found (libnccl-net.so), using internal implementation
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Failed to open libibverbs.so[.1]
+aae9b130f54b:3800015:3801008 [0] NCCL INFO NET/Socket : Using [0]eth0:172.17.0.19<0>
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Using non-device net plugin version 0
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Using network Socket
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Failed to open libibverbs.so[.1]
+aae9b130f54b:3800019:3801011 [4] NCCL INFO NET/Socket : Using [0]eth0:172.17.0.19<0>
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Using non-device net plugin version 0
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Using network Socket
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Failed to open libibverbs.so[.1]
+aae9b130f54b:3800016:3801010 [1] NCCL INFO NET/Socket : Using [0]eth0:172.17.0.19<0>
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Using non-device net plugin version 0
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Using network Socket
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Failed to open libibverbs.so[.1]
+aae9b130f54b:3800018:3801009 [3] NCCL INFO NET/Socket : Using [0]eth0:172.17.0.19<0>
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Using non-device net plugin version 0
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Using network Socket
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Failed to open libibverbs.so[.1]
+aae9b130f54b:3800017:3801012 [2] NCCL INFO NET/Socket : Using [0]eth0:172.17.0.19<0>
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Using non-device net plugin version 0
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Using network Socket
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Failed to open libibverbs.so[.1]
+aae9b130f54b:3800021:3801013 [6] NCCL INFO NET/Socket : Using [0]eth0:172.17.0.19<0>
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Using non-device net plugin version 0
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Using network Socket
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Failed to open libibverbs.so[.1]
+aae9b130f54b:3800022:3801014 [7] NCCL INFO NET/Socket : Using [0]eth0:172.17.0.19<0>
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Using non-device net plugin version 0
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Using network Socket
+           INFO     Loaded 1000 trajectories with 100000   dataset_manager.py:78
+                    transitions                                                 
+           INFO     Dataset setup complete. Dataset size: dataset_manager.py:191
+                    100000                                                      
+           INFO     Dataset and buffers initialized        qgpo_algorithm.py:159
+           INFO     Optimizers initialized                 qgpo_algorithm.py:182
+2025-08-29 12:56:50 - QGPOLogger - INFO - Logger initialized. Log directory: /root/GRL-tensortuing/experiment829/logs
+           INFO     Logger initialized. Log directory:              logger.py:50
+                    /root/GRL-tensortuing/experiment829/logs                    
+           INFO     Utility components initialized         qgpo_algorithm.py:214
+           INFO     QGPO Algorithm initialized successfully qgpo_algorithm.py:74
+aae9b130f54b:3800020:3800020 [5] NCCL INFO cudaDriverVersion 12040
+aae9b130f54b:3800020:3800020 [5] NCCL INFO Bootstrap : Using eth0:172.17.0.19<0>
+aae9b130f54b:3800020:3800020 [5] NCCL INFO NET/Plugin : dlerror=libnccl-net.so: cannot open shared object file: No such file or directory No plugin found (libnccl-net.so), using internal implementation
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Failed to open libibverbs.so[.1]
+aae9b130f54b:3800020:3801015 [5] NCCL INFO NET/Socket : Using [0]eth0:172.17.0.19<0>
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Using non-device net plugin version 0
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Using network Socket
+aae9b130f54b:3800020:3801015 [5] NCCL INFO comm 0x32c0b620 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId ad000 commId 0x28c413d9c461d3b7 - Init START
+aae9b130f54b:3800019:3801011 [4] NCCL INFO comm 0x407c83e0 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId a9000 commId 0x28c413d9c461d3b7 - Init START
+aae9b130f54b:3800018:3801009 [3] NCCL INFO comm 0x364651c0 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 68000 commId 0x28c413d9c461d3b7 - Init START
+aae9b130f54b:3800015:3801008 [0] NCCL INFO comm 0x1941dd70 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 3f000 commId 0x28c413d9c461d3b7 - Init START
+aae9b130f54b:3800016:3801010 [1] NCCL INFO comm 0x27e94060 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 44000 commId 0x28c413d9c461d3b7 - Init START
+aae9b130f54b:3800022:3801014 [7] NCCL INFO comm 0x231562e0 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId d5000 commId 0x28c413d9c461d3b7 - Init START
+aae9b130f54b:3800017:3801012 [2] NCCL INFO comm 0x37d0db50 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 62000 commId 0x28c413d9c461d3b7 - Init START
+aae9b130f54b:3800021:3801013 [6] NCCL INFO comm 0x15978970 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId d2000 commId 0x28c413d9c461d3b7 - Init START
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Setting affinity for GPU 5 to ffffffff,00000000,ffffffff,00000000
+aae9b130f54b:3800020:3801015 [5] NCCL INFO NVLS multicast support is not available on dev 5
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Setting affinity for GPU 6 to ffffffff,00000000,ffffffff,00000000
+aae9b130f54b:3800021:3801013 [6] NCCL INFO NVLS multicast support is not available on dev 6
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Setting affinity for GPU 1 to ffffffff,00000000,ffffffff
+aae9b130f54b:3800016:3801010 [1] NCCL INFO NVLS multicast support is not available on dev 1
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Setting affinity for GPU 3 to ffffffff,00000000,ffffffff
+aae9b130f54b:3800018:3801009 [3] NCCL INFO NVLS multicast support is not available on dev 3
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Setting affinity for GPU 4 to ffffffff,00000000,ffffffff,00000000
+aae9b130f54b:3800019:3801011 [4] NCCL INFO NVLS multicast support is not available on dev 4
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Setting affinity for GPU 7 to ffffffff,00000000,ffffffff,00000000
+aae9b130f54b:3800022:3801014 [7] NCCL INFO NVLS multicast support is not available on dev 7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Setting affinity for GPU 0 to ffffffff,00000000,ffffffff
+aae9b130f54b:3800015:3801008 [0] NCCL INFO NVLS multicast support is not available on dev 0
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Setting affinity for GPU 2 to ffffffff,00000000,ffffffff
+aae9b130f54b:3800017:3801012 [2] NCCL INFO NVLS multicast support is not available on dev 2
+aae9b130f54b:3800019:3801011 [4] NCCL INFO comm 0x407c83e0 rank 4 nRanks 8 nNodes 1 localRanks 8 localRank 4 MNNVL 0
+aae9b130f54b:3800018:3801009 [3] NCCL INFO comm 0x364651c0 rank 3 nRanks 8 nNodes 1 localRanks 8 localRank 3 MNNVL 0
+aae9b130f54b:3800016:3801010 [1] NCCL INFO comm 0x27e94060 rank 1 nRanks 8 nNodes 1 localRanks 8 localRank 1 MNNVL 0
+aae9b130f54b:3800017:3801012 [2] NCCL INFO comm 0x37d0db50 rank 2 nRanks 8 nNodes 1 localRanks 8 localRank 2 MNNVL 0
+aae9b130f54b:3800015:3801008 [0] NCCL INFO comm 0x1941dd70 rank 0 nRanks 8 nNodes 1 localRanks 8 localRank 0 MNNVL 0
+aae9b130f54b:3800020:3801015 [5] NCCL INFO comm 0x32c0b620 rank 5 nRanks 8 nNodes 1 localRanks 8 localRank 5 MNNVL 0
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 00/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Trees [0] 5/-1/-1->4->3 [1] 5/-1/-1->4->3 [2] 5/-1/-1->4->3 [3] 5/-1/-1->4->3 [4] 5/-1/-1->4->3 [5] 5/-1/-1->4->3 [6] 5/-1/-1->4->3 [7] 5/-1/-1->4->3 [8] 5/-1/-1->4->3 [9] 5/-1/-1->4->3 [10] 5/-1/-1->4->3 [11] 5/-1/-1->4->3 [12] 5/-1/-1->4->3 [13] 5/-1/-1->4->3 [14] 5/-1/-1->4->3 [15] 5/-1/-1->4->3 [16] 5/-1/-1->4->3 [17] 5/-1/-1->4->3 [18] 5/-1/-1->4->3 [19] 5/-1/-1->4->3 [20] 5/-1/-1->4->3 [21] 5/-1/-1->4->3 [22] 5/-1/-1->4->3 [23] 5/-1/-1->4->3
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Trees [0] 3/-1/-1->2->1 [1] 3/-1/-1->2->1 [2] 3/-1/-1->2->1 [3] 3/-1/-1->2->1 [4] 3/-1/-1->2->1 [5] 3/-1/-1->2->1 [6] 3/-1/-1->2->1 [7] 3/-1/-1->2->1 [8] 3/-1/-1->2->1 [9] 3/-1/-1->2->1 [10] 3/-1/-1->2->1 [11] 3/-1/-1->2->1 [12] 3/-1/-1->2->1 [13] 3/-1/-1->2->1 [14] 3/-1/-1->2->1 [15] 3/-1/-1->2->1 [16] 3/-1/-1->2->1 [17] 3/-1/-1->2->1 [18] 3/-1/-1->2->1 [19] 3/-1/-1->2->1 [20] 3/-1/-1->2->1 [21] 3/-1/-1->2->1 [22] 3/-1/-1->2->1 [23] 3/-1/-1->2->1
+aae9b130f54b:3800019:3801011 [4] NCCL INFO P2P Chunksize set to 524288
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 01/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800017:3801012 [2] NCCL INFO P2P Chunksize set to 524288
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Trees [0] 4/-1/-1->3->2 [1] 4/-1/-1->3->2 [2] 4/-1/-1->3->2 [3] 4/-1/-1->3->2 [4] 4/-1/-1->3->2 [5] 4/-1/-1->3->2 [6] 4/-1/-1->3->2 [7] 4/-1/-1->3->2 [8] 4/-1/-1->3->2 [9] 4/-1/-1->3->2 [10] 4/-1/-1->3->2 [11] 4/-1/-1->3->2 [12] 4/-1/-1->3->2 [13] 4/-1/-1->3->2 [14] 4/-1/-1->3->2 [15] 4/-1/-1->3->2 [16] 4/-1/-1->3->2 [17] 4/-1/-1->3->2 [18] 4/-1/-1->3->2 [19] 4/-1/-1->3->2 [20] 4/-1/-1->3->2 [21] 4/-1/-1->3->2 [22] 4/-1/-1->3->2 [23] 4/-1/-1->3->2
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 02/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800018:3801009 [3] NCCL INFO P2P Chunksize set to 524288
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 03/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Trees [0] 2/-1/-1->1->0 [1] 2/-1/-1->1->0 [2] 2/-1/-1->1->0 [3] 2/-1/-1->1->0 [4] 2/-1/-1->1->0 [5] 2/-1/-1->1->0 [6] 2/-1/-1->1->0 [7] 2/-1/-1->1->0 [8] 2/-1/-1->1->0 [9] 2/-1/-1->1->0 [10] 2/-1/-1->1->0 [11] 2/-1/-1->1->0 [12] 2/-1/-1->1->0 [13] 2/-1/-1->1->0 [14] 2/-1/-1->1->0 [15] 2/-1/-1->1->0 [16] 2/-1/-1->1->0 [17] 2/-1/-1->1->0 [18] 2/-1/-1->1->0 [19] 2/-1/-1->1->0 [20] 2/-1/-1->1->0 [21] 2/-1/-1->1->0 [22] 2/-1/-1->1->0 [23] 2/-1/-1->1->0
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 04/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800016:3801010 [1] NCCL INFO P2P Chunksize set to 524288
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 05/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 06/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 07/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 08/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 09/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 10/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 11/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 12/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 13/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 14/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 15/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 16/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Trees [0] 6/-1/-1->5->4 [1] 6/-1/-1->5->4 [2] 6/-1/-1->5->4 [3] 6/-1/-1->5->4 [4] 6/-1/-1->5->4 [5] 6/-1/-1->5->4 [6] 6/-1/-1->5->4 [7] 6/-1/-1->5->4 [8] 6/-1/-1->5->4 [9] 6/-1/-1->5->4 [10] 6/-1/-1->5->4 [11] 6/-1/-1->5->4 [12] 6/-1/-1->5->4 [13] 6/-1/-1->5->4 [14] 6/-1/-1->5->4 [15] 6/-1/-1->5->4 [16] 6/-1/-1->5->4 [17] 6/-1/-1->5->4 [18] 6/-1/-1->5->4 [19] 6/-1/-1->5->4 [20] 6/-1/-1->5->4 [21] 6/-1/-1->5->4 [22] 6/-1/-1->5->4 [23] 6/-1/-1->5->4
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 17/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800020:3801015 [5] NCCL INFO P2P Chunksize set to 524288
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 18/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 19/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 20/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 21/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 22/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 23/24 :    0   1   2   3   4   5   6   7
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] 1/-1/-1->0->-1 [7] 1/-1/-1->0->-1 [8] 1/-1/-1->0->-1 [9] 1/-1/-1->0->-1 [10] 1/-1/-1->0->-1 [11] 1/-1/-1->0->-1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] 1/-1/-1->0->-1 [19] 1/-1/-1->0->-1 [20] 1/-1/-1->0->-1 [21] 1/-1/-1->0->-1 [22] 1/-1/-1->0->-1 [23] 1/-1/-1->0->-1
+aae9b130f54b:3800015:3801008 [0] NCCL INFO P2P Chunksize set to 524288
+aae9b130f54b:3800022:3801014 [7] NCCL INFO comm 0x231562e0 rank 7 nRanks 8 nNodes 1 localRanks 8 localRank 7 MNNVL 0
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Trees [0] -1/-1/-1->7->6 [1] -1/-1/-1->7->6 [2] -1/-1/-1->7->6 [3] -1/-1/-1->7->6 [4] -1/-1/-1->7->6 [5] -1/-1/-1->7->6 [6] -1/-1/-1->7->6 [7] -1/-1/-1->7->6 [8] -1/-1/-1->7->6 [9] -1/-1/-1->7->6 [10] -1/-1/-1->7->6 [11] -1/-1/-1->7->6 [12] -1/-1/-1->7->6 [13] -1/-1/-1->7->6 [14] -1/-1/-1->7->6 [15] -1/-1/-1->7->6 [16] -1/-1/-1->7->6 [17] -1/-1/-1->7->6 [18] -1/-1/-1->7->6 [19] -1/-1/-1->7->6 [20] -1/-1/-1->7->6 [21] -1/-1/-1->7->6 [22] -1/-1/-1->7->6 [23] -1/-1/-1->7->6
+aae9b130f54b:3800022:3801014 [7] NCCL INFO P2P Chunksize set to 524288
+aae9b130f54b:3800021:3801013 [6] NCCL INFO comm 0x15978970 rank 6 nRanks 8 nNodes 1 localRanks 8 localRank 6 MNNVL 0
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Trees [0] 7/-1/-1->6->5 [1] 7/-1/-1->6->5 [2] 7/-1/-1->6->5 [3] 7/-1/-1->6->5 [4] 7/-1/-1->6->5 [5] 7/-1/-1->6->5 [6] 7/-1/-1->6->5 [7] 7/-1/-1->6->5 [8] 7/-1/-1->6->5 [9] 7/-1/-1->6->5 [10] 7/-1/-1->6->5 [11] 7/-1/-1->6->5 [12] 7/-1/-1->6->5 [13] 7/-1/-1->6->5 [14] 7/-1/-1->6->5 [15] 7/-1/-1->6->5 [16] 7/-1/-1->6->5 [17] 7/-1/-1->6->5 [18] 7/-1/-1->6->5 [19] 7/-1/-1->6->5 [20] 7/-1/-1->6->5 [21] 7/-1/-1->6->5 [22] 7/-1/-1->6->5 [23] 7/-1/-1->6->5
+aae9b130f54b:3800021:3801013 [6] NCCL INFO P2P Chunksize set to 524288
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 00/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 01/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 02/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 03/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 04/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 05/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 06/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 07/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 08/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 09/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 10/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 11/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 12/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 13/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 14/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 00/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 01/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 02/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 03/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 04/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 05/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 06/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 07/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 15/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 08/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 09/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 16/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 10/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 17/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 11/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 18/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 12/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 19/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 13/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 20/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 14/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 21/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 15/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 22/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 16/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 23/0 : 6[6] -> 7[7] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 17/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 00/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 18/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 01/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 19/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 02/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 20/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 03/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 21/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 04/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 05/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 06/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 07/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 08/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 09/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 10/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 11/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 12/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 13/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 14/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 22/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 23/0 : 5[5] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 15/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 16/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 17/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 18/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 19/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 20/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 21/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 22/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 23/0 : 1[1] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 00/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 01/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 02/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 03/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 04/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 05/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 06/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 07/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 08/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 00/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 09/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 01/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 10/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 02/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 11/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 03/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 12/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 04/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 13/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 05/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 14/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 06/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 15/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 07/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 16/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 08/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 17/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 09/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 18/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 19/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 10/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 20/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 11/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 00/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 21/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 12/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 01/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 22/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 13/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 02/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 23/0 : 2[2] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 14/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 03/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 15/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 04/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 16/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 05/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 17/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 18/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 06/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 19/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 07/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 20/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 08/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 21/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 09/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 22/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 10/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 23/0 : 7[7] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 00/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 11/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 12/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 01/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 13/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 02/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 14/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 15/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 03/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 16/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 04/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 17/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 05/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 18/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 19/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 06/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 20/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 07/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 21/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 08/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 22/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 23/0 : 3[3] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 09/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 10/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 11/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 12/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 13/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 14/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 15/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 16/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 17/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 18/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 19/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 20/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 21/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 22/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 23/0 : 4[4] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Connected all rings
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Connected all rings
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Connected all rings
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 00/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 01/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 02/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 03/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Connected all rings
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 04/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Connected all rings
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 05/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 06/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 07/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 08/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 09/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Connected all rings
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Connected all rings
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Connected all rings
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 10/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 11/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 12/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 00/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 13/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 01/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 14/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 02/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 15/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 03/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 16/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 04/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 17/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 05/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 18/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 06/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 19/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 07/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 20/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 08/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 21/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 09/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 22/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 10/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Channel 23/0 : 7[7] -> 6[6] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 11/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 12/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 13/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 14/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 15/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 16/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 00/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 17/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 01/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 18/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 02/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 00/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 19/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 03/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 01/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 20/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 04/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 00/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 02/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 00/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 21/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 05/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 01/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 01/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 03/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 00/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 22/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 06/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 02/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 02/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 04/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 01/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Channel 23/0 : 1[1] -> 0[0] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 07/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 03/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 03/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 05/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 02/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 08/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 04/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 04/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 06/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 05/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 09/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 05/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 07/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 06/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 10/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 06/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 08/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 07/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 03/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 07/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 11/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 08/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 08/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 04/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 12/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 09/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 09/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 05/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 13/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 10/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 10/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 06/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 14/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 11/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 11/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 07/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 15/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 12/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 12/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 08/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 16/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 13/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 13/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 09/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 17/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 14/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 14/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 10/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 18/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 15/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 15/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 11/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 19/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 09/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 12/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 16/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 10/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 20/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 13/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 17/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 11/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 21/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 12/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 18/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 16/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 14/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 13/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 17/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 19/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 15/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 14/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 22/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 18/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 20/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 16/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 15/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Channel 23/0 : 6[6] -> 5[5] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 19/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 21/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 17/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 16/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 20/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 22/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 18/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 17/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 21/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Channel 23/0 : 3[3] -> 2[2] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 22/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 18/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Channel 23/0 : 5[5] -> 4[4] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 19/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 19/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 20/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 20/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 21/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 21/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 22/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Channel 23/0 : 4[4] -> 3[3] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 22/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Channel 23/0 : 2[2] -> 1[1] via P2P/CUMEM/read
+aae9b130f54b:3800015:3801008 [0] NCCL INFO Connected all trees
+aae9b130f54b:3800015:3801008 [0] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+aae9b130f54b:3800015:3801008 [0] NCCL INFO 24 coll channels, 0 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+aae9b130f54b:3800016:3801010 [1] NCCL INFO Connected all trees
+aae9b130f54b:3800016:3801010 [1] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+aae9b130f54b:3800016:3801010 [1] NCCL INFO 24 coll channels, 0 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+aae9b130f54b:3800017:3801012 [2] NCCL INFO Connected all trees
+aae9b130f54b:3800017:3801012 [2] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+aae9b130f54b:3800017:3801012 [2] NCCL INFO 24 coll channels, 0 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+aae9b130f54b:3800018:3801009 [3] NCCL INFO Connected all trees
+aae9b130f54b:3800018:3801009 [3] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+aae9b130f54b:3800018:3801009 [3] NCCL INFO 24 coll channels, 0 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+aae9b130f54b:3800022:3801014 [7] NCCL INFO Connected all trees
+aae9b130f54b:3800022:3801014 [7] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+aae9b130f54b:3800022:3801014 [7] NCCL INFO 24 coll channels, 0 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+aae9b130f54b:3800019:3801011 [4] NCCL INFO Connected all trees
+aae9b130f54b:3800019:3801011 [4] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+aae9b130f54b:3800019:3801011 [4] NCCL INFO 24 coll channels, 0 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+aae9b130f54b:3800020:3801015 [5] NCCL INFO Connected all trees
+aae9b130f54b:3800021:3801013 [6] NCCL INFO Connected all trees
+aae9b130f54b:3800020:3801015 [5] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+aae9b130f54b:3800020:3801015 [5] NCCL INFO 24 coll channels, 0 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+aae9b130f54b:3800021:3801013 [6] NCCL INFO threadThresholds 8/8/64 | 64/8/64 | 512 | 512
+aae9b130f54b:3800021:3801013 [6] NCCL INFO 24 coll channels, 0 collnet channels, 0 nvls channels, 32 p2p channels, 32 p2p channels per peer
+aae9b130f54b:3800019:3801011 [4] NCCL INFO comm 0x407c83e0 rank 4 nranks 8 cudaDev 4 nvmlDev 4 busId a9000 commId 0x28c413d9c461d3b7 - Init COMPLETE
+aae9b130f54b:3800021:3801013 [6] NCCL INFO comm 0x15978970 rank 6 nranks 8 cudaDev 6 nvmlDev 6 busId d2000 commId 0x28c413d9c461d3b7 - Init COMPLETE
+aae9b130f54b:3800022:3801014 [7] NCCL INFO comm 0x231562e0 rank 7 nranks 8 cudaDev 7 nvmlDev 7 busId d5000 commId 0x28c413d9c461d3b7 - Init COMPLETE
+aae9b130f54b:3800018:3801009 [3] NCCL INFO comm 0x364651c0 rank 3 nranks 8 cudaDev 3 nvmlDev 3 busId 68000 commId 0x28c413d9c461d3b7 - Init COMPLETE
+aae9b130f54b:3800015:3801008 [0] NCCL INFO comm 0x1941dd70 rank 0 nranks 8 cudaDev 0 nvmlDev 0 busId 3f000 commId 0x28c413d9c461d3b7 - Init COMPLETE
+aae9b130f54b:3800020:3801015 [5] NCCL INFO comm 0x32c0b620 rank 5 nranks 8 cudaDev 5 nvmlDev 5 busId ad000 commId 0x28c413d9c461d3b7 - Init COMPLETE
+aae9b130f54b:3800016:3801010 [1] NCCL INFO comm 0x27e94060 rank 1 nranks 8 cudaDev 1 nvmlDev 1 busId 44000 commId 0x28c413d9c461d3b7 - Init COMPLETE
+aae9b130f54b:3800017:3801012 [2] NCCL INFO comm 0x37d0db50 rank 2 nranks 8 cudaDev 2 nvmlDev 2 busId 62000 commId 0x28c413d9c461d3b7 - Init COMPLETE
+[12:56:55] INFO     DistributedQGPOAlgorithm instance   train_distributed.py:486
+                    created successfully!                                       
+           INFO     Training for 100 epochs (starting   train_distributed.py:505
+                    from epoch 0)                                               
+           INFO     Starting distributed QGPO training  train_distributed.py:310
+                    on 8 GPUs...                                                
+Epoch 0:   0%|          | 0/97 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/97 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/97 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/97 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/97 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/97 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/97 [00:00<?, ?it/s]Epoch 0:   0%|          | 0/97 [00:00<?, ?it/s][rank5]:[W829 12:56:59.987314982 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank2]:[W829 12:56:59.996643458 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank7]:[W829 12:56:59.005606304 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank4]:[W829 12:56:59.009510473 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank1]:[W829 12:56:59.009770435 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank3]:[W829 12:56:59.009781931 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank6]:[W829 12:56:59.020100014 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+[rank0]:[W829 12:56:59.025138213 reducer.cpp:1400] Warning: find_unused_parameters=True was specified in DDP constructor, but did not find any unused parameters in the forward pass. This flag results in an extra traversal of the autograd graph every iteration,  which can adversely affect performance. If your model indeed never has any unused parameters in the forward pass, consider turning this flag off. Note that this warning may be a false positive if your model has flow control causing later iterations to have unused parameters. (function operator())
+Epoch 0:   0%|          | 0/97 [00:24<?, ?it/s, policy_loss=1.4291, critic_loss=0.9860]Epoch 0:   1%|          | 1/97 [00:24<39:59, 25.00s/it, policy_loss=1.4291, critic_loss=0.9860]Epoch 0:   0%|          | 0/97 [00:24<?, ?it/s, policy_loss=1.4123, critic_loss=1.2222]Epoch 0:   1%|          | 1/97 [00:25<40:00, 25.01s/it, policy_loss=1.4123, critic_loss=1.2222]Epoch 0:   0%|          | 0/97 [00:25<?, ?it/s, policy_loss=1.4988, critic_loss=1.3091]Epoch 0:   1%|          | 1/97 [00:25<40:22, 25.24s/it, policy_loss=1.4988, critic_loss=1.3091]Epoch 0:   0%|          | 0/97 [00:25<?, ?it/s, policy_loss=1.3771, critic_loss=0.9428]Epoch 0:   1%|          | 1/97 [00:25<40:43, 25.46s/it, policy_loss=1.3771, critic_loss=0.9428]Epoch 0:   0%|          | 0/97 [00:25<?, ?it/s, policy_loss=1.4265, critic_loss=0.9505]Epoch 0:   1%|          | 1/97 [00:25<40:53, 25.56s/it, policy_loss=1.4265, critic_loss=0.9505]Epoch 0:   0%|          | 0/97 [00:25<?, ?it/s, policy_loss=1.5391, critic_loss=1.1289]Epoch 0:   1%|          | 1/97 [00:25<41:28, 25.92s/it, policy_loss=1.5391, critic_loss=1.1289]Epoch 0:   0%|          | 0/97 [00:27<?, ?it/s, policy_loss=1.3820, critic_loss=1.2393]Epoch 0:   1%|          | 1/97 [00:27<44:01, 27.51s/it, policy_loss=1.3820, critic_loss=1.2393]Epoch 0:   0%|          | 0/97 [00:27<?, ?it/s, policy_loss=1.4271, critic_loss=1.0835]Epoch 0:   1%|          | 1/97 [00:27<44:01, 27.52s/it, policy_loss=1.4271, critic_loss=1.0835]Epoch 0:   1%|          | 1/97 [00:38<39:59, 25.00s/it, policy_loss=11.4443, critic_loss=1.1518]Epoch 0:   2%|▏         | 2/97 [00:38<28:48, 18.20s/it, policy_loss=11.4443, critic_loss=1.1518]Epoch 0:   1%|          | 1/97 [00:38<40:00, 25.01s/it, policy_loss=11.3975, critic_loss=0.9004]Epoch 0:   2%|▏         | 2/97 [00:38<28:49, 18.21s/it, policy_loss=11.3975, critic_loss=0.9004]Epoch 0:   1%|          | 1/97 [00:38<40:22, 25.24s/it, policy_loss=11.7867, critic_loss=0.9969]Epoch 0:   2%|▏         | 2/97 [00:38<28:46, 18.17s/it, policy_loss=11.7867, critic_loss=0.9969]Epoch 0:   1%|          | 1/97 [00:38<44:01, 27.51s/it, policy_loss=11.1627, critic_loss=1.0768]Epoch 0:   2%|▏         | 2/97 [00:38<28:08, 17.78s/it, policy_loss=11.1627, critic_loss=1.0768]Epoch 0:   1%|          | 1/97 [00:38<40:53, 25.56s/it, policy_loss=12.0013, critic_loss=1.0111]Epoch 0:   2%|▏         | 2/97 [00:38<28:41, 18.12s/it, policy_loss=12.0013, critic_loss=1.0111]Epoch 0:   1%|          | 1/97 [00:38<40:43, 25.46s/it, policy_loss=10.9207, critic_loss=1.2536]Epoch 0:   2%|▏         | 2/97 [00:38<28:44, 18.15s/it, policy_loss=10.9207, critic_loss=1.2536]Epoch 0:   1%|          | 1/97 [00:38<44:01, 27.52s/it, policy_loss=11.5193, critic_loss=1.2349]Epoch 0:   2%|▏         | 2/97 [00:38<28:10, 17.79s/it, policy_loss=11.5193, critic_loss=1.2349]Epoch 0:   1%|          | 1/97 [00:38<41:28, 25.92s/it, policy_loss=10.8290, critic_loss=1.2873]Epoch 0:   2%|▏         | 2/97 [00:38<28:39, 18.10s/it, policy_loss=10.8290, critic_loss=1.2873]Epoch 0:   2%|▏         | 2/97 [00:48<28:48, 18.20s/it, policy_loss=5.7376, critic_loss=5.5136] Epoch 0:   3%|▎         | 3/97 [00:48<22:58, 14.67s/it, policy_loss=5.7376, critic_loss=5.5136]Epoch 0:   2%|▏         | 2/97 [00:48<28:41, 18.12s/it, policy_loss=5.5839, critic_loss=3.6800] Epoch 0:   3%|▎         | 3/97 [00:48<22:53, 14.61s/it, policy_loss=5.5839, critic_loss=3.6800]Epoch 0:   2%|▏         | 2/97 [00:48<28:46, 18.17s/it, policy_loss=5.4785, critic_loss=4.5750] Epoch 0:   3%|▎         | 3/97 [00:48<22:56, 14.64s/it, policy_loss=5.4785, critic_loss=4.5750]Epoch 0:   2%|▏         | 2/97 [00:48<28:49, 18.21s/it, policy_loss=4.8456, critic_loss=4.1567] Epoch 0:   3%|▎         | 3/97 [00:48<22:59, 14.67s/it, policy_loss=4.8456, critic_loss=4.1567]Epoch 0:   2%|▏         | 2/97 [00:48<28:44, 18.15s/it, policy_loss=5.3974, critic_loss=4.5766] Epoch 0:   3%|▎         | 3/97 [00:48<22:55, 14.63s/it, policy_loss=5.3974, critic_loss=4.5766]Epoch 0:   2%|▏         | 2/97 [00:48<28:10, 17.79s/it, policy_loss=5.6910, critic_loss=4.5682] Epoch 0:   3%|▎         | 3/97 [00:48<22:36, 14.43s/it, policy_loss=5.6910, critic_loss=4.5682]Epoch 0:   2%|▏         | 2/97 [00:48<28:08, 17.78s/it, policy_loss=4.9186, critic_loss=4.5345] Epoch 0:   3%|▎         | 3/97 [00:48<22:37, 14.44s/it, policy_loss=4.9186, critic_loss=4.5345]Epoch 0:   2%|▏         | 2/97 [00:48<28:39, 18.10s/it, policy_loss=4.9366, critic_loss=4.5436] Epoch 0:   3%|▎         | 3/97 [00:48<22:52, 14.60s/it, policy_loss=4.9366, critic_loss=4.5436]Epoch 0:   3%|▎         | 3/97 [00:59<22:58, 14.67s/it, policy_loss=1.0583, critic_loss=1.5781]Epoch 0:   4%|▍         | 4/97 [00:59<20:17, 13.09s/it, policy_loss=1.0583, critic_loss=1.5781]Epoch 0:   3%|▎         | 3/97 [00:59<22:53, 14.61s/it, policy_loss=0.9493, critic_loss=1.7740]Epoch 0:   4%|▍         | 4/97 [00:59<20:13, 13.05s/it, policy_loss=0.9493, critic_loss=1.7740]Epoch 0:   3%|▎         | 3/97 [00:59<22:59, 14.67s/it, policy_loss=1.0876, critic_loss=1.5931]Epoch 0:   4%|▍         | 4/97 [00:59<20:17, 13.09s/it, policy_loss=1.0876, critic_loss=1.5931]Epoch 0:   3%|▎         | 3/97 [00:59<22:56, 14.64s/it, policy_loss=1.1688, critic_loss=2.0330]Epoch 0:   4%|▍         | 4/97 [00:59<20:16, 13.08s/it, policy_loss=1.1688, critic_loss=2.0330]Epoch 0:   3%|▎         | 3/97 [00:59<22:55, 14.63s/it, policy_loss=1.2872, critic_loss=1.5576]Epoch 0:   4%|▍         | 4/97 [00:59<20:15, 13.07s/it, policy_loss=1.2872, critic_loss=1.5576]Epoch 0:   3%|▎         | 3/97 [00:59<22:37, 14.44s/it, policy_loss=0.8989, critic_loss=1.9387]Epoch 0:   4%|▍         | 4/97 [00:59<20:04, 12.95s/it, policy_loss=0.8989, critic_loss=1.9387]Epoch 0:   3%|▎         | 3/97 [00:59<22:36, 14.43s/it, policy_loss=0.9939, critic_loss=1.8005]Epoch 0:   4%|▍         | 4/97 [00:59<20:04, 12.96s/it, policy_loss=0.9939, critic_loss=1.8005]Epoch 0:   3%|▎         | 3/97 [00:59<22:52, 14.60s/it, policy_loss=0.7446, critic_loss=1.4650]Epoch 0:   4%|▍         | 4/97 [00:59<20:13, 13.05s/it, policy_loss=0.7446, critic_loss=1.4650]Epoch 0:   4%|▍         | 4/97 [01:09<20:17, 13.09s/it, policy_loss=1.8259, critic_loss=0.6989]Epoch 0:   5%|▌         | 5/97 [01:10<18:35, 12.13s/it, policy_loss=1.8259, critic_loss=0.6989]Epoch 0:   4%|▍         | 4/97 [01:09<20:17, 13.09s/it, policy_loss=2.2827, critic_loss=1.0716]Epoch 0:   4%|▍         | 4/97 [01:09<20:16, 13.08s/it, policy_loss=1.7131, critic_loss=1.0746]Epoch 0:   5%|▌         | 5/97 [01:10<18:36, 12.13s/it, policy_loss=2.2827, critic_loss=1.0716]Epoch 0:   5%|▌         | 5/97 [01:10<18:35, 12.12s/it, policy_loss=1.7131, critic_loss=1.0746]Epoch 0:   4%|▍         | 4/97 [01:10<20:04, 12.95s/it, policy_loss=2.6924, critic_loss=0.9139]Epoch 0:   5%|▌         | 5/97 [01:10<18:27, 12.04s/it, policy_loss=2.6924, critic_loss=0.9139]Epoch 0:   4%|▍         | 4/97 [01:10<20:13, 13.05s/it, policy_loss=2.3833, critic_loss=1.0648]Epoch 0:   5%|▌         | 5/97 [01:10<18:34, 12.12s/it, policy_loss=2.3833, critic_loss=1.0648]Epoch 0:   4%|▍         | 4/97 [01:10<20:15, 13.07s/it, policy_loss=1.4436, critic_loss=0.8854]Epoch 0:   5%|▌         | 5/97 [01:10<18:34, 12.11s/it, policy_loss=1.4436, critic_loss=0.8854]Epoch 0:   4%|▍         | 4/97 [01:10<20:04, 12.96s/it, policy_loss=2.0373, critic_loss=0.9363]Epoch 0:   5%|▌         | 5/97 [01:10<18:27, 12.04s/it, policy_loss=2.0373, critic_loss=0.9363]Epoch 0:   4%|▍         | 4/97 [01:10<20:13, 13.05s/it, policy_loss=2.3769, critic_loss=0.9602]Epoch 0:   5%|▌         | 5/97 [01:10<18:33, 12.10s/it, policy_loss=2.3769, critic_loss=0.9602]Epoch 0:   5%|▌         | 5/97 [01:20<18:36, 12.13s/it, policy_loss=1.9266, critic_loss=0.8608]Epoch 0:   6%|▌         | 6/97 [01:20<17:30, 11.55s/it, policy_loss=1.9266, critic_loss=0.8608]Epoch 0:   5%|▌         | 5/97 [01:20<18:34, 12.12s/it, policy_loss=1.8133, critic_loss=1.0286]Epoch 0:   6%|▌         | 6/97 [01:20<17:29, 11.53s/it, policy_loss=1.8133, critic_loss=1.0286]Epoch 0:   5%|▌         | 5/97 [01:20<18:35, 12.13s/it, policy_loss=1.4980, critic_loss=1.1533]Epoch 0:   6%|▌         | 6/97 [01:20<17:30, 11.55s/it, policy_loss=1.4980, critic_loss=1.1533]Epoch 0:   5%|▌         | 5/97 [01:20<18:35, 12.12s/it, policy_loss=1.6329, critic_loss=0.9394]Epoch 0:   6%|▌         | 6/97 [01:20<17:30, 11.55s/it, policy_loss=1.6329, critic_loss=0.9394]Epoch 0:   5%|▌         | 5/97 [01:20<18:34, 12.11s/it, policy_loss=1.4296, critic_loss=1.1198]Epoch 0:   6%|▌         | 6/97 [01:20<17:29, 11.54s/it, policy_loss=1.4296, critic_loss=1.1198]Epoch 0:   5%|▌         | 5/97 [01:20<18:27, 12.04s/it, policy_loss=2.0413, critic_loss=0.9415]Epoch 0:   6%|▌         | 6/97 [01:20<17:25, 11.49s/it, policy_loss=2.0413, critic_loss=0.9415]Epoch 0:   5%|▌         | 5/97 [01:20<18:27, 12.04s/it, policy_loss=1.7990, critic_loss=0.8965]Epoch 0:   6%|▌         | 6/97 [01:20<17:25, 11.49s/it, policy_loss=1.7990, critic_loss=0.8965]Epoch 0:   5%|▌         | 5/97 [01:20<18:33, 12.10s/it, policy_loss=1.8304, critic_loss=0.9916]Epoch 0:   6%|▌         | 6/97 [01:20<17:29, 11.53s/it, policy_loss=1.8304, critic_loss=0.9916]Epoch 0:   6%|▌         | 6/97 [01:30<17:30, 11.55s/it, policy_loss=1.6251, critic_loss=1.1942]Epoch 0:   7%|▋         | 7/97 [01:30<16:46, 11.18s/it, policy_loss=1.6251, critic_loss=1.1942]Epoch 0:   6%|▌         | 6/97 [01:30<17:30, 11.55s/it, policy_loss=1.6410, critic_loss=0.8057]Epoch 0:   7%|▋         | 7/97 [01:30<16:46, 11.18s/it, policy_loss=1.6410, critic_loss=0.8057]Epoch 0:   6%|▌         | 6/97 [01:30<17:30, 11.55s/it, policy_loss=1.8766, critic_loss=0.9851]Epoch 0:   7%|▋         | 7/97 [01:30<16:47, 11.19s/it, policy_loss=1.8766, critic_loss=0.9851]Epoch 0:   6%|▌         | 6/97 [01:30<17:29, 11.54s/it, policy_loss=1.4966, critic_loss=1.0161]Epoch 0:   7%|▋         | 7/97 [01:30<16:45, 11.18s/it, policy_loss=1.4966, critic_loss=1.0161]Epoch 0:   6%|▌         | 6/97 [01:30<17:29, 11.53s/it, policy_loss=1.9694, critic_loss=0.8321]Epoch 0:   7%|▋         | 7/97 [01:30<16:46, 11.18s/it, policy_loss=1.9694, critic_loss=0.8321]Epoch 0:   6%|▌         | 6/97 [01:30<17:25, 11.49s/it, policy_loss=1.7275, critic_loss=0.9502]Epoch 0:   7%|▋         | 7/97 [01:30<16:42, 11.14s/it, policy_loss=1.7275, critic_loss=0.9502]Epoch 0:   6%|▌         | 6/97 [01:30<17:25, 11.49s/it, policy_loss=1.5608, critic_loss=1.1667]Epoch 0:   7%|▋         | 7/97 [01:30<16:43, 11.15s/it, policy_loss=1.5608, critic_loss=1.1667]Epoch 0:   6%|▌         | 6/97 [01:30<17:29, 11.53s/it, policy_loss=1.5491, critic_loss=0.9607]Epoch 0:   7%|▋         | 7/97 [01:30<16:45, 11.17s/it, policy_loss=1.5491, critic_loss=0.9607]Epoch 0:   7%|▋         | 7/97 [01:41<16:46, 11.18s/it, policy_loss=1.9087, critic_loss=1.0851]Epoch 0:   8%|▊         | 8/97 [01:41<16:12, 10.93s/it, policy_loss=1.9087, critic_loss=1.0851]Epoch 0:   7%|▋         | 7/97 [01:41<16:47, 11.19s/it, policy_loss=1.6712, critic_loss=1.0824]Epoch 0:   8%|▊         | 8/97 [01:41<16:13, 10.94s/it, policy_loss=1.6712, critic_loss=1.0824]Epoch 0:   7%|▋         | 7/97 [01:41<16:46, 11.18s/it, policy_loss=1.5831, critic_loss=0.8967]Epoch 0:   8%|▊         | 8/97 [01:41<16:14, 10.95s/it, policy_loss=1.5831, critic_loss=0.8967]Epoch 0:   7%|▋         | 7/97 [01:41<16:46, 11.18s/it, policy_loss=1.4865, critic_loss=0.9548]Epoch 0:   8%|▊         | 8/97 [01:41<16:13, 10.94s/it, policy_loss=1.4865, critic_loss=0.9548]Epoch 0:   7%|▋         | 7/97 [01:41<16:43, 11.15s/it, policy_loss=1.8002, critic_loss=0.9370]Epoch 0:   8%|▊         | 8/97 [01:41<16:11, 10.92s/it, policy_loss=1.8002, critic_loss=0.9370]Epoch 0:   7%|▋         | 7/97 [01:41<16:45, 11.18s/it, policy_loss=1.1946, critic_loss=1.0363]Epoch 0:   8%|▊         | 8/97 [01:41<16:13, 10.94s/it, policy_loss=1.1946, critic_loss=1.0363]Epoch 0:   7%|▋         | 7/97 [01:41<16:42, 11.14s/it, policy_loss=1.5895, critic_loss=1.1128]Epoch 0:   8%|▊         | 8/97 [01:41<16:11, 10.92s/it, policy_loss=1.5895, critic_loss=1.1128]Epoch 0:   7%|▋         | 7/97 [01:41<16:45, 11.17s/it, policy_loss=1.6638, critic_loss=0.9024]Epoch 0:   8%|▊         | 8/97 [01:41<16:13, 10.94s/it, policy_loss=1.6638, critic_loss=0.9024]Epoch 0:   8%|▊         | 8/97 [01:51<16:13, 10.94s/it, policy_loss=1.0119, critic_loss=1.1775]Epoch 0:   9%|▉         | 9/97 [01:51<15:48, 10.78s/it, policy_loss=1.0119, critic_loss=1.1775]Epoch 0:   8%|▊         | 8/97 [01:51<16:12, 10.93s/it, policy_loss=1.1454, critic_loss=0.8052]Epoch 0:   9%|▉         | 9/97 [01:51<15:48, 10.78s/it, policy_loss=1.1454, critic_loss=0.8052]Epoch 0:   8%|▊         | 8/97 [01:51<16:13, 10.94s/it, policy_loss=0.9294, critic_loss=1.1609]Epoch 0:   9%|▉         | 9/97 [01:51<15:49, 10.79s/it, policy_loss=0.9294, critic_loss=1.1609]Epoch 0:   8%|▊         | 8/97 [01:51<16:14, 10.95s/it, policy_loss=0.8906, critic_loss=0.9249]Epoch 0:   9%|▉         | 9/97 [01:51<15:49, 10.79s/it, policy_loss=0.8906, critic_loss=0.9249]Epoch 0:   8%|▊         | 8/97 [01:51<16:13, 10.94s/it, policy_loss=0.6544, critic_loss=0.9022]Epoch 0:   9%|▉         | 9/97 [01:51<15:48, 10.78s/it, policy_loss=0.6544, critic_loss=0.9022]Epoch 0:   8%|▊         | 8/97 [01:51<16:11, 10.92s/it, policy_loss=1.1548, critic_loss=1.0001]Epoch 0:   9%|▉         | 9/97 [01:51<15:47, 10.77s/it, policy_loss=1.1548, critic_loss=1.0001]Epoch 0:   8%|▊         | 8/97 [01:51<16:11, 10.92s/it, policy_loss=1.0247, critic_loss=0.9408]Epoch 0:   9%|▉         | 9/97 [01:51<15:47, 10.77s/it, policy_loss=1.0247, critic_loss=0.9408]Epoch 0:   8%|▊         | 8/97 [01:51<16:13, 10.94s/it, policy_loss=0.9252, critic_loss=0.8148]Epoch 0:   9%|▉         | 9/97 [01:51<15:48, 10.78s/it, policy_loss=0.9252, critic_loss=0.8148]Epoch 0:   9%|▉         | 9/97 [02:02<15:48, 10.78s/it, policy_loss=1.3482, critic_loss=0.9118]Epoch 0:  10%|█         | 10/97 [02:02<15:32, 10.72s/it, policy_loss=1.3482, critic_loss=0.9118]Epoch 0:   9%|▉         | 9/97 [02:02<15:48, 10.78s/it, policy_loss=1.1492, critic_loss=0.8828]Epoch 0:  10%|█         | 10/97 [02:02<15:33, 10.73s/it, policy_loss=1.1492, critic_loss=0.8828]Epoch 0:   9%|▉         | 9/97 [02:02<15:49, 10.79s/it, policy_loss=1.1581, critic_loss=0.9282]Epoch 0:  10%|█         | 10/97 [02:02<15:33, 10.73s/it, policy_loss=1.1581, critic_loss=0.9282]Epoch 0:   9%|▉         | 9/97 [02:02<15:49, 10.79s/it, policy_loss=1.3362, critic_loss=1.0114]Epoch 0:  10%|█         | 10/97 [02:02<15:33, 10.73s/it, policy_loss=1.3362, critic_loss=1.0114]Epoch 0:   9%|▉         | 9/97 [02:02<15:48, 10.78s/it, policy_loss=1.1078, critic_loss=1.1330]Epoch 0:  10%|█         | 10/97 [02:02<15:32, 10.72s/it, policy_loss=1.1078, critic_loss=1.1330]Epoch 0:   9%|▉         | 9/97 [02:02<15:47, 10.77s/it, policy_loss=1.2410, critic_loss=0.8615]Epoch 0:  10%|█         | 10/97 [02:02<15:32, 10.71s/it, policy_loss=1.2410, critic_loss=0.8615]Epoch 0:   9%|▉         | 9/97 [02:02<15:47, 10.77s/it, policy_loss=1.1189, critic_loss=0.8710]Epoch 0:  10%|█         | 10/97 [02:02<15:31, 10.71s/it, policy_loss=1.1189, critic_loss=0.8710]Epoch 0:   9%|▉         | 9/97 [02:02<15:48, 10.78s/it, policy_loss=1.0800, critic_loss=0.9688]Epoch 0:  10%|█         | 10/97 [02:02<15:32, 10.72s/it, policy_loss=1.0800, critic_loss=0.9688]Epoch 0:  10%|█         | 10/97 [02:12<15:33, 10.73s/it, policy_loss=1.3208, critic_loss=0.8618]Epoch 0:  11%|█▏        | 11/97 [02:12<15:14, 10.63s/it, policy_loss=1.3208, critic_loss=0.8618]Epoch 0:  10%|█         | 10/97 [02:12<15:33, 10.73s/it, policy_loss=1.3975, critic_loss=0.8319]Epoch 0:  11%|█▏        | 11/97 [02:12<15:14, 10.63s/it, policy_loss=1.3975, critic_loss=0.8319]Epoch 0:  10%|█         | 10/97 [02:12<15:33, 10.73s/it, policy_loss=1.3571, critic_loss=1.0601]Epoch 0:  11%|█▏        | 11/97 [02:12<15:14, 10.63s/it, policy_loss=1.3571, critic_loss=1.0601]Epoch 0:  10%|█         | 10/97 [02:12<15:32, 10.72s/it, policy_loss=1.2282, critic_loss=0.7731]Epoch 0:  11%|█▏        | 11/97 [02:12<15:14, 10.63s/it, policy_loss=1.2282, critic_loss=0.7731]Epoch 0:  10%|█         | 10/97 [02:12<15:32, 10.71s/it, policy_loss=1.2344, critic_loss=0.8764]Epoch 0:  11%|█▏        | 11/97 [02:12<15:13, 10.62s/it, policy_loss=1.2344, critic_loss=0.8764]Epoch 0:  10%|█         | 10/97 [02:12<15:31, 10.71s/it, policy_loss=1.1623, critic_loss=1.0410]Epoch 0:  11%|█▏        | 11/97 [02:12<15:13, 10.62s/it, policy_loss=1.1623, critic_loss=1.0410]Epoch 0:  10%|█         | 10/97 [02:12<15:32, 10.72s/it, policy_loss=1.2433, critic_loss=1.0590]Epoch 0:  11%|█▏        | 11/97 [02:12<15:14, 10.63s/it, policy_loss=1.2433, critic_loss=1.0590]Epoch 0:  10%|█         | 10/97 [02:13<15:32, 10.72s/it, policy_loss=1.4841, critic_loss=1.1046]Epoch 0:  11%|█▏        | 11/97 [02:13<15:27, 10.78s/it, policy_loss=1.4841, critic_loss=1.1046]Epoch 0:  11%|█▏        | 11/97 [02:23<15:27, 10.78s/it, policy_loss=1.0972, critic_loss=1.0688]Epoch 0:  12%|█▏        | 12/97 [02:23<15:04, 10.65s/it, policy_loss=1.0972, critic_loss=1.0688]Epoch 0:  11%|█▏        | 11/97 [02:23<15:14, 10.63s/it, policy_loss=0.9262, critic_loss=0.7563]Epoch 0:  12%|█▏        | 12/97 [02:23<15:09, 10.70s/it, policy_loss=0.9262, critic_loss=0.7563]Epoch 0:  11%|█▏        | 11/97 [02:23<15:14, 10.63s/it, policy_loss=0.8603, critic_loss=0.9872]Epoch 0:  12%|█▏        | 12/97 [02:23<15:08, 10.69s/it, policy_loss=0.8603, critic_loss=0.9872]Epoch 0:  11%|█▏        | 11/97 [02:23<15:14, 10.63s/it, policy_loss=0.8755, critic_loss=0.8208]Epoch 0:  12%|█▏        | 12/97 [02:23<15:09, 10.70s/it, policy_loss=0.8755, critic_loss=0.8208]Epoch 0:  11%|█▏        | 11/97 [02:23<15:13, 10.62s/it, policy_loss=0.9399, critic_loss=1.0003]Epoch 0:  12%|█▏        | 12/97 [02:23<15:08, 10.69s/it, policy_loss=0.9399, critic_loss=1.0003]Epoch 0:  11%|█▏        | 11/97 [02:23<15:13, 10.62s/it, policy_loss=0.7269, critic_loss=1.0956]Epoch 0:  12%|█▏        | 12/97 [02:23<15:08, 10.69s/it, policy_loss=0.7269, critic_loss=1.0956]Epoch 0:  11%|█▏        | 11/97 [02:23<15:14, 10.63s/it, policy_loss=0.7908, critic_loss=0.8804]Epoch 0:  12%|█▏        | 12/97 [02:23<15:09, 10.70s/it, policy_loss=0.7908, critic_loss=0.8804]Epoch 0:  11%|█▏        | 11/97 [02:23<15:14, 10.63s/it, policy_loss=0.7884, critic_loss=1.1607]Epoch 0:  12%|█▏        | 12/97 [02:23<15:08, 10.69s/it, policy_loss=0.7884, critic_loss=1.1607]Epoch 0:  12%|█▏        | 12/97 [02:34<15:09, 10.70s/it, policy_loss=0.5129, critic_loss=0.8736]Epoch 0:  13%|█▎        | 13/97 [02:34<14:51, 10.62s/it, policy_loss=0.5129, critic_loss=0.8736]Epoch 0:  12%|█▏        | 12/97 [02:33<15:09, 10.70s/it, policy_loss=0.5540, critic_loss=1.2414]Epoch 0:  13%|█▎        | 13/97 [02:34<14:51, 10.61s/it, policy_loss=0.5540, critic_loss=1.2414]Epoch 0:  12%|█▏        | 12/97 [02:34<15:08, 10.69s/it, policy_loss=0.5422, critic_loss=1.0194]Epoch 0:  13%|█▎        | 13/97 [02:34<14:51, 10.62s/it, policy_loss=0.5422, critic_loss=1.0194]Epoch 0:  12%|█▏        | 12/97 [02:34<15:09, 10.70s/it, policy_loss=0.7437, critic_loss=0.9006]Epoch 0:  13%|█▎        | 13/97 [02:34<14:51, 10.61s/it, policy_loss=0.7437, critic_loss=0.9006]Epoch 0:  12%|█▏        | 12/97 [02:34<15:08, 10.69s/it, policy_loss=0.5958, critic_loss=1.0198]Epoch 0:  13%|█▎        | 13/97 [02:34<14:51, 10.61s/it, policy_loss=0.5958, critic_loss=1.0198]Epoch 0:  12%|█▏        | 12/97 [02:34<15:08, 10.69s/it, policy_loss=0.6835, critic_loss=1.0206]Epoch 0:  13%|█▎        | 13/97 [02:34<14:51, 10.61s/it, policy_loss=0.6835, critic_loss=1.0206]Epoch 0:  12%|█▏        | 12/97 [02:34<15:08, 10.69s/it, policy_loss=0.6241, critic_loss=1.1655]Epoch 0:  13%|█▎        | 13/97 [02:34<14:51, 10.61s/it, policy_loss=0.6241, critic_loss=1.1655]Epoch 0:  12%|█▏        | 12/97 [02:34<15:04, 10.65s/it, policy_loss=0.7357, critic_loss=0.9551]Epoch 0:  13%|█▎        | 13/97 [02:34<14:51, 10.61s/it, policy_loss=0.7357, critic_loss=0.9551]Epoch 0:  13%|█▎        | 13/97 [02:44<14:51, 10.62s/it, policy_loss=0.8087, critic_loss=0.7651]Epoch 0:  14%|█▍        | 14/97 [02:44<14:36, 10.56s/it, policy_loss=0.8087, critic_loss=0.7651]Epoch 0:  13%|█▎        | 13/97 [02:44<14:51, 10.61s/it, policy_loss=0.6532, critic_loss=1.0395]Epoch 0:  14%|█▍        | 14/97 [02:44<14:36, 10.56s/it, policy_loss=0.6532, critic_loss=1.0395]Epoch 0:  13%|█▎        | 13/97 [02:44<14:51, 10.61s/it, policy_loss=0.7339, critic_loss=1.0708]Epoch 0:  14%|█▍        | 14/97 [02:44<14:33, 10.53s/it, policy_loss=0.7339, critic_loss=1.0708]Epoch 0:  13%|█▎        | 13/97 [02:44<14:51, 10.62s/it, policy_loss=0.6857, critic_loss=0.9862]Epoch 0:  14%|█▍        | 14/97 [02:44<14:36, 10.56s/it, policy_loss=0.6857, critic_loss=0.9862]Epoch 0:  13%|█▎        | 13/97 [02:44<14:51, 10.61s/it, policy_loss=0.8012, critic_loss=0.8231]Epoch 0:  14%|█▍        | 14/97 [02:44<14:36, 10.56s/it, policy_loss=0.8012, critic_loss=0.8231]Epoch 0:  13%|█▎        | 13/97 [02:44<14:51, 10.61s/it, policy_loss=0.7632, critic_loss=0.7870]Epoch 0:  14%|█▍        | 14/97 [02:44<14:36, 10.56s/it, policy_loss=0.7632, critic_loss=0.7870]Epoch 0:  13%|█▎        | 13/97 [02:44<14:51, 10.61s/it, policy_loss=0.7858, critic_loss=0.8997]Epoch 0:  14%|█▍        | 14/97 [02:44<14:36, 10.56s/it, policy_loss=0.7858, critic_loss=0.8997]Epoch 0:  13%|█▎        | 13/97 [02:44<14:51, 10.61s/it, policy_loss=0.8363, critic_loss=0.7169]Epoch 0:  14%|█▍        | 14/97 [02:44<14:36, 10.56s/it, policy_loss=0.8363, critic_loss=0.7169]W0829 12:59:43.401884 139667230779200 torch/distributed/elastic/agent/server/api.py:688] Received Signals.SIGTERM death signal, shutting down workers
+W0829 12:59:44.129927 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800015 closing signal SIGTERM
+W0829 12:59:44.130415 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800016 closing signal SIGTERM
+W0829 12:59:44.130560 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800017 closing signal SIGTERM
+W0829 12:59:44.130657 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800018 closing signal SIGTERM
+W0829 12:59:44.130756 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800019 closing signal SIGTERM
+W0829 12:59:44.130855 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800020 closing signal SIGTERM
+W0829 12:59:44.130947 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800021 closing signal SIGTERM
+W0829 12:59:44.131040 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800022 closing signal SIGTERM
+W0829 13:00:02.785950 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800015 closing signal SIGTERM
+W0829 13:00:02.787938 139667230779200 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3800022 closing signal SIGTERM
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/agent/server/api.py", line 680, in run
+    result = self._invoke_run(role)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/agent/server/api.py", line 835, in _invoke_run
+    time.sleep(monitor_interval)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 79, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3799945 got signal: 15
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/rtl_pilot/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 348, in wrapper
+    return f(*args, **kwargs)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/launcher/api.py", line 133, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/launcher/api.py", line 255, in launch_agent
+    result = agent.run()
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/metrics/api.py", line 124, in wrapper
+    result = f(*args, **kwargs)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/agent/server/api.py", line 689, in run
+    self._shutdown(e.sigval)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/agent/server/local_elastic_agent.py", line 347, in _shutdown
+    self._pcontext.close(death_sig)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 544, in close
+    self._close(death_sig=death_sig, timeout=timeout)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 868, in _close
+    handler.proc.wait(time_to_wait)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/subprocess.py", line 1083, in wait
+    return self._wait(timeout=timeout)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/subprocess.py", line 1816, in _wait
+    time.sleep(delay)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/multiprocessing/api.py", line 79, in _terminate_process_handler
+    raise SignalException(f"Process {os.getpid()} got signal: {sigval}", sigval=sigval)
+torch.distributed.elastic.multiprocessing.api.SignalException: Process 3799945 got signal: 15

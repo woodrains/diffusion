@@ -1,0 +1,7 @@
+{
+  "status": "failed",
+  "error_message": "get_dataloader() takes 1 positional argument but 2 were given",
+  "error_type": "TypeError",
+  "experiment_end_time": "2025-08-29T11:21:16.159675",
+  "total_epochs": 0
+}

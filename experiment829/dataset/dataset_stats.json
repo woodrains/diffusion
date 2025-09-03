@@ -1,0 +1,23 @@
+{
+  "total_samples": 5436,
+  "accelerator_configs": 12,
+  "workload_configs": 453,
+  "accelerator_types": [
+    "Specifical",
+    "TensorCore",
+    "Simba",
+    "Eyeriss"
+  ],
+  "workload_types": [
+    "resnet50_problems",
+    "resnext50_32x4d_problems",
+    "unet_problems",
+    "densenet161_problems",
+    "mobilenetv2_problems",
+    "vgg16_problems",
+    "transformer_problems",
+    "deepbench_problems",
+    "gpt1_problems",
+    "bertlarge_problems"
+  ]
+}

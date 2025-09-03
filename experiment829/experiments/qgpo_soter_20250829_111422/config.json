@@ -1,0 +1,65 @@
+{
+  "base": {
+    "device": "cuda",
+    "seed": 42,
+    "use_wandb": false,
+    "project_name": "qgpo_experiment",
+    "experiment_name": "default_run",
+    "save_dir": "./checkpoints",
+    "log_level": "INFO"
+  },
+  "env": {
+    "name": "soter",
+    "device": "cuda",
+    "state_space": {
+      "num_buffer_levels": 3,
+      "steps_per_level": 7,
+      "dimension_size": 7,
+      "max_prime_factors": 20,
+      "state_dim": 512
+    },
+    "action_space": {
+      "max_prime_factors": 20,
+      "steps_per_level": 7,
+      "num_buffer_levels": 3,
+      "max_tile_size": 64,
+      "action_dim": 512
+    },
+    "timeloop": {
+      "binary_path": "/root/Soter_v4/Soter_v4/timeloop-v2.0/bin/timeloop-mapper",
+      "config_path": "/root/Soter_v4/Soter_v4/Soter/SpatialAccelerators",
+      "problem_path": "/root/Soter_v4/Soter_v4/Soter/TensorComputations",
+      "timeout": 300
+    },
+    "reward": {
+      "energy_weight": 0.4,
+      "latency_weight": 0.3,
+      "area_weight": 0.2,
+      "throughput_weight": 0.1,
+      "invalid_penalty": -100.0
+    }
+  },
+  "qgpo": {
+    "learning_rate": 0.0001,
+    "batch_size": 256,
+    "num_epochs": 100,
+    "gradient_steps": 1000,
+    "tau": 0.005,
+    "gamma": 0.99,
+    "alpha": 0.2,
+    "policy_freq": 2,
+    "target_freq": 2
+  },
+  "dataset": {
+    "data_path": "/root/Soter/Benchmarks",
+    "batch_size": 256,
+    "num_workers": 4,
+    "shuffle": true,
+    "pin_memory": true
+  },
+  "eval": {
+    "eval_freq": 10,
+    "num_eval_episodes": 10,
+    "save_best": true
+  }
+}

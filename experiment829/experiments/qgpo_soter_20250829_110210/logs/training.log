@@ -1,0 +1,3 @@
+2025-08-29 11:02:10 - QGPOLogger - INFO - Logger initialized. Log directory: ./experiments/qgpo_soter_20250829_110210/logs
+2025-08-29 11:02:10 - QGPOLogger - INFO - Hyperparameters logged
+2025-08-29 11:02:10 - QGPOLogger - INFO - Experiment summary logged

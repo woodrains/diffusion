@@ -1,0 +1,129 @@
+W0829 12:13:37.566950 140569474082624 torch/distributed/run.py:779] 
+W0829 12:13:37.566950 140569474082624 torch/distributed/run.py:779] *****************************************
+W0829 12:13:37.566950 140569474082624 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+W0829 12:13:37.566950 140569474082624 torch/distributed/run.py:779] *****************************************
+Traceback (most recent call last):
+  File "train_distributed.py", line 42, in <module>
+    from algorithms.qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/__init__.py", line 7, in <module>
+    from .qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/qgpo_algorithm.py", line 25, in <module>
+    from data.dataset_manager import DatasetManager, TrajectoryBuffer
+  File "/root/GRL-tensortuing/experiment829/data/dataset_manager.py", line 182
+    self.val_dataset = self.dataset  # 暂时使用相同的数据集
+    ^
+SyntaxError: invalid syntax
+Traceback (most recent call last):
+  File "train_distributed.py", line 42, in <module>
+    from algorithms.qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/__init__.py", line 7, in <module>
+    from .qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/qgpo_algorithm.py", line 25, in <module>
+    from data.dataset_manager import DatasetManager, TrajectoryBuffer
+  File "/root/GRL-tensortuing/experiment829/data/dataset_manager.py", line 182
+    self.val_dataset = self.dataset  # 暂时使用相同的数据集
+    ^
+SyntaxError: invalid syntax
+Traceback (most recent call last):
+  File "train_distributed.py", line 42, in <module>
+    from algorithms.qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/__init__.py", line 7, in <module>
+    from .qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/qgpo_algorithm.py", line 25, in <module>
+    from data.dataset_manager import DatasetManager, TrajectoryBuffer
+  File "/root/GRL-tensortuing/experiment829/data/dataset_manager.py", line 182
+    self.val_dataset = self.dataset  # 暂时使用相同的数据集
+    ^
+SyntaxError: invalid syntax
+Traceback (most recent call last):
+  File "train_distributed.py", line 42, in <module>
+    from algorithms.qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/__init__.py", line 7, in <module>
+    from .qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/qgpo_algorithm.py", line 25, in <module>
+    from data.dataset_manager import DatasetManager, TrajectoryBuffer
+  File "/root/GRL-tensortuing/experiment829/data/dataset_manager.py", line 182
+    self.val_dataset = self.dataset  # 暂时使用相同的数据集
+    ^
+SyntaxError: invalid syntax
+Traceback (most recent call last):
+  File "train_distributed.py", line 42, in <module>
+    from algorithms.qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/__init__.py", line 7, in <module>
+    from .qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/qgpo_algorithm.py", line 25, in <module>
+    from data.dataset_manager import DatasetManager, TrajectoryBuffer
+  File "/root/GRL-tensortuing/experiment829/data/dataset_manager.py", line 182
+    self.val_dataset = self.dataset  # 暂时使用相同的数据集
+    ^
+SyntaxError: invalid syntax
+Traceback (most recent call last):
+  File "train_distributed.py", line 42, in <module>
+    from algorithms.qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/__init__.py", line 7, in <module>
+    from .qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/qgpo_algorithm.py", line 25, in <module>
+    from data.dataset_manager import DatasetManager, TrajectoryBuffer
+  File "/root/GRL-tensortuing/experiment829/data/dataset_manager.py", line 182
+    self.val_dataset = self.dataset  # 暂时使用相同的数据集
+    ^
+SyntaxError: invalid syntax
+Traceback (most recent call last):
+  File "train_distributed.py", line 42, in <module>
+    from algorithms.qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/__init__.py", line 7, in <module>
+    from .qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/qgpo_algorithm.py", line 25, in <module>
+    from data.dataset_manager import DatasetManager, TrajectoryBuffer
+  File "/root/GRL-tensortuing/experiment829/data/dataset_manager.py", line 182
+    self.val_dataset = self.dataset  # 暂时使用相同的数据集
+    ^
+SyntaxError: invalid syntax
+Traceback (most recent call last):
+  File "train_distributed.py", line 42, in <module>
+    from algorithms.qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/__init__.py", line 7, in <module>
+    from .qgpo_algorithm import QGPOAlgorithm
+  File "/root/GRL-tensortuing/experiment829/algorithms/qgpo_algorithm.py", line 25, in <module>
+    from data.dataset_manager import DatasetManager, TrajectoryBuffer
+  File "/root/GRL-tensortuing/experiment829/data/dataset_manager.py", line 182
+    self.val_dataset = self.dataset  # 暂时使用相同的数据集
+    ^
+SyntaxError: invalid syntax
+W0829 12:13:44.747524 140569474082624 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3532290 closing signal SIGTERM
+W0829 12:13:44.748386 140569474082624 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3532291 closing signal SIGTERM
+W0829 12:13:44.748616 140569474082624 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3532292 closing signal SIGTERM
+W0829 12:13:44.748895 140569474082624 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3532293 closing signal SIGTERM
+W0829 12:13:44.749315 140569474082624 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3532295 closing signal SIGTERM
+W0829 12:13:44.749639 140569474082624 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3532296 closing signal SIGTERM
+W0829 12:13:44.749971 140569474082624 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 3532297 closing signal SIGTERM
+E0829 12:13:45.027864 140569474082624 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 4 (pid: 3532294) of binary: /root/miniconda3/envs/rtl_pilot/bin/python
+Traceback (most recent call last):
+  File "/root/miniconda3/envs/rtl_pilot/bin/torchrun", line 8, in <module>
+    sys.exit(main())
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py", line 348, in wrapper
+    return f(*args, **kwargs)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/run.py", line 901, in main
+    run(args)
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/run.py", line 892, in run
+    elastic_launch(
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/launcher/api.py", line 133, in __call__
+    return launch_agent(self._config, self._entrypoint, list(args))
+  File "/root/miniconda3/envs/rtl_pilot/lib/python3.8/site-packages/torch/distributed/launcher/api.py", line 264, in launch_agent
+    raise ChildFailedError(
+torch.distributed.elastic.multiprocessing.errors.ChildFailedError: 
+============================================================
+train_distributed.py FAILED
+------------------------------------------------------------
+Failures:
+  <NO_OTHER_FAILURES>
+------------------------------------------------------------
+Root Cause (first observed failure):
+[0]:
+  time      : 2025-08-29_12:13:44
+  host      : aae9b130f54b
+  rank      : 4 (local_rank: 4)
+  exitcode  : 1 (pid: 3532294)
+  error_file: <N/A>
+  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html
+============================================================

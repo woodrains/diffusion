@@ -15,7 +15,7 @@ class EnhancedRewardFunction:
     ):
         self.mode = mode
         self.normalization = normalization
-        self.weights = weights or {"edp": 0.0, "utilization": 2.0, "energy": -1.0}
+        self.weights = weights or {"edp": 0.0, "utilization": 2.0, "energy": -2.5}
         
         # 用于归一化的历史统计
         self.baseline_window = baseline_window
@@ -69,23 +69,29 @@ class EnhancedRewardFunction:
         util_component = self.weights.get("utilization", 100.0) * norm_util
         energy_component = self.weights.get("energy", -0.1) * norm_energy
         
+        # P1增强：添加低Utilization惩罚
+        util_penalty = 0.0
+        if utilization < 0.9:  # 低于90%的Util施加惩罚
+            util_penalty = -2.0 * (0.9 - utilization)  # 线性惩罚，最大-1.8
+        
         # 多目标组合
         if self.mode == "edp":
             raw_reward = edp_component
         elif self.mode == "edp_util":
             raw_reward = edp_component + util_component
         elif self.mode == "multi_objective":
-            raw_reward = edp_component + util_component + energy_component
+            raw_reward = edp_component + util_component + energy_component + util_penalty
         else:
             raise ValueError(f"Unknown reward mode: {self.mode}")
         
         return {
             "reward": float(raw_reward),
             "raw_reward": float(raw_reward),
-            "penalty": 0.0,
+            "penalty": float(util_penalty),
             "edp_component": float(edp_component),
             "util_component": float(util_component),
             "energy_component": float(energy_component),
+            "util_penalty": float(util_penalty),
             "norm_edp": float(norm_edp),
             "norm_util": float(norm_util),
             "norm_energy": float(norm_energy)

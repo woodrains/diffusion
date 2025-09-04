@@ -7,7 +7,7 @@
 import numpy as np
 import math
 from collections import defaultdict
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any, Tuple, Optional
 import yaml
 
 class SoterInspiredMapper:
@@ -138,75 +138,76 @@ class SoterInspiredMapper:
         # GlobalBuffer策略：根据问题规模决定分配策略
         gb_weights = action_2d[4, :7]  # GlobalBuffer行
         
-        # 🔥 关键：根据维度大小智能决定GlobalBuffer的分配策略
+        # 🔥 P2核心修复：层次化tiling策略（学习Soter成功案例）
+        # 不再极端化分配，实现真正的层次化数据重用
+        
         for dim_idx, (dim_name, dim_size) in enumerate(zip(dim_names, dimension_sizes)):
             if dim_size <= 1:
                 continue
                 
             factors = self.get_factors(dim_size)
             
-            # 基于动作权重和维度规模选择GlobalBuffer因子
-            if dim_size >= 32:  # 大维度，可以在GB分配
-                max_gb_factor = min(8, dim_size // 4)  # 最多分配1/4给GB
-                gb_candidates = [f for f in factors if f <= max_gb_factor]
-                if gb_candidates:
-                    gb_factor_idx = min(len(gb_candidates)-1, 
-                                      int(abs(gb_weights[dim_idx]) * len(gb_candidates)))
-                    gb_factor = gb_candidates[gb_factor_idx]
-                    factor_allocation['GlobalBuffer'][dim_name] = gb_factor
-                    factor_allocation['DRAM'][dim_name] = dim_size // gb_factor
+            # 基于维度类型的层次化分配策略
+            if dim_name in ['R', 'S']:  # 卷积核维度
+                # R/S优先在DummyBuffer分配（学习Soter：R=7 S=7）
+                if dim_size >= 3:
+                    dummy_factor = min(dim_size, 7)  # 学习Soter案例
+                    factor_allocation['DummyBuffer'][dim_name] = dummy_factor
+                    remaining = dim_size // dummy_factor
+                    factor_allocation['DRAM'][dim_name] = remaining
                 else:
-                    factor_allocation['GlobalBuffer'][dim_name] = 1
                     factor_allocation['DRAM'][dim_name] = dim_size
-            else:  # 小维度，全部给DRAM
-                factor_allocation['GlobalBuffer'][dim_name] = 1
+                    
+            elif dim_name in ['P', 'Q']:  # 输出尺寸维度
+                # P/Q层次化分配：PsumRegFile → GlobalBuffer → DRAM
+                if dim_size >= 16:
+                    # PsumRegFile分配小因子（学习Soter：P=2）
+                    psum_factor = min(2, dim_size)
+                    factor_allocation['PsumRegFile'][dim_name] = psum_factor
+                    remaining_after_psum = dim_size // psum_factor
+                    
+                    # GlobalBuffer分配中等因子
+                    if remaining_after_psum >= 4:
+                        gb_factor = min(8, remaining_after_psum // 2)
+                        factor_allocation['GlobalBuffer'][dim_name] = gb_factor
+                        factor_allocation['DRAM'][dim_name] = remaining_after_psum // gb_factor
+                    else:
+                        factor_allocation['DRAM'][dim_name] = remaining_after_psum
+                else:
+                    factor_allocation['DRAM'][dim_name] = dim_size
+                    
+            elif dim_name in ['K', 'C']:  # 通道维度
+                # K/C层次化分配：WeightRegFile → DummyBuffer → DRAM
+                if dim_size >= 8:
+                    # WeightRegFile分配小因子（学习Soter：K=2）
+                    weight_factor = min(2, dim_size)
+                    factor_allocation['WeightRegFile'][dim_name] = weight_factor
+                    remaining_after_weight = dim_size // weight_factor
+                    
+                    # DummyBuffer分配中等因子
+                    if remaining_after_weight >= 4:
+                        dummy_factor = min(8, remaining_after_weight // 2)
+                        factor_allocation['DummyBuffer'][dim_name] = dummy_factor
+                        factor_allocation['DRAM'][dim_name] = remaining_after_weight // dummy_factor
+                    else:
+                        factor_allocation['DRAM'][dim_name] = remaining_after_weight
+                else:
+                    factor_allocation['DRAM'][dim_name] = dim_size
+                    
+            else:  # N维度
                 factor_allocation['DRAM'][dim_name] = dim_size
         
-        # Step 5: DummyBuffer的spatial并行（基于动作）
-        spatial_weights = action_2d[6:8, :2].flatten()
-        
-        # Step 5: DummyBuffer的spatial并行（需要重新分配K/C）
-        k_factors = self.get_factors(K)
-        c_factors = self.get_factors(C)
-        
-        # 🔥 修复：先重置K/C的分配，然后重新分配
-        original_k_gb = factor_allocation['GlobalBuffer']['K']
-        original_c_gb = factor_allocation['GlobalBuffer']['C']
-        original_k_dram = factor_allocation['DRAM']['K']
-        original_c_dram = factor_allocation['DRAM']['C']
-        
-        # 选择K的spatial因子
-        if len(k_factors) > 1 and K > 1:
-            k_spatial_idx = min(len(k_factors)-1, int(abs(spatial_weights[0]) * len(k_factors)))
-            k_spatial = k_factors[k_spatial_idx]
-            if k_spatial <= 16:  # PE限制
-                factor_allocation['DummyBuffer']['K'] = k_spatial
-                # 重新分配剩余的K给GlobalBuffer和DRAM
-                k_remaining = K // k_spatial
-                if original_k_gb > 1:
-                    new_k_gb = min(original_k_gb, k_remaining // 2)
-                    factor_allocation['GlobalBuffer']['K'] = new_k_gb
-                    factor_allocation['DRAM']['K'] = k_remaining // new_k_gb
-                else:
-                    factor_allocation['GlobalBuffer']['K'] = 1
-                    factor_allocation['DRAM']['K'] = k_remaining
-        
-        # 选择C的spatial因子
-        if len(c_factors) > 1 and C > 1:
-            c_spatial_idx = min(len(c_factors)-1, int(abs(spatial_weights[1]) * len(c_factors)))
-            c_spatial = c_factors[c_spatial_idx]
-            current_k_spatial = factor_allocation['DummyBuffer']['K']
-            if c_spatial <= 16 and current_k_spatial * c_spatial <= 256:  # PE限制
-                factor_allocation['DummyBuffer']['C'] = c_spatial
-                # 重新分配剩余的C给GlobalBuffer和DRAM
-                c_remaining = C // c_spatial
-                if original_c_gb > 1:
-                    new_c_gb = min(original_c_gb, c_remaining // 2)
-                    factor_allocation['GlobalBuffer']['C'] = new_c_gb
-                    factor_allocation['DRAM']['C'] = c_remaining // new_c_gb
-                else:
-                    factor_allocation['GlobalBuffer']['C'] = 1
-                    factor_allocation['DRAM']['C'] = c_remaining
+        # Step 5: 验证因子分配的数学正确性
+        print(f"[DEBUG] 因子分配验证:")
+        for dim_name, dim_size in zip(dim_names, dimension_sizes):
+            total_product = 1
+            for layer in layers:
+                total_product *= factor_allocation[layer][dim_name]
+            print(f"  {dim_name}: {dim_size} = {' × '.join([f'{layer}:{factor_allocation[layer][dim_name]}' for layer in layers])} = {total_product}")
+            
+            if total_product != dim_size:
+                print(f"  ❌ {dim_name}维度因子乘积错误: {total_product} ≠ {dim_size}")
+                # 🔥 严格RL原则：不修复，让错误mapping产生负reward
         
         return factor_allocation
     
@@ -249,17 +250,20 @@ class SoterInspiredMapper:
                 'permutation': permutation
             })
             
-            # Spatial层（只有DummyBuffer需要）
-            if layer_name == 'DummyBuffer' and (factors['K'] > 1 or factors['C'] > 1):
-                spatial_factors_str = f'R=1 S=1 P=1 Q=1 N=1 K={factors["K"]} C={factors["C"]}'
+            # P2增强：动作驱动的精细空间并行策略
+            spatial_factors = self._generate_action_driven_spatial_factors(
+                layer_name, factors, action, dimension_sizes
+            )
+            
+            if spatial_factors:
                 mapping.append({
                     'target': layer_name,
                     'type': 'spatial',
-                    'factors': spatial_factors_str, 
+                    'factors': spatial_factors['factors_str'],
                     'permutation': permutation
                 })
-                # 修正temporal层（spatial承担了K/C）
-                mapping[-2]['factors'] = f'R={R} S={S} P=1 Q=1 N=1 K=1 C=1'
+                # 修正temporal层（减去spatial承担的因子）
+                mapping[-2]['factors'] = spatial_factors['adjusted_temporal_str']
             
             # Datatype层
             if layer_name == 'PsumRegFile':
@@ -277,6 +281,75 @@ class SoterInspiredMapper:
         
         print(f"[SOTER_INSPIRED] ✅ 基于质因数预算和容量感知的智能映射")
         return {'mapping': mapping}
+    
+    def _generate_action_driven_spatial_factors(
+        self, 
+        layer_name: str, 
+        factors: Dict[str, int], 
+        action: np.ndarray, 
+        dimension_sizes: List[int]
+    ) -> Optional[Dict[str, str]]:
+        """
+        P2增强：基于动作权重和Soter案例生成空间并行因子
+        """
+        N, K, C, P, Q, R, S = dimension_sizes
+        
+        # 从action中提取空间权重（使用action的后半部分）
+        action_len = len(action)
+        spatial_weights = action[action_len//2:action_len//2+7] if action_len >= 14 else action[:7]
+        
+        if layer_name == 'DummyBuffer':
+            # DummyBuffer: 主要承担K/C空间并行（学习Soter案例：K=8, C=1）
+            k_candidates = self.get_factors(factors['K'])
+            c_candidates = self.get_factors(factors['C'])
+            
+            # 基于动作权重选择K的空间因子
+            k_weight = abs(spatial_weights[5]) if len(spatial_weights) > 5 else 0.5  # K维度
+            k_idx = int(k_weight * len(k_candidates))
+            spatial_k = k_candidates[min(k_idx, len(k_candidates)-1)]
+            spatial_k = min(spatial_k, 16)  # PE限制
+            
+            # C保持保守（学习Soter：C=1）
+            spatial_c = 1
+            
+            if spatial_k > 1 or spatial_c > 1:
+                temporal_k = max(1, factors['K'] // spatial_k)
+                temporal_c = max(1, factors['C'] // spatial_c)
+                
+                return {
+                    'factors_str': f'R=1 S=1 P=1 Q=1 N=1 K={spatial_k} C={spatial_c}',
+                    'adjusted_temporal_str': f'R={factors["R"]} S={factors["S"]} P={factors["P"]} Q={factors["Q"]} N={factors["N"]} K={temporal_k} C={temporal_c}'
+                }
+        
+        elif layer_name == 'GlobalBuffer':
+            # GlobalBuffer: 主要承担P/Q空间并行（学习Soter案例：P=2, Q=8）
+            p_candidates = self.get_factors(factors['P'])
+            q_candidates = self.get_factors(factors['Q'])
+            
+            # 基于动作权重选择P/Q的空间因子
+            p_weight = abs(spatial_weights[2]) if len(spatial_weights) > 2 else 0.3  # P维度
+            q_weight = abs(spatial_weights[3]) if len(spatial_weights) > 3 else 0.7  # Q维度
+            
+            p_idx = int(p_weight * len(p_candidates))
+            q_idx = int(q_weight * len(q_candidates))
+            
+            spatial_p = p_candidates[min(p_idx, len(p_candidates)-1)]
+            spatial_q = q_candidates[min(q_idx, len(q_candidates)-1)]
+            
+            # 限制空间因子（基于Soter案例）
+            spatial_p = min(spatial_p, 8)
+            spatial_q = min(spatial_q, 8)
+            
+            if spatial_p > 1 or spatial_q > 1:
+                temporal_p = max(1, factors['P'] // spatial_p)
+                temporal_q = max(1, factors['Q'] // spatial_q)
+                
+                return {
+                    'factors_str': f'R=1 S=1 P={spatial_p} Q={spatial_q} N=1 K=1 C=1',
+                    'adjusted_temporal_str': f'R={factors["R"]} S={factors["S"]} P={temporal_p} Q={temporal_q} N={factors["N"]} K={factors["K"]} C={factors["C"]}'
+                }
+        
+        return None
 
 
 def get_soter_inspired_mapper() -> SoterInspiredMapper:

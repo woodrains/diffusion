@@ -802,7 +802,7 @@ class SolutionBEnvironment:
                 self.base_mapping_path = mapping_path
                 
                 # 运行timeloop仿真
-                reward, is_valid_phase1 = self._run_timeloop_simulation(mapping_path)
+                reward, is_valid_phase1, metrics = self._run_timeloop_simulation(mapping_path)
                 
                 # 转换到阶段2
                 self.current_phase = 2
@@ -832,7 +832,7 @@ class SolutionBEnvironment:
                 )
                 
                 # 运行timeloop仿真
-                reward, is_valid_phase2 = self._run_timeloop_simulation(mapping_path)
+                reward, is_valid_phase2, metrics = self._run_timeloop_simulation(mapping_path)
                 done = True
         
         # 🔥 关键修复：基于Timeloop执行成功判断有效性，而非reward阈值
@@ -842,7 +842,8 @@ class SolutionBEnvironment:
             'phase': self.current_phase,
             'mapping_path': mapping_path,
             'k': output.get('k', 1),
-            'is_valid': final_is_valid  # 基于Timeloop成功判断mapping有效性
+            'is_valid': final_is_valid,  # 基于Timeloop成功判断mapping有效性
+            'metrics': locals().get('metrics', {})  # P0修复：传递metrics用于对比评估
         }
         
         if self.current_phase == 2:
@@ -1040,21 +1041,28 @@ class SolutionBEnvironment:
                     metrics.get('utilization', 0) > 0
                 )
                 
-                # 🔥 关键修复：使用log_scale归一化避免常数序列被压零
-                reward_fn = get_reward_function(mode="multi_objective", normalization="log_scale")
+                # P1增强：使用moving_baseline归一化，提高信号敏感度
+                reward_fn = get_reward_function(mode="multi_objective", normalization="moving_baseline")
                 reward_result = reward_fn.compute_reward(metrics, is_valid=is_valid)
                 reward = reward_result["reward"]
                 
+                # P1增强：详细的奖励信号质量日志
                 print(f"[INFO] Timeloop指标: Util={metrics['utilization']:.3f}, "
-                      f"Energy={metrics['energy']:.0f}, Energy/Compute={metrics['energy_per_compute']:.6f}, Reward={reward:.3f}")
-                print(f"      奖励分解: Util_reward={reward_result['util_component']:.2f}, Energy_reward={reward_result['energy_component']:.2f}, Valid={is_valid}")
-                print(f"      原始指标: Util_raw={metrics['utilization']:.3f}, Energy_raw={metrics['energy']:.1f}")
+                      f"Energy={metrics['energy']:.0f}, EDP={metrics.get('edp', 0):.1f}, Reward={reward:.3f}")
+                print(f"      奖励分解: Util_reward={reward_result['util_component']:.3f}, "
+                      f"Energy_reward={reward_result['energy_component']:.3f}, "
+                      f"Util_penalty={reward_result.get('util_penalty', 0):.3f}, Valid={is_valid}")
+                print(f"      原始指标: Util_raw={metrics['utilization']:.3f}, "
+                      f"Energy_raw={metrics['energy']:.1f}, "
+                      f"Cycles_raw={metrics.get('cycles', 0):.0f}")
+                print(f"      归一化后: norm_util={reward_result.get('norm_util', 0):.3f}, "
+                      f"norm_energy={reward_result.get('norm_energy', 0):.3f}")
                 
-                return reward, is_valid
+                return reward, is_valid, metrics
                 
         except Exception as e:
             print(f"[ERROR] Timeloop仿真失败: {e}")
-            return -1000.0, False  # 严格惩罚，标记为无效
+            return -1000.0, False, {}  # 严格惩罚，标记为无效
 
 
 def create_solution_b_environment(

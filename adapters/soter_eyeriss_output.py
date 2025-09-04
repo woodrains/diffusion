@@ -296,10 +296,10 @@ class EnhancedEyerissOutputAdapter:
                 # 使用原始 TimeloopEnv 的精确逻辑
                 arch, problem, mapping = self._tle.get_configs(dimension_use, sol)
                 
-                # 验证生成的mapping是否满足约束
+                # 🔥 严格RL原则：不修复非法mapping，让policy通过负reward学习约束
                 if not self._validate_mapping_constraints(mapping, dimension_use):
-                    print("警告：原始TimeloopEnv生成的mapping不满足约束，使用修复版本")
-                    mapping = self._generate_soter_style_mapping(dimension_use, sol)
+                    print("警告：原始TimeloopEnv生成的mapping不满足约束，保持原样让Timeloop失败以产生学习信号")
+                    # 不进行修复！让非法mapping直接进入Timeloop，通过失败和负reward让policy学习
                 
             except Exception as e:
                 print(f"警告：TimeloopEnv配置生成失败: {e}")

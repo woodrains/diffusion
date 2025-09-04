@@ -161,37 +161,65 @@ class SoterInspiredMapper:
             elif dim_name in ['P', 'Q']:  # 输出尺寸维度
                 # P/Q层次化分配：PsumRegFile → GlobalBuffer → DRAM
                 if dim_size >= 16:
-                    # PsumRegFile分配小因子（学习Soter：P=2）
-                    psum_factor = min(2, dim_size)
+                    # 获取所有因子并智能分配
+                    all_factors = self.get_factors(dim_size)
+                    
+                    # 找到合适的PsumRegFile因子（优先选择2）
+                    psum_factor = 1
+                    for f in [2, 1]:  # 优先2，其次1
+                        if f in all_factors:
+                            psum_factor = f
+                            break
+                    
                     factor_allocation['PsumRegFile'][dim_name] = psum_factor
                     remaining_after_psum = dim_size // psum_factor
                     
-                    # GlobalBuffer分配中等因子
-                    if remaining_after_psum >= 4:
-                        gb_factor = min(8, remaining_after_psum // 2)
-                        factor_allocation['GlobalBuffer'][dim_name] = gb_factor
-                        factor_allocation['DRAM'][dim_name] = remaining_after_psum // gb_factor
-                    else:
-                        factor_allocation['DRAM'][dim_name] = remaining_after_psum
+                    # 为剩余部分找到合适的GlobalBuffer因子
+                    remaining_factors = self.get_factors(remaining_after_psum)
+                    gb_factor = 1
+                    
+                    # 优先选择8以下的较大因子
+                    for f in sorted([f for f in remaining_factors if f <= 8], reverse=True):
+                        if f > 1:
+                            gb_factor = f
+                            break
+                    
+                    factor_allocation['GlobalBuffer'][dim_name] = gb_factor
+                    factor_allocation['DRAM'][dim_name] = remaining_after_psum // gb_factor
                 else:
+                    # 小尺寸直接分配给DRAM
                     factor_allocation['DRAM'][dim_name] = dim_size
                     
             elif dim_name in ['K', 'C']:  # 通道维度
                 # K/C层次化分配：WeightRegFile → DummyBuffer → DRAM
                 if dim_size >= 8:
-                    # WeightRegFile分配小因子（学习Soter：K=2）
-                    weight_factor = min(2, dim_size)
+                    # 获取所有因子并智能分配
+                    all_factors = self.get_factors(dim_size)
+                    
+                    # 找到合适的WeightRegFile因子（优先选择2）
+                    weight_factor = 1
+                    for f in [2, 1]:  # 优先2，其次1
+                        if f in all_factors:
+                            weight_factor = f
+                            break
+                    
                     factor_allocation['WeightRegFile'][dim_name] = weight_factor
                     remaining_after_weight = dim_size // weight_factor
                     
-                    # DummyBuffer分配中等因子
-                    if remaining_after_weight >= 4:
-                        dummy_factor = min(8, remaining_after_weight // 2)
-                        factor_allocation['DummyBuffer'][dim_name] = dummy_factor
-                        factor_allocation['DRAM'][dim_name] = remaining_after_weight // dummy_factor
-                    else:
-                        factor_allocation['DRAM'][dim_name] = remaining_after_weight
+                    # 为剩余部分找到合适的DummyBuffer因子
+                    remaining_factors = self.get_factors(remaining_after_weight)
+                    dummy_factor = 1
+                    
+                    # 优先选择8以下的较大因子
+                    for f in sorted([f for f in remaining_factors if f <= 8], reverse=True):
+                        if f > 1:
+                            dummy_factor = f
+                            break
+                    
+                    factor_allocation['DummyBuffer'][dim_name] = dummy_factor
+                    factor_allocation['DRAM'][dim_name] = remaining_after_weight // dummy_factor
                 else:
+                    # 小尺寸直接分配给DRAM
                     factor_allocation['DRAM'][dim_name] = dim_size
                     
             else:  # N维度

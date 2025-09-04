@@ -110,13 +110,14 @@ class TimeloopRunner:
         energy = metrics.get("energy", metrics.get("total_energy", 0.0))
         area = metrics.get("area", metrics.get("total_area", 0.0))
         
-        # 计算utilization（如果有相关字段）
+        # 🔥 修复：正确解析utilization字段
+        # 原来的代码错误地用 compute_cycles / cycles 估算，这通常等于1.0
+        # 现在直接从timeloop输出中读取真实的utilization值
         utilization = metrics.get("utilization", 0.0)
-        if utilization <= 0 and cycles > 0:
-            # 尝试从其他字段估算utilization
-            compute_cycles = metrics.get("compute_cycles", cycles)
-            if compute_cycles > 0:
-                utilization = min(1.0, compute_cycles / cycles)
+        
+        # 如果没有找到utilization字段，尝试其他可能的字段名
+        if utilization <= 0:
+            utilization = metrics.get("util", metrics.get("efficiency", 0.0))
         
         # 计算真实MACs（从problem.yaml读取）
         macs = self._calculate_macs_from_problem()
@@ -350,4 +351,4 @@ if __name__ == "__main__":
     # 冒烟用法（不会实际执行），供开发者参考：
     # runner = TimeloopRunner(workdir="/path/to/tmp/config", timeout_seconds=120, max_retries=1)
     # print(runner.run())
-    pass 
+    pass

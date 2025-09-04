@@ -1,0 +1,2 @@
+problem_name,problem_dims,policy_util,policy_energy,policy_edp,policy_reward,soter_util,soter_energy,soter_edp,soter_reward,delta_util,delta_energy,delta_edp,delta_reward,energy_win,util_win,overall_win
+small_conv,"{'N': 1, 'K': 16, 'C': 8, 'P': 32, 'Q': 32, 'R': 3, 'S': 3}",1.0,95.83,113045667.84,12.225627368946897,0.0008275953389830508,777.99,940060876.8,-940.0608768,0.999172404661017,-682.16,-827015208.9599999,952.2865041689469,True,True,True

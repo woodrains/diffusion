@@ -6,7 +6,18 @@ import torch
 import torch.nn as nn
 from typing import Optional
 from grl.utils.config import EasyDict
-from grl.generative_models.diffusion_model.diffusion_model import DiffusionModel
+# from grl.generative_models.diffusion_model.diffusion_model import DiffusionModel
+try:
+    from grl.generative_models.diffusion_model.diffusion_model import DiffusionModel
+except ImportError:
+    # 如果grl模块不可用，创建一个简单的替代类
+    class DiffusionModel(nn.Module):
+        def __init__(self, *args, **kwargs):
+            super().__init__()
+            print("Warning: Using simplified DiffusionModel replacement")
+        
+        def forward(self, x, t=None, condition=None):
+            return x  # 简单的直通
 
 
 class CompactMLPBackbone(nn.Module):
@@ -154,6 +165,64 @@ class CompactTransformerBackbone(nn.Module):
         output = self.output_proj(action_out)  # (B, 336)
         
         return output
+
+
+class CompactDiffusionPolicy(nn.Module):
+    """紧凑型扩散策略"""
+    
+    def __init__(self, 
+                 action_dim: int = 336,
+                 condition_dim: int = 252,
+                 hidden_dim: int = 256,
+                 n_layers: int = 4,
+                 device: str = 'cuda:4'):
+        super().__init__()
+        
+        self.action_dim = action_dim
+        self.condition_dim = condition_dim
+        self.device = device
+        
+        # 使用紧凑型扩散模型
+        self.diffusion_model = create_compact_diffusion_model('temporal_spatial', device)
+        
+    def forward(self, condition: torch.Tensor, training: bool = True, **kwargs) -> torch.Tensor:
+        """前向传播"""
+        if training:
+            # 训练模式：返回噪声预测
+            B = condition.shape[0]
+            t = torch.randint(0, 1000, (B,), device=self.device)
+            x = torch.randn(B, self.action_dim, device=self.device)
+            return self.diffusion_model.model(t, x, condition=condition)
+        else:
+            # 推理模式：采样生成动作
+            return self.sample(condition, **kwargs)
+    
+    def sample(self, condition: torch.Tensor, num_samples: int = 1, **kwargs) -> torch.Tensor:
+        """采样生成动作"""
+        B = condition.shape[0]
+        
+        # 使用扩散模型采样
+        with torch.no_grad():
+            # 初始噪声
+            x = torch.randn(B * num_samples, self.action_dim, device=self.device)
+            
+            # 扩展条件
+            if num_samples > 1:
+                condition = condition.repeat_interleave(num_samples, dim=0)
+            
+            # 简化采样（使用DDPM反向过程）
+            for t in reversed(range(0, 1000, 100)):  # 10步采样
+                t_tensor = torch.full((B * num_samples,), t, device=self.device)
+                noise_pred = self.diffusion_model.model(t_tensor, x, condition=condition)
+                
+                # DDPM更新步骤（简化版）
+                alpha_t = 1 - t / 1000.0
+                x = (x - (1 - alpha_t) * noise_pred) / torch.sqrt(torch.tensor(alpha_t))
+        
+        if num_samples > 1:
+            x = x.view(B, num_samples, self.action_dim)
+        
+        return x
 
 
 def create_compact_diffusion_model(backbone_type: str = 'temporal_spatial', device: str = 'cuda:4') -> DiffusionModel:

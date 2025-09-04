@@ -1,0 +1,47 @@
+{
+  "experiments": {
+    "test_qgpo_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756955724": {
+      "config_path": "/root/GRL-tensortuing/experiment930/experiments/configs/test_qgpo_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756955724.yaml",
+      "artifacts_dir": "/root/GRL-tensortuing/experiment930/experiments/artifacts/test_qgpo_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756955724",
+      "created_time": 1756955724.3868775,
+      "status": "created",
+      "config_hash": "3179fba67636bab0"
+    },
+    "final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756955801": {
+      "config_path": "/root/GRL-tensortuing/experiment930/experiments/configs/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756955801.yaml",
+      "artifacts_dir": "/root/GRL-tensortuing/experiment930/experiments/artifacts/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756955801",
+      "created_time": 1756955801.404439,
+      "status": "created",
+      "config_hash": "4838c251b2545f73"
+    },
+    "final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756956262": {
+      "config_path": "/root/GRL-tensortuing/experiment930/experiments/configs/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756956262.yaml",
+      "artifacts_dir": "/root/GRL-tensortuing/experiment930/experiments/artifacts/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756956262",
+      "created_time": 1756956262.0079315,
+      "status": "created",
+      "config_hash": "4838c251b2545f73"
+    },
+    "final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957040": {
+      "config_path": "/root/GRL-tensortuing/experiment930/experiments/configs/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957040.yaml",
+      "artifacts_dir": "/root/GRL-tensortuing/experiment930/experiments/artifacts/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957040",
+      "created_time": 1756957040.2691405,
+      "status": "created",
+      "config_hash": "4838c251b2545f73"
+    },
+    "final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957076": {
+      "config_path": "/root/GRL-tensortuing/experiment930/experiments/configs/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957076.yaml",
+      "artifacts_dir": "/root/GRL-tensortuing/experiment930/experiments/artifacts/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957076",
+      "created_time": 1756957076.398595,
+      "status": "created",
+      "config_hash": "4838c251b2545f73"
+    },
+    "final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957895": {
+      "config_path": "/root/GRL-tensortuing/experiment930/experiments/configs/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957895.yaml",
+      "artifacts_dir": "/root/GRL-tensortuing/experiment930/experiments/artifacts/final_demo_conditional_diffusion_qgpo_eyeriss_resnet50_True_1.5_0.0001_1756957895",
+      "created_time": 1756957895.6761448,
+      "status": "created",
+      "config_hash": "4838c251b2545f73"
+    }
+  },
+  "created": 1756955724.3856657
+}

@@ -12,6 +12,9 @@ import sys
 sys.path.append('/root/GRL-tensortuing/experiment930')
 
 from models.solution_b_policy import SolutionBPolicy
+from runner.timeloop_runner import TimeloopRunner, CachedTimeloopRunner
+from reward.reward_fn import get_reward_function
+from utils.prime_registry import get_prime_registry
 
 
 class SolutionBTimeloopAdapter:
@@ -23,11 +26,11 @@ class SolutionBTimeloopAdapter:
     2. 阶段2：根据index+delta生成增量式mapping配置
     """
     
-    def __init__(self, 
-                 prime_factors: List[int] = [2, 3, 4, 5, 7, 8, 9],  # top-7素因子
-                 device: str = "cuda:4"):
-        self.prime_factors = prime_factors
+    def __init__(self, device: str = "cuda:4"):
         self.device = device
+        # 使用统一的素因子注册表
+        self.prime_registry = get_prime_registry()
+        self.prime_factors = self.prime_registry.get_primes()[:7]  # 取前7个
         
         # mapping维度配置 (基于实际的eyeriss配置)
         self.mapping_dims = {
@@ -201,7 +204,7 @@ class SolutionBTimeloopAdapter:
         sp_tile_action: np.ndarray
     ) -> Dict[str, Any]:
         """
-        基于动作修改基础mapping配置，需要先获取problem约束
+        基于动作全面修改mapping配置：order + parallel + tile factors + spatial factors
         """
         import copy
         modified_config = copy.deepcopy(base_config)
@@ -209,25 +212,48 @@ class SolutionBTimeloopAdapter:
         if 'mapping' not in modified_config:
             return modified_config
         
-        # 🔥 关键修复：获取problem维度约束
+        # 获取problem维度约束
         problem_constraints = self._get_problem_constraints()
         
-        # 🔥 更安全的策略：只修改permutation，保持factors不变
-        temporal_count = 0
+        # 重构映射项：按层级顺序修改
+        temporal_idx = 0
+        spatial_idx = 0
         
         for item in modified_config['mapping']:
-            if item.get('type') == 'temporal' and 'permutation' in item:
-                # 修改permutation顺序（保持factors约束满足）
-                target = item.get('target', '')
-                
-                if target in ['DummyBuffer', 'GlobalBuffer'] and temporal_count < len(order_action):
-                    # 基于动作重新排列permutation
-                    item['permutation'] = self._modify_permutation_with_action(
-                        item['permutation'], 
-                        order_action[temporal_count:temporal_count+7]
+            target = item.get('target', '')
+            mapping_type = item.get('type', '')
+            
+            # 1. 修改 permutation (基于 order_action)
+            if 'permutation' in item and temporal_idx < len(order_action):
+                item['permutation'] = self._modify_permutation_with_action(
+                    item['permutation'], 
+                    order_action[temporal_idx:temporal_idx+7]
+                )
+                temporal_idx += 7
+            
+            # 2. 修改 temporal factors (基于 tile_action) 
+            if mapping_type == 'temporal' and 'factors' in item:
+                if temporal_idx <= len(tile_action):
+                    item['factors'] = self._modify_factors_with_constraints(
+                        item['factors'],
+                        tile_action[temporal_idx:temporal_idx+7],
+                        problem_constraints
                     )
-                    temporal_count += 7
-        
+                    temporal_idx += 7
+            
+            # 3. 修改 spatial factors (基于 sp_tile_action)
+            elif mapping_type == 'spatial' and 'factors' in item:
+                if spatial_idx < len(sp_tile_action):
+                    item['factors'] = self._modify_factors_with_constraints(
+                        item['factors'],
+                        sp_tile_action[spatial_idx:spatial_idx+7], 
+                        problem_constraints
+                    )
+                    spatial_idx += 7
+            
+            # 4. 修改 parallel 配置 (基于 parallel_action)
+            # 这个需要更复杂的逻辑，先保持简单处理
+            
         return modified_config
     
     def _get_problem_constraints(self) -> Dict[str, int]:
@@ -258,7 +284,7 @@ class SolutionBTimeloopAdapter:
         constraints: Dict[str, int]
     ) -> str:
         """
-        基于动作修改factors，严格保持约束满足
+        基于动作修改factors，使用prime_registry确保约束满足
         """
         # 解析原始factors
         factors_dict = {}
@@ -270,44 +296,36 @@ class SolutionBTimeloopAdapter:
         if len(factors_dict) == 0 or len(action_slice) == 0:
             return factors_str
         
-        # 🔥 关键修复：基于约束智能重分配factors
+        # 使用 prime_registry 进行智能因子分解与修复
         dim_names = list(factors_dict.keys())
         
-        # 计算当前总乘积并验证约束
-        current_products = {}
-        for dim in dim_names:
-            if dim in constraints:
-                current_products[dim] = factors_dict[dim]
-        
-        # 基于动作调整factors，但保持在约束范围内
-        action_weights = np.abs(action_slice[:len(dim_names)])
-        if action_weights.sum() == 0:
-            return factors_str  # 如果动作全为0，不修改
-        
-        # 归一化动作权重
-        action_weights = action_weights / action_weights.sum()
-        
-        # 为每个维度重新分配factor，保持约束
         for i, dim in enumerate(dim_names):
-            if i < len(action_weights) and dim in constraints:
+            if i < len(action_slice) and dim in constraints:
                 constraint_val = constraints[dim]
-                current_factor = factors_dict[dim]
                 
-                # 基于动作权重调整factor
-                weight = action_weights[i]
+                # 使用 prime_registry 的 clip_and_repair 功能
+                # 将单个动作值扩展为7维prime槽位
+                action_for_dim = np.zeros(7)
+                if i < len(action_slice):
+                    # 将动作值映射到不同素因子槽位
+                    action_for_dim[0] = action_slice[i]  # 主要动作
+                    if i + 1 < len(action_slice):
+                        action_for_dim[1] = action_slice[i + 1] * 0.5  # 次要动作
                 
-                # 计算新的factor值（在约束范围内）
-                if constraint_val > 1:
-                    # 获取约束值的因子
-                    possible_factors = []
-                    for f in range(1, constraint_val + 1):
-                        if constraint_val % f == 0:
-                            possible_factors.append(f)
-                    
-                    # 根据动作权重选择因子
-                    if len(possible_factors) > 1:
-                        weight_idx = int(weight * (len(possible_factors) - 1))
-                        factors_dict[dim] = possible_factors[weight_idx]
+                # 使用 prime_registry 修复为合法因子
+                repaired_slots = self.prime_registry.clip_and_repair_factors(
+                    action_for_dim, constraint_val, max_slots=7
+                )
+                
+                # 计算新的factor值
+                new_factor = 1
+                for slot_idx, count in enumerate(repaired_slots):
+                    if slot_idx < len(self.prime_factors) and count > 0:
+                        prime = self.prime_factors[slot_idx]
+                        new_factor *= (prime ** count)
+                
+                # 确保不超过约束
+                factors_dict[dim] = min(new_factor, constraint_val)
         
         # 重新构造factors字符串
         return ' '.join([f'{dim}={factors_dict[dim]}' for dim in dim_names])
@@ -437,16 +455,121 @@ class SolutionBTimeloopAdapter:
         delta: float
     ) -> Dict[str, Any]:
         """
-        对配置应用增量修改
+        对配置应用增量修改 - Phase2的核心实现
+        
+        Args:
+            config: 基础mapping配置
+            dim_type: 维度类型 (order, parallel, tile, sp_tile)
+            local_idx: 在该类型中的局部索引
+            delta: 增量值
         """
         import copy
         modified_config = copy.deepcopy(config)
         
-        # 为了简化，现在只是返回原始配置
-        # 实际的delta修改需要更复杂的逻辑来确保约束满足
-        # 这里先验证基础流程能工作
+        if 'mapping' not in modified_config or abs(delta) < 1e-6:
+            return modified_config
+        
+        # 获取problem约束
+        problem_constraints = self._get_problem_constraints()
+        
+        # 根据 dim_type 确定要修改的目标
+        if dim_type == 'order':
+            # 修改permutation：在指定位置交换相邻维度
+            self._apply_delta_to_permutation(modified_config, local_idx, delta)
+        
+        elif dim_type in ['tile', 'sp_tile']:
+            # 修改factors：在指定位置应用增量
+            mapping_type = 'temporal' if dim_type == 'tile' else 'spatial'
+            self._apply_delta_to_factors(
+                modified_config, mapping_type, local_idx, delta, problem_constraints
+            )
+        
+        elif dim_type == 'parallel':
+            # 修改并行配置：暂时简单处理
+            self._apply_delta_to_parallel(modified_config, local_idx, delta)
         
         return modified_config
+    
+    def _apply_delta_to_permutation(self, config: Dict[str, Any], local_idx: int, delta: float):
+        """对permutation应用增量修改"""
+        for item in config.get('mapping', []):
+            if 'permutation' in item:
+                perm_str = item['permutation']
+                perm_list = list(perm_str)
+                
+                # 基于delta决定交换方向
+                if len(perm_list) > 1:
+                    swap_idx = local_idx % (len(perm_list) - 1)
+                    
+                    if delta > 0:
+                        # 正delta：向右交换
+                        next_idx = (swap_idx + 1) % len(perm_list)
+                        perm_list[swap_idx], perm_list[next_idx] = perm_list[next_idx], perm_list[swap_idx]
+                    elif delta < 0:
+                        # 负delta：向左交换
+                        prev_idx = (swap_idx - 1) % len(perm_list)
+                        perm_list[swap_idx], perm_list[prev_idx] = perm_list[prev_idx], perm_list[swap_idx]
+                    
+                    item['permutation'] = ''.join(perm_list)
+                break  # 只修改第一个找到的permutation
+    
+    def _apply_delta_to_factors(self, config: Dict[str, Any], mapping_type: str, 
+                               local_idx: int, delta: float, constraints: Dict[str, int]):
+        """对factors应用增量修改"""
+        target_count = 0
+        
+        for item in config.get('mapping', []):
+            if item.get('type') == mapping_type and 'factors' in item:
+                if target_count == local_idx // 7:  # 确定目标映射项
+                    factors_str = item['factors']
+                    
+                    # 解析factors
+                    factors_dict = {}
+                    for factor_pair in factors_str.split():
+                        if '=' in factor_pair:
+                            dim, val = factor_pair.split('=')
+                            factors_dict[dim] = int(val)
+                    
+                    # 应用delta到指定维度
+                    dim_names = list(factors_dict.keys())
+                    if dim_names:
+                        target_dim_idx = (local_idx % 7) % len(dim_names)
+                        target_dim = dim_names[target_dim_idx]
+                        
+                        if target_dim in constraints:
+                            constraint_val = constraints[target_dim]
+                            old_val = factors_dict[target_dim]
+                            
+                            # 计算新值（clip到约束范围）
+                            if delta > 0:
+                                # 正增量：寻找下一个合法因子
+                                new_val = old_val
+                                for candidate in range(old_val + 1, constraint_val + 1):
+                                    if constraint_val % candidate == 0:
+                                        new_val = candidate
+                                        break
+                            else:
+                                # 负增量：寻找前一个合法因子
+                                new_val = old_val
+                                for candidate in range(old_val - 1, 0, -1):
+                                    if constraint_val % candidate == 0:
+                                        new_val = candidate
+                                        break
+                            
+                            factors_dict[target_dim] = new_val
+                            
+                            # 重构factors字符串
+                            item['factors'] = ' '.join([f'{dim}={factors_dict[dim]}' for dim in dim_names])
+                    
+                    break
+                
+                target_count += 1
+    
+    def _apply_delta_to_parallel(self, config: Dict[str, Any], local_idx: int, delta: float):
+        """对parallel配置应用增量修改（简化实现）"""
+        # 暂时简单处理：不修改parallel配置
+        # 实际实现需要更复杂的并行层级理解
+        pass
 
 
 class SolutionBEnvironment:
@@ -546,18 +669,147 @@ class SolutionBEnvironment:
     
     def _extract_state_features(self, arch_path: str, problem_path: str) -> torch.Tensor:
         """
-        从arch和problem文件中提取状态特征
+        从arch和problem文件中提取真实的252维状态特征
         """
-        # 简化版本：返回随机状态
-        # 实际实现需要解析YAML文件并提取特征
-        state = torch.randn(252, device=self.policy.device)
+        try:
+            state_features = []
+            
+            # 1. 解析problem维度 (7维: R,S,P,Q,N,K,C)
+            problem_dims = self._parse_problem_dimensions(problem_path)
+            state_features.extend([
+                np.log10(max(problem_dims.get('R', 1), 1)),
+                np.log10(max(problem_dims.get('S', 1), 1)),
+                np.log10(max(problem_dims.get('P', 1), 1)),
+                np.log10(max(problem_dims.get('Q', 1), 1)),
+                np.log10(max(problem_dims.get('N', 1), 1)),
+                np.log10(max(problem_dims.get('K', 1), 1)),
+                np.log10(max(problem_dims.get('C', 1), 1))
+            ])
+            
+            # 2. 解析arch特征 (约30维: 缓存大小、带宽、PE数组等)
+            arch_features = self._parse_arch_features(arch_path)
+            state_features.extend(arch_features)
+            
+            # 3. 计算衍生特征 (约20维: MACs、memory ratio等)
+            derived_features = self._compute_derived_features(problem_dims, arch_features)
+            state_features.extend(derived_features)
+            
+            # 4. 补齐到252维（用零填充或重复最后几个特征）
+            while len(state_features) < 252:
+                if len(state_features) >= 57:  # 7+30+20
+                    # 重复最后几个特征
+                    state_features.append(state_features[-1])
+                else:
+                    state_features.append(0.0)
+            
+            # 截断到252维
+            state_features = state_features[:252]
+            
+            # 转换为tensor
+            state = torch.tensor(state_features, dtype=torch.float32, device=self.policy.device)
+            
+        except Exception as e:
+            print(f"[WARNING] 状态特征提取失败，使用零向量: {e}")
+            # 出错时使用零向量，但维度正确
+            state = torch.zeros(252, dtype=torch.float32, device=self.policy.device)
+        
         return state
+    
+    def _parse_problem_dimensions(self, problem_path: str) -> Dict[str, int]:
+        """解析problem.yaml中的维度"""
+        try:
+            with open(problem_path, 'r') as f:
+                problem_config = yaml.safe_load(f)
+            
+            if 'problem' in problem_config and 'instance' in problem_config['problem']:
+                instance = problem_config['problem']['instance']
+                return {
+                    'R': instance.get('R', 1),
+                    'S': instance.get('S', 1), 
+                    'P': instance.get('P', 1),
+                    'Q': instance.get('Q', 1),
+                    'N': instance.get('N', 1),
+                    'K': instance.get('K', 1),
+                    'C': instance.get('C', 1)
+                }
+        except Exception:
+            pass
+        
+        # 默认值
+        return {'R': 1, 'S': 1, 'P': 1, 'Q': 1, 'N': 1, 'K': 1, 'C': 1}
+    
+    def _parse_arch_features(self, arch_path: str) -> List[float]:
+        """解析arch.yaml中的硬件特征 (~30维)"""
+        try:
+            with open(arch_path, 'r') as f:
+                arch_config = yaml.safe_load(f)
+            
+            features = []
+            
+            # PE阵列配置
+            pe_config = arch_config.get('architecture', {}).get('subtree', [])
+            for item in pe_config:
+                if 'name' in item:
+                    if 'PE' in item['name'] or 'MACC' in item['name']:
+                        # PE相关属性
+                        attrs = item.get('attributes', {})
+                        features.extend([
+                            np.log10(max(attrs.get('meshX', 1), 1)),
+                            np.log10(max(attrs.get('meshY', 1), 1)),
+                            np.log10(max(attrs.get('instances', 1), 1))
+                        ])
+                    elif 'Buffer' in item['name'] or 'SRAM' in item['name']:
+                        # 缓存相关属性
+                        attrs = item.get('attributes', {})
+                        features.extend([
+                            np.log10(max(attrs.get('entries', 1), 1)),
+                            np.log10(max(attrs.get('width', 1), 1)),
+                            np.log10(max(attrs.get('block-size', 1), 1))
+                        ])
+            
+            # 补齐到约30维
+            while len(features) < 30:
+                features.append(0.0)
+            
+            return features[:30]
+            
+        except Exception:
+            # 默认零特征
+            return [0.0] * 30
+    
+    def _compute_derived_features(self, problem_dims: Dict[str, int], 
+                                 arch_features: List[float]) -> List[float]:
+        """计算衍生特征 (~20维)"""
+        try:
+            # 计算总MACs
+            total_macs = 1
+            for dim_val in problem_dims.values():
+                total_macs *= dim_val
+            
+            # 计算各种比率和复杂度指标
+            features = [
+                np.log10(max(total_macs, 1)),  # 总计算量
+                np.log10(max(problem_dims['P'] * problem_dims['Q'], 1)),  # 输出大小
+                np.log10(max(problem_dims['R'] * problem_dims['S'], 1)),  # 卷积核大小
+                np.log10(max(problem_dims['K'] * problem_dims['C'], 1)),  # 通道复杂度
+                problem_dims['R'] / max(problem_dims['S'], 1),  # 核形状比
+                problem_dims['P'] / max(problem_dims['Q'], 1),  # 输出形状比
+                problem_dims['K'] / max(problem_dims['C'], 1),  # 通道比
+            ]
+            
+            # 补齐到20维
+            while len(features) < 20:
+                features.append(0.0)
+            
+            return features[:20]
+            
+        except Exception:
+            return [0.0] * 20
     
     def _run_timeloop_simulation(self, mapping_path: str) -> float:
         """
-        运行Timeloop仿真并返回奖励
+        运行Timeloop仿真并返回奖励 - 使用统一的TimeloopRunner
         """
-        import subprocess
         import tempfile
         import shutil
         
@@ -565,108 +817,47 @@ class SolutionBEnvironment:
             # 创建临时工作目录
             with tempfile.TemporaryDirectory() as temp_dir:
                 # 复制必要的配置文件到临时目录
-                shutil.copy(mapping_path, os.path.join(temp_dir, "mapping.yaml"))
+                shutil.copy(mapping_path, os.path.join(temp_dir, "map.yaml"))  # 注意文件名统一
                 
-                # 复制arch和problem文件（如果存在）
-                if hasattr(self, '_current_arch_path') and os.path.exists(self._current_arch_path):
-                    shutil.copy(self._current_arch_path, os.path.join(temp_dir, "arch.yaml"))
-                else:
-                    # 使用默认的Eyeriss配置（eyeriss_4x）
-                    default_arch = "/root/Soter_v4/Soter_v4/Soter/SpatialAccelerators/Eyeriss/in_config/eyeriss_4x.yaml"
-                    if os.path.exists(default_arch):
-                        shutil.copy(default_arch, os.path.join(temp_dir, "arch.yaml"))
+                # 复制arch和problem文件（严格要求存在，不使用默认回退）
+                if not (hasattr(self, '_current_arch_path') and os.path.exists(self._current_arch_path)):
+                    raise FileNotFoundError("缺失arch配置文件路径，无法进行timeloop仿真")
+                if not (hasattr(self, '_current_problem_path') and os.path.exists(self._current_problem_path)):
+                    raise FileNotFoundError("缺失problem配置文件路径，无法进行timeloop仿真")
                 
-                if hasattr(self, '_current_problem_path') and os.path.exists(self._current_problem_path):
-                    shutil.copy(self._current_problem_path, os.path.join(temp_dir, "problem.yaml"))
-                else:
-                    # 使用一个示例problem配置
-                    default_problem = "/root/Soter_v4/Soter_v4/Soter/SpatialAccelerators/Eyeriss/report/eyeriss_4x/sampled_episodes_32/deepbench_input1/layer-1/problem.yaml"
-                    if os.path.exists(default_problem):
-                        shutil.copy(default_problem, os.path.join(temp_dir, "problem.yaml"))
+                shutil.copy(self._current_arch_path, os.path.join(temp_dir, "arch.yaml"))
+                shutil.copy(self._current_problem_path, os.path.join(temp_dir, "problem.yaml"))
                 
-                # 运行timeloop-model
-                cmd = [
-                    "timeloop-model",
-                    os.path.join(temp_dir, "arch.yaml"),
-                    os.path.join(temp_dir, "problem.yaml"),
-                    os.path.join(temp_dir, "mapping.yaml")
-                ]
+                # 检查是否有sparse配置（如果mapping目录中存在）
+                mapping_dir = os.path.dirname(mapping_path)
+                sparse_src = os.path.join(mapping_dir, "sparse.yaml")
+                if os.path.exists(sparse_src):
+                    shutil.copy(sparse_src, os.path.join(temp_dir, "sparse.yaml"))
                 
-                result = subprocess.run(
-                    cmd,
-                    cwd=temp_dir,
-                    capture_output=True,
-                    text=True,
-                    timeout=30  # 30秒超时
+                # 使用带缓存的TimeloopRunner
+                runner = CachedTimeloopRunner(
+                    workdir=temp_dir,
+                    timeout_seconds=30,
+                    max_retries=1,
+                    force_conda_env=None,  # 放宽环境检查
+                    cache_file="/tmp/solution_b_timeloop_cache.json"
                 )
                 
-                if result.returncode == 0:
-                    # 解析timeloop输出，提取性能指标
-                    reward = self._parse_timeloop_output(result.stdout)
-                else:
-                    # 如果timeloop失败，给予惩罚
-                    print(f"[警告] Timeloop执行失败: {result.stderr[:200]}")
-                    reward = -1000.0  # 大惩罚
+                # 运行仿真并获取指标
+                metrics = runner.run()
                 
-        except subprocess.TimeoutExpired:
-            print("[警告] Timeloop执行超时")
-            reward = -800.0  # 超时惩罚
-        except Exception as e:
-            print(f"[警告] Timeloop执行异常: {e}")
-            reward = -500.0  # 异常惩罚
-        
-        return reward
-    
-    def _parse_timeloop_output(self, stdout: str) -> float:
-        """
-        解析timeloop输出，提取性能指标作为奖励
-        """
-        try:
-            # 查找关键性能指标
-            lines = stdout.split('\n')
-            
-            utilization = None
-            energy_per_compute = None
-            
-            for line in lines:
-                if 'Utilization' in line and 'pJ/Compute' in line:
-                    # 解析 "Utilization = 0.26 | pJ/Compute = 9.823" 格式
-                    try:
-                        parts = line.split('|')
-                        
-                        # 提取utilization
-                        util_part = parts[0].strip()
-                        if 'Utilization' in util_part and '=' in util_part:
-                            utilization = float(util_part.split('=')[1].strip())
-                        
-                        # 提取energy per compute
-                        energy_part = parts[1].strip()
-                        if 'pJ/Compute' in energy_part and '=' in energy_part:
-                            energy_per_compute = float(energy_part.split('=')[1].strip())
-                            
-                    except Exception as parse_err:
-                        print(f"[警告] 解析性能指标失败: {parse_err}")
-                        continue
-            
-            # 计算奖励：优化目标是最小化能耗并最大化利用率
-            if energy_per_compute is not None and utilization is not None:
-                # 综合奖励：负的能耗/利用率（越小越好的能耗，越大越好的利用率）
-                reward = -(energy_per_compute / max(utilization, 0.01))  # 避免除零
-                print(f"[INFO] Timeloop结果: Utilization={utilization:.3f}, Energy={energy_per_compute:.3f}pJ, Reward={reward:.3f}")
-            elif energy_per_compute is not None:
-                reward = -energy_per_compute  # 只有能耗信息
-                print(f"[INFO] Timeloop结果: Energy={energy_per_compute:.3f}pJ, Reward={reward:.3f}")
-            elif utilization is not None:
-                reward = utilization * 100  # 只有利用率信息（转为正奖励）
-                print(f"[INFO] Timeloop结果: Utilization={utilization:.3f}, Reward={reward:.3f}")
-            else:
-                # 如果无法解析性能指标，给予中等惩罚
-                reward = -100.0
-                print(f"[警告] 无法解析Timeloop性能指标")
+                # 使用增强奖励函数计算奖励
+                reward_fn = get_reward_function(mode="edp_util", normalization="log_scale")
+                reward_result = reward_fn.compute_reward(metrics, is_valid=True)
+                reward = reward_result["reward"]
+                
+                print(f"[INFO] Timeloop指标: EDP={metrics['edp']:.0f}, Util={metrics['utilization']:.3f}, "
+                      f"Energy/Compute={metrics['energy_per_compute']:.3f}, Reward={reward:.3f}")
+                print(f"      分解: EDP={reward_result['edp_component']:.2f}, Util={reward_result['util_component']:.2f}")
                 
         except Exception as e:
-            print(f"[警告] 解析Timeloop输出失败: {e}")
-            reward = -200.0
+            print(f"[ERROR] Timeloop仿真失败: {e}")
+            reward = -1000.0  # 严格惩罚
         
         return reward
 

@@ -25,25 +25,51 @@ class SolutionBPolicy(nn.Module):
         state_dim: int = 252,
         action_dim: int = 336,
         hidden_dim: int = 256,
-        device: str = "cuda:4"
+        device: str = "cuda:4",
+        use_diffusion: bool = True,
+        cfg_scale: float = 1.0,
+        constraint_temperature: float = 0.1
     ):
         super().__init__()
         self.state_dim = state_dim
         self.action_dim = action_dim
         self.hidden_dim = hidden_dim
         self.device = device
+        self.use_diffusion = use_diffusion
+        self.cfg_scale = cfg_scale
+        self.constraint_temperature = constraint_temperature
         
-        # 共享backbone：处理状态输入
-        self.backbone = nn.Sequential(
+        # 条件化特征提取器：解析arch/workload特征
+        self.condition_encoder = nn.Sequential(
             nn.Linear(state_dim, hidden_dim),
             nn.SiLU(),
+            nn.LayerNorm(hidden_dim),
             nn.Linear(hidden_dim, hidden_dim),
             nn.SiLU(),
-            nn.Linear(hidden_dim, hidden_dim)
+            nn.LayerNorm(hidden_dim)
         )
         
-        # 可扩展输出头：始终输出全维度，但通过掩码控制有效维度
-        self.action_head = nn.Linear(hidden_dim, action_dim)
+        if use_diffusion:
+            # 扩散策略：条件化扩散模型
+            from .compact_diffusion import CompactDiffusionPolicy
+            self.diffusion_policy = CompactDiffusionPolicy(
+                action_dim=action_dim,
+                condition_dim=hidden_dim,
+                hidden_dim=hidden_dim,
+                n_layers=4,
+                device=device
+            )
+        else:
+            # 传统策略：直接输出
+            self.action_head = nn.Linear(hidden_dim, action_dim)
+        
+        # 约束掩码生成器：基于arch/workload生成可行域掩码
+        self.constraint_mask_head = nn.Sequential(
+            nn.Linear(hidden_dim, hidden_dim // 2),
+            nn.SiLU(),
+            nn.Linear(hidden_dim // 2, action_dim),
+            nn.Sigmoid()  # 输出[0,1]的可行性分数
+        )
         
         # 阶段2的索引头：预测应该修改哪个维度
         self.index_head = nn.Linear(hidden_dim, action_dim)  # 输出每个维度的选择概率
@@ -58,74 +84,98 @@ class SolutionBPolicy(nn.Module):
         state: torch.Tensor, 
         phase: int = 1, 
         k: Optional[int] = None,
-        training: bool = True
+        training: bool = True,
+        cfg_guidance: bool = False
     ) -> Dict[str, torch.Tensor]:
         """
-        前向传播
+        条件化前向传播，支持CFG和约束掩码
         
         Args:
             state: 状态输入 (B, state_dim)
             phase: 阶段 (1=高维, 2=低维)
             k: 激活的维度数量（训练时随机采样，推理时根据phase确定）
             training: 是否在训练模式
+            cfg_guidance: 是否使用classifier-free guidance
             
         Returns:
             Dict包含:
             - action: 动作输出 (B, action_dim)
-            - mask: 有效维度掩码 (B, action_dim)
+            - constraint_mask: 约束掩码 (B, action_dim)
+            - sampling_mask: 采样掩码 (B, action_dim)
             - index_logits: 索引选择概率 (B, action_dim) [仅phase=2]
             - delta: 增量值 (B, 1) [仅phase=2]
         """
         B = state.shape[0]
         
-        # 共享backbone处理
-        features = self.backbone(state)  # (B, hidden_dim)
+        # 条件化特征编码
+        condition_features = self.condition_encoder(state)  # (B, hidden_dim)
+        
+        # 生成约束掩码：基于arch/workload特征预测可行域
+        constraint_logits = self.constraint_mask_head(condition_features)  # (B, action_dim)
+        constraint_mask = self._apply_constraint_temperature(constraint_logits)  # (B, action_dim)
         
         # 确定激活的维度数量k
         if training:
             if k is None:
-                # 训练时：课程学习，随机采样k
                 k = self._sample_k_curriculum(phase)
         else:
-            # 推理时：根据阶段确定k
             if phase == 1:
                 k = self.action_dim  # 阶段1：全维度
             else:
                 k = 1  # 阶段2：单维度
         
-        # 创建掩码
-        mask = self._create_phase_mask(B, k, phase)  # (B, action_dim)
+        # 创建采样掩码
+        sampling_mask = self._create_adaptive_mask(B, k, phase, constraint_mask)  # (B, action_dim)
         
         result = {
-            'mask': mask,
+            'constraint_mask': constraint_mask,
+            'sampling_mask': sampling_mask,
             'k': k,
             'phase': phase
         }
         
         if phase == 1:
-            # 阶段1：高维输出
-            action_raw = self.action_head(features)  # (B, action_dim)
-            action = action_raw * mask  # 应用掩码
+            # 阶段1：条件化扩散或直接输出
+            if self.use_diffusion:
+                # 扩散策略：多步去噪生成
+                action_raw = self._diffusion_forward(condition_features, training, cfg_guidance)
+            else:
+                # 传统策略：直接输出
+                action_raw = self.action_head(condition_features)  # (B, action_dim)
+            
+            # 应用约束掩码和采样掩码
+            action = action_raw * constraint_mask * sampling_mask
+            
+            # Gumbel-Softmax 离散化（针对整数动作）
+            if training:
+                action = self._gumbel_softmax_discretize(action, temperature=self.constraint_temperature)
+            
             result['action'] = action
             
         else:
-            # 阶段2：低维输出 (index + delta)
-            index_logits = self.index_head(features)  # (B, action_dim)
-            delta = self.delta_head(features)  # (B, 1)
+            # 阶段2：稀疏索引+增量修改
+            index_logits = self.index_head(condition_features)  # (B, action_dim)
+            delta = self.delta_head(condition_features)  # (B, 1)
             
-            # 构造稀疏动作：只在选中的index处有非零值
+            # 应用约束掩码到index选择
+            masked_index_logits = index_logits + (constraint_mask - 1) * 1e9  # 掩码无效维度
+            
+            # 构造稀疏动作
             action = torch.zeros(B, self.action_dim, device=self.device)
             if not training:
-                # 推理时：选择概率最高的维度
-                selected_indices = torch.argmax(index_logits, dim=-1)  # (B,)
+                # 推理时：选择约束内概率最高的维度
+                selected_indices = torch.argmax(masked_index_logits, dim=-1)  # (B,)
                 action[torch.arange(B), selected_indices] = delta.squeeze(-1)
             else:
-                # 训练时：使用掩码选择的维度
-                action = delta.expand(-1, self.action_dim) * mask
+                # 训练时：使用Gumbel-Softmax软选择
+                soft_selection = torch.nn.functional.gumbel_softmax(
+                    masked_index_logits, tau=self.constraint_temperature, hard=False
+                )  # (B, action_dim)
+                action = (delta * soft_selection.sum(dim=-1, keepdim=True)) * soft_selection
             
             result.update({
                 'action': action,
-                'index_logits': index_logits,
+                'index_logits': masked_index_logits,
                 'delta': delta
             })
         

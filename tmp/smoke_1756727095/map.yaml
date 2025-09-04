@@ -1,5 +1,0 @@
-mapping:
-- factors: N=1 K=1 C=1 P=1 Q=1 R=1 S=1
-  permutation: NKCPQRS
-  target: DRAM
-  type: temporal

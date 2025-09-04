@@ -31,7 +31,7 @@ class EnhancedQGPOTrainer:
     """增强版QGPO训练器，集成条件化扩散策略"""
     
     def __init__(self,
-                 device: str = "cuda:4",
+                 device: str = "cuda:0",
                  lr_policy: float = 1e-4,
                  lr_q: float = 1e-3,
                  lr_constraint: float = 5e-4,
@@ -369,7 +369,7 @@ class EnhancedQGPOTrainer:
 if __name__ == "__main__":
     print("测试增强版QGPO训练器...")
     
-    device = "cuda:4" if torch.cuda.is_available() else "cpu"
+    device = "cuda:0" if torch.cuda.is_available() else "cpu"
     
     # 创建训练器
     trainer = EnhancedQGPOTrainer(device=device)

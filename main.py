@@ -44,19 +44,24 @@ def run_pretrain(args):
 
 
 def run_qgpo(args):
-    """运行QGPO强化学习训练"""
+    """运行QGPO强化学习训练（切换到增强训练器）"""
     print("\n" + "="*60)
     print("🎯 开始QGPO强化学习训练")
     print("="*60)
-    
-    from train.qgpo_train import main as qgpo_main
-    
-    # 设置QGPO参数
-    os.environ['QGPO_ITERATIONS'] = str(args.qgpo_iterations)
-    os.environ['QGPO_DNN'] = args.dnn
-    os.environ['QGPO_MAX_LAYERS'] = str(args.max_layers)
-    
-    qgpo_main()
+
+    # 延迟导入以避免启动时的GPU初始化开销
+    from train.enhanced_qgpo_trainer import EnhancedQGPOTrainer
+
+    # 指定一个可靠的 arch/problem，采用 Soter Eyeriss 的 in_config
+    in_config_dir = "/root/Soter_v4/Soter_v4/Soter/SpatialAccelerators/Eyeriss/in_config"
+    arch_path = os.path.join(in_config_dir, "eyeriss.yaml")  # 使用具体的架构文件
+    problem_path = os.path.join(in_config_dir, "problem.yaml")
+
+    # 注意：已在 setup_environment 中设置 CUDA_VISIBLE_DEVICES=4
+    # 此处应使用 cuda:0 映射到物理 GPU4
+    trainer = EnhancedQGPOTrainer(device="cuda:0")
+    # 这里用较小迭代进行示范，完整训练请在命令行参数中设置更大迭代
+    trainer.train(arch_path=arch_path, problem_path=problem_path, num_iterations=args.qgpo_iterations)
 
 
 def run_evaluation(args):

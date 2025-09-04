@@ -130,6 +130,7 @@ class TimeloopRunner:
         
         return {
             "cycles": float(cycles),
+            "latency": float(cycles),
             "energy": float(energy), 
             "area": float(area),
             "edp": float(cycles) * float(energy),

@@ -26,7 +26,7 @@ class ConditionalDiffusionPolicy(nn.Module):
                  num_diffusion_steps: int = 50,
                  cfg_scale: float = 1.5,
                  constraint_temperature: float = 0.1,
-                 device: str = "cuda:4"):
+                 device: str = "cuda:0"):
         super().__init__()
         
         self.state_dim = state_dim
@@ -285,7 +285,7 @@ def create_conditional_diffusion_policy(**kwargs) -> ConditionalDiffusionPolicy:
 if __name__ == "__main__":
     print("测试条件化扩散策略...")
     
-    device = "cuda:4" if torch.cuda.is_available() else "cpu"
+    device = "cuda:0" if torch.cuda.is_available() else "cpu"
     
     # 创建策略
     policy = ConditionalDiffusionPolicy(device=device)

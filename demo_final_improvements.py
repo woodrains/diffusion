@@ -25,7 +25,7 @@ def demonstrate_final_improvements():
     print("🎯 最终算法改进演示：条件化扩散QGPO")
     print("=" * 80)
     
-    device = "cuda:4"
+    device = "cuda:0"
     
     # 1. 配置管理演示
     print("\n📋 1. 实验配置管理")

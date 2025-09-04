@@ -8,14 +8,14 @@ class EnhancedRewardFunction:
     
     def __init__(
         self,
-        mode: str = "edp_util",  # edp, edp_util, multi_objective
-        normalization: str = "log_scale",  # log_scale, z_score, percentile, moving_baseline
+        mode: str = "multi_objective",  # 默认绑定 Utilization 与 Energy
+        normalization: str = "moving_baseline",  # 训练更稳定的归一化
         weights: Dict[str, float] = None,
         baseline_window: int = 100
     ):
         self.mode = mode
         self.normalization = normalization
-        self.weights = weights or {"edp": -1.0, "utilization": 100.0, "energy": -0.1}
+        self.weights = weights or {"edp": -1.0, "utilization": 2.0, "energy": -0.2}
         
         # 用于归一化的历史统计
         self.baseline_window = baseline_window
@@ -172,8 +172,8 @@ _global_reward_fn: Optional[EnhancedRewardFunction] = None
 
 
 def get_reward_function(
-    mode: str = "edp_util",
-    normalization: str = "log_scale",
+    mode: str = "multi_objective",
+    normalization: str = "moving_baseline",
     weights: Dict[str, float] = None
 ) -> EnhancedRewardFunction:
     """获取全局奖励函数实例"""

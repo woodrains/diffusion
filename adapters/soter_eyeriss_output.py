@@ -51,7 +51,7 @@ class EnhancedEyerissOutputAdapter:
         
         # 使用统一的组件
         self.prime_registry = get_prime_registry()
-        self.reward_function = get_reward_function(mode="edp_util", normalization="log_scale")
+        self.reward_function = get_reward_function(mode="multi_objective", normalization="log_scale")
         
         # 保持向后兼容
         self._tle = None

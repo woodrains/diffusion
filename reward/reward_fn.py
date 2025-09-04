@@ -15,7 +15,7 @@ class EnhancedRewardFunction:
     ):
         self.mode = mode
         self.normalization = normalization
-        self.weights = weights or {"edp": -1.0, "utilization": 2.0, "energy": -0.2}
+        self.weights = weights or {"edp": 0.0, "utilization": 2.0, "energy": -1.0}
         
         # 用于归一化的历史统计
         self.baseline_window = baseline_window
@@ -109,7 +109,12 @@ class EnhancedRewardFunction:
         """归一化单个指标"""
         if value <= 0:
             return 0.0
-            
+        
+        # 🔥 关键修复：utilization使用线性归一化，其他指标使用log_scale
+        if metric_name == "utilization":
+            # Utilization是[0,1]范围的比例，直接使用，不需要log变换
+            return min(1.0, max(0.0, value))
+        
         if self.normalization == "log_scale":
             return self._log_normalize(value)
         elif self.normalization == "z_score":

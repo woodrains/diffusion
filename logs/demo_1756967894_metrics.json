@@ -1,0 +1,100 @@
+{
+  "conditional_diffusion_policy/total_params": [
+    {
+      "step": 0,
+      "value": 1042656,
+      "timestamp": 1756967894.960762
+    }
+  ],
+  "conditional_diffusion_policy/trainable_params": [
+    {
+      "step": 0,
+      "value": 1042656,
+      "timestamp": 1756967894.960762
+    }
+  ],
+  "conditional_diffusion_policy/weight_norm_mean": [
+    {
+      "step": 0,
+      "value": 10.698010087013245,
+      "timestamp": 1756967894.960762
+    }
+  ],
+  "conditional_diffusion_policy/weight_norm_max": [
+    {
+      "step": 0,
+      "value": 22.627416610717773,
+      "timestamp": 1756967894.960762
+    }
+  ],
+  "q_network/total_params": [
+    {
+      "step": 0,
+      "value": 434177,
+      "timestamp": 1756967894.9622104
+    }
+  ],
+  "q_network/trainable_params": [
+    {
+      "step": 0,
+      "value": 434177,
+      "timestamp": 1756967894.9622104
+    }
+  ],
+  "q_network/weight_norm_mean": [
+    {
+      "step": 0,
+      "value": 11.373916313052177,
+      "timestamp": 1756967894.9622104
+    }
+  ],
+  "q_network/weight_norm_max": [
+    {
+      "step": 0,
+      "value": 22.627416610717773,
+      "timestamp": 1756967894.9622104
+    }
+  ],
+  "train/skipped": [
+    {
+      "step": 0,
+      "value": true,
+      "timestamp": 1756967894.9624858
+    }
+  ],
+  "reward/total": [
+    {
+      "step": 0,
+      "value": 0,
+      "timestamp": 1756967894.9626412
+    }
+  ],
+  "reward/edp_component": [
+    {
+      "step": 0,
+      "value": -29.324223600676532,
+      "timestamp": 1756967894.9626412
+    }
+  ],
+  "reward/util_component": [
+    {
+      "step": 0,
+      "value": 1.893866722684514,
+      "timestamp": 1756967894.9626412
+    }
+  ],
+  "sampling/temperature": [
+    {
+      "step": 0,
+      "value": 0.1,
+      "timestamp": 1756967894.962784
+    }
+  ],
+  "sampling/cfg_scale": [
+    {
+      "step": 0,
+      "value": 1.5,
+      "timestamp": 1756967894.962784
+    }
+  ]
+}

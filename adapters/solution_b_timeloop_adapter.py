@@ -15,6 +15,7 @@ from models.solution_b_policy import SolutionBPolicy
 from runner.timeloop_runner import TimeloopRunner, CachedTimeloopRunner
 from reward.reward_fn import get_reward_function
 from utils.prime_registry import get_prime_registry
+from utils.soter_inspired_mapping import get_soter_inspired_mapper
 
 
 class SolutionBTimeloopAdapter:
@@ -89,9 +90,18 @@ class SolutionBTimeloopAdapter:
             problem_dims.get('P', 1), problem_dims.get('Q', 1), problem_dims.get('R', 1), problem_dims.get('S', 1)
         ]
         
-        # 创建输出目录并生成有效的层次化映射
+        print(f"[DEBUG] Problem dimensions: N={dimension_use[0]}, K={dimension_use[1]}, C={dimension_use[2]}, "
+              f"P={dimension_use[3]}, Q={dimension_use[4]}, R={dimension_use[5]}, S={dimension_use[6]}")
+        
+        # 创建输出目录并基于动作生成映射配置
         os.makedirs(output_dir, exist_ok=True)
-        mapping_config = self._generate_valid_mapping_for_dimensions(dimension_use)
+        
+        # 🔥 关键修复：使用动作驱动mapping生成，而非固定维度映射
+        print(f"[DEBUG] 使用动作生成mapping: order={order_action[:5]}, parallel={parallel_action[:5]}")
+        mapping_config = self._create_mapping_config(
+            order_action, parallel_action, tile_action, sp_tile_action,
+            arch_path, problem_path
+        )
         
         # 保存mapping文件
         mapping_path = os.path.join(output_dir, "map.yaml")  # 统一文件名
@@ -101,60 +111,177 @@ class SolutionBTimeloopAdapter:
         return mapping_path
     
     def _generate_valid_mapping_for_dimensions(self, dimension_use: list) -> dict:
-        """基于Soter成功样例生成有效mapping，确保因子乘积精确匹配"""
+        """基于实际维度动态生成有效mapping，确保因子乘积精确匹配"""
         dim_notes = ['N','K','C','P','Q','R','S']
         dim_values = {note: val for note, val in zip(dim_notes, dimension_use)}
         
-        # 直接使用Soter成功样例的结构，但调整因子以匹配当前维度
-        # 成功样例: N=1, K=64, C=64, P=56, Q=56, R=1, S=1 (来自layer-1)
-        # 当前维度: N=1, K=192, C=2160, P=7, Q=7, R=1, S=1
+        print(f"[DEBUG] 生成mapping，维度: {dim_values}")
+        
+        # 动态计算因子分配
+        N, K, C, P, Q, R, S = dimension_use
         
         mapping = []
         
-        # 完全按照成功样例的结构，但调整具体的因子值
-        # 层1: PsumRegFile temporal - P=7是质数，先分配P=1
+        # 层1: PsumRegFile temporal - 保持最小因子避免容量溢出
         mapping.extend([
-            {'factors': f'R=1 S=1 P=1 Q=1 N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'PsumRegFile', 'type': 'temporal'},
+            {'factors': 'R=1 S=1 P=1 Q=1 N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'PsumRegFile', 'type': 'temporal'},
             {'bypass': ['Weights', 'Inputs'], 'keep': ['Outputs'], 'target': 'PsumRegFile', 'type': 'datatype'}
         ])
         
-        # 层2: WeightRegFile temporal - P=1, K分配部分因子
+        # 层2: WeightRegFile temporal - 分配K的一部分因子
+        k_factor_1 = min(12, K)  # 限制在容量范围内
         mapping.extend([
-            {'factors': f'R=1 S=1 P=1 Q=1 N=1 K=12 C=1', 'permutation': 'RSPQNKC', 'target': 'WeightRegFile', 'type': 'temporal'},
+            {'factors': f'R=1 S=1 P=1 Q=1 N=1 K={k_factor_1} C=1', 'permutation': 'RSPQNKC', 'target': 'WeightRegFile', 'type': 'temporal'},
             {'bypass': ['Inputs', 'Outputs'], 'keep': ['Weights'], 'target': 'WeightRegFile', 'type': 'datatype'}
         ])
         
-        # 层3: InputRegFile temporal 保持1
+        # 层3: InputRegFile temporal - 保持最小
         mapping.extend([
             {'factors': 'R=1 S=1 P=1 Q=1 N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'InputRegFile', 'type': 'temporal'},
             {'bypass': ['Weights', 'Outputs'], 'keep': ['Inputs'], 'target': 'InputRegFile', 'type': 'datatype'}
         ])
         
-        # 层4: DummyBuffer - 关键层，temporal + spatial，控制MAC实例数
-        # 简化策略：让Q=7全部在temporal，spatial保持小因子
+        # 层4: DummyBuffer - 关键层，控制MAC实例数
+        # 对于质数维度，优先分配在temporal
+        q_temporal = Q if Q <= 16 else 1  # 如果Q太大，留给DRAM
+        r_temporal = R
+        s_temporal = S
+        
+        # spatial因子要控制MAC实例数不超过256
+        k_spatial = min(2, K // k_factor_1) if K > k_factor_1 else 1
+        c_spatial = min(4, C) if C > 1 else 1
+        
+        # 确保spatial因子乘积不超过MAC限制
+        total_spatial = k_spatial * c_spatial
+        if total_spatial > 16:  # 保守限制
+            k_spatial = 2
+            c_spatial = 2
+        
         mapping.extend([
-            {'factors': 'R=1 S=1 P=1 Q=7 N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'DummyBuffer', 'type': 'temporal'},
-            {'factors': 'R=1 S=1 P=1 Q=1 N=1 K=2 C=2', 'permutation': 'RSPQNKC', 'target': 'DummyBuffer', 'type': 'spatial'},
+            {'factors': f'R={r_temporal} S={s_temporal} P=1 Q={q_temporal} N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'DummyBuffer', 'type': 'temporal'},
+            {'factors': f'R=1 S=1 P=1 Q=1 N=1 K={k_spatial} C={c_spatial}', 'permutation': 'RSPQNKC', 'target': 'DummyBuffer', 'type': 'spatial'},
             {'bypass': ['Inputs', 'Weights', 'Outputs'], 'target': 'DummyBuffer', 'type': 'datatype'}
         ])
         
-        # 层5: GlobalBuffer temporal + spatial，控制总MAC实例数
+        # 层5: GlobalBuffer - 进一步分配
+        p_global = min(P, 4) if P > 1 else 1
+        q_remaining_global = Q // q_temporal if Q > q_temporal else 1
+        q_global = min(q_remaining_global, 4) if q_remaining_global > 1 else 1
+        
+        k_global_spatial = min(2, K // (k_factor_1 * k_spatial)) if K > (k_factor_1 * k_spatial) else 1
+        c_global_spatial = min(4, C // c_spatial) if C > c_spatial else 1
+        
         mapping.extend([
-            {'factors': 'R=1 S=1 P=1 Q=1 N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'GlobalBuffer', 'type': 'temporal'},
-            {'factors': 'R=1 S=1 P=1 Q=1 N=1 K=2 C=4', 'permutation': 'RSPQNKC', 'target': 'GlobalBuffer', 'type': 'spatial'},
+            {'factors': f'R=1 S=1 P={p_global} Q={q_global} N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'GlobalBuffer', 'type': 'temporal'},
+            {'factors': f'R=1 S=1 P=1 Q=1 N=1 K={k_global_spatial} C={c_global_spatial}', 'permutation': 'RSPQNKC', 'target': 'GlobalBuffer', 'type': 'spatial'},
             {'bypass': ['Weights'], 'keep': ['Inputs', 'Outputs'], 'target': 'GlobalBuffer', 'type': 'datatype'}
         ])
         
-        # 层6: DRAM temporal - 分配所有剩余因子
-        # P: 7/(1*1) = 7 (质数完整分配)
-        # K: 192/(12*2*2) = 4
-        # C: 2160/(2*4) = 270
+        # 层6: DRAM temporal - 分配所有剩余因子，确保精确匹配
+        # 计算已分配的因子
+        allocated_p = p_global
+        allocated_q = q_temporal * q_global
+        allocated_k = k_factor_1 * k_spatial * k_global_spatial
+        allocated_c = c_spatial * c_global_spatial
+        
+        # 计算剩余因子，确保乘积精确等于原始维度
+        p_remaining = P // allocated_p if P % allocated_p == 0 else P
+        q_remaining = Q // allocated_q if Q % allocated_q == 0 else Q
+        k_remaining = K // allocated_k if K % allocated_k == 0 else K
+        c_remaining = C // allocated_c if C % allocated_c == 0 else C
+        
+        # 如果除不尽，调整分配策略
+        if P % allocated_p != 0:
+            p_global = 1
+            p_remaining = P
+        if Q % allocated_q != 0:
+            q_temporal = 1
+            q_global = 1
+            q_remaining = Q
+        if K % allocated_k != 0:
+            k_factor_1 = 1
+            k_spatial = 1
+            k_global_spatial = 1
+            k_remaining = K
+        if C % allocated_c != 0:
+            c_spatial = 1
+            c_global_spatial = 1
+            c_remaining = C
+        
+        # 重新构建mapping，使用调整后的因子
+        mapping = []
+        
+        # 重新添加所有层，使用最终确定的因子
         mapping.extend([
-            {'factors': 'R=1 S=1 P=7 Q=1 N=1 K=4 C=270', 'permutation': 'RSPQNKC', 'target': 'DRAM', 'type': 'temporal'},
+            {'factors': 'R=1 S=1 P=1 Q=1 N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'PsumRegFile', 'type': 'temporal'},
+            {'bypass': ['Weights', 'Inputs'], 'keep': ['Outputs'], 'target': 'PsumRegFile', 'type': 'datatype'}
+        ])
+        
+        mapping.extend([
+            {'factors': f'R=1 S=1 P=1 Q=1 N=1 K={k_factor_1} C=1', 'permutation': 'RSPQNKC', 'target': 'WeightRegFile', 'type': 'temporal'},
+            {'bypass': ['Inputs', 'Outputs'], 'keep': ['Weights'], 'target': 'WeightRegFile', 'type': 'datatype'}
+        ])
+        
+        mapping.extend([
+            {'factors': 'R=1 S=1 P=1 Q=1 N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'InputRegFile', 'type': 'temporal'},
+            {'bypass': ['Weights', 'Outputs'], 'keep': ['Inputs'], 'target': 'InputRegFile', 'type': 'datatype'}
+        ])
+        
+        mapping.extend([
+            {'factors': f'R={r_temporal} S={s_temporal} P=1 Q={q_temporal} N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'DummyBuffer', 'type': 'temporal'},
+            {'factors': f'R=1 S=1 P=1 Q=1 N=1 K={k_spatial} C={c_spatial}', 'permutation': 'RSPQNKC', 'target': 'DummyBuffer', 'type': 'spatial'},
+            {'bypass': ['Inputs', 'Weights', 'Outputs'], 'target': 'DummyBuffer', 'type': 'datatype'}
+        ])
+        
+        mapping.extend([
+            {'factors': f'R=1 S=1 P={p_global} Q={q_global} N=1 K=1 C=1', 'permutation': 'RSPQNKC', 'target': 'GlobalBuffer', 'type': 'temporal'},
+            {'factors': f'R=1 S=1 P=1 Q=1 N=1 K={k_global_spatial} C={c_global_spatial}', 'permutation': 'RSPQNKC', 'target': 'GlobalBuffer', 'type': 'spatial'},
+            {'bypass': ['Weights'], 'keep': ['Inputs', 'Outputs'], 'target': 'GlobalBuffer', 'type': 'datatype'}
+        ])
+        
+        mapping.extend([
+            {'factors': f'R=1 S=1 P={p_remaining} Q={q_remaining} N={N} K={k_remaining} C={c_remaining}', 'permutation': 'RSPQNKC', 'target': 'DRAM', 'type': 'temporal'},
             {'keep': ['Inputs', 'Outputs', 'Weights'], 'target': 'DRAM', 'type': 'datatype'}
         ])
         
+        # 验证因子乘积
+        total_p = p_global * p_remaining
+        total_q = q_temporal * q_global * q_remaining
+        total_k = k_factor_1 * k_spatial * k_global_spatial * k_remaining
+        total_c = c_spatial * c_global_spatial * c_remaining
+        
+        print(f"[DEBUG] 因子验证: P={total_p}(期望{P}), Q={total_q}(期望{Q}), K={total_k}(期望{K}), C={total_c}(期望{C})")
+        
         return {'mapping': mapping}
+    
+    def _generate_action_influenced_mapping(
+        self, 
+        dimension_use: list, 
+        order_action: np.ndarray,
+        parallel_action: np.ndarray, 
+        tile_action: np.ndarray,
+        sp_tile_action: np.ndarray
+    ) -> Dict[str, Any]:
+        """
+        🔥 核心重构：纯数学的动作→mapping映射，无人工偏好
+        让RL策略网络自己学习最优的tiling策略
+        """
+        N, K, C, P, Q, R, S = dimension_use
+        print(f"[PURE_MAPPING] 纯数学动作映射: 维度{dimension_use}")
+        print(f"[PURE_MAPPING] 动作片段: order={order_action[:3]}, tile={tile_action[:3]}")
+        
+        # 🔥 关键：使用Soter启发的智能映射器，问题规模自适应
+        soter_mapper = get_soter_inspired_mapper()
+        
+        # 重新组合完整动作向量
+        full_action = np.concatenate([order_action, parallel_action, tile_action, sp_tile_action])
+        
+        # Soter启发映射：动作 → mapping
+        mapping_config = soter_mapper.action_to_mapping(
+            full_action, dimension_use, order_action
+        )
+        
+        return mapping_config
     
     def convert_phase2_action_to_mapping(
         self,
@@ -223,38 +350,18 @@ class SolutionBTimeloopAdapter:
         """
         使用已知可工作的mapping模板，基于动作进行修改
         """
-        # 直接使用已知可工作的mapping配置作为模板
-        base_mapping_path = "/root/Soter_v4/Soter_v4/Soter/SpatialAccelerators/Eyeriss/report/eyeriss_4x/sampled_episodes_32/deepbench_input1/layer-1/map.yaml"
+        # 🔥 完全移除模板依赖：直接使用纯数学映射器
+        # 让diffusion policy通过state→action学习适应所有问题规模
         
-        if os.path.exists(base_mapping_path):
-            # 加载基础配置并基于动作进行修改
-            with open(base_mapping_path, 'r') as f:
-                base_config = yaml.safe_load(f)
-            
-            # 🔥 关键修复：真正基于动作修改mapping配置
-            modified_config = self._modify_base_mapping_with_actions(
-                base_config, order_action, parallel_action, tile_action, sp_tile_action
-            )
-            
-            return modified_config
-        else:
-            # 如果基础配置不存在，返回简化的配置
-            return {
-                'mapping': [
-                    {
-                        'target': 'PsumRegFile',
-                        'type': 'temporal',
-                        'factors': 'R=1 S=1 P=1 Q=1 N=1 K=1 C=1',
-                        'permutation': 'RSPQNKC'
-                    },
-                    {
-                        'target': 'GlobalBuffer',
-                        'type': 'temporal', 
-                        'factors': 'R=1 S=1 P=2 Q=2 N=1 K=2 C=2',
-                        'permutation': 'RSPQNKC'
-                    }
-                ]
-            }
+        # 读取当前问题维度
+        with open(problem_path, 'r') as f:
+            current_problem = yaml.safe_load(f)
+        current_dims = current_problem['problem']['instance']
+        
+        print(f"[UNIFIED] 使用统一纯数学映射器，问题规模感知")
+        dimension_use = [current_dims.get('N', 1), current_dims.get('K', 1), current_dims.get('C', 1),
+                       current_dims.get('P', 1), current_dims.get('Q', 1), current_dims.get('R', 1), current_dims.get('S', 1)]
+        return self._generate_action_influenced_mapping(dimension_use, order_action, parallel_action, tile_action, sp_tile_action)
     
     def _modify_base_mapping_with_actions(
         self,
@@ -665,7 +772,7 @@ class SolutionBEnvironment:
         state = self._extract_state_features(arch_path, problem_path)
         return state
     
-    def step(self, state: torch.Tensor) -> Tuple[torch.Tensor, float, bool, Dict[str, Any]]:
+    def step(self, state: torch.Tensor, external_output: Dict = None) -> Tuple[torch.Tensor, float, bool, Dict[str, Any]]:
         """
         执行一步动作
         
@@ -675,9 +782,16 @@ class SolutionBEnvironment:
         with torch.no_grad():
             # 根据当前阶段获取动作
             if self.current_phase == 1:
-                # 阶段1：全维度动作
-                output = self.policy(state.unsqueeze(0), phase=1, training=False)
-                action = output['action'].squeeze(0)  # (336,)
+                # 🔥 关键修复：优先使用外部动作，避免二次采样覆盖
+                if external_output is not None:
+                    print(f"[DEBUG] 使用外部动作，避免环境二次采样")
+                    output = external_output
+                    action = output['action'].squeeze(0) if output['action'].dim() > 1 else output['action']
+                else:
+                    # 阶段1：全维度动作（fallback）
+                    print(f"[DEBUG] 环境内部采样（fallback模式）")
+                    output = self.policy(state.unsqueeze(0), phase=1, training=False)
+                    action = output['action'].squeeze(0)  # (336,)
                 
                 # 转换为mapping配置
                 mapping_path = self.adapter.convert_phase1_action_to_mapping(
@@ -688,18 +802,25 @@ class SolutionBEnvironment:
                 self.base_mapping_path = mapping_path
                 
                 # 运行timeloop仿真
-                reward = self._run_timeloop_simulation(mapping_path)
+                reward, is_valid_phase1 = self._run_timeloop_simulation(mapping_path)
                 
                 # 转换到阶段2
                 self.current_phase = 2
                 done = False
                 
             else:
-                # 阶段2：index + delta动作
-                output = self.policy(state.unsqueeze(0), phase=2, training=False)
-                
-                index_logits = output['index_logits'].squeeze(0)  # (336,)
-                delta = output['delta'].squeeze(0).item()  # scalar
+                # 🔥 关键修复：阶段2也优先使用外部动作
+                if external_output is not None:
+                    print(f"[DEBUG] 阶段2使用外部动作")
+                    output = external_output
+                    index_logits = output['index_logits'].squeeze(0) if output['index_logits'].dim() > 1 else output['index_logits']
+                    delta = output['delta'].squeeze(0).item() if output['delta'].dim() > 0 else output['delta'].item()
+                else:
+                    # 阶段2：index + delta动作（fallback）
+                    print(f"[DEBUG] 阶段2环境内部采样（fallback模式）")
+                    output = self.policy(state.unsqueeze(0), phase=2, training=False)
+                    index_logits = output['index_logits'].squeeze(0)  # (336,)
+                    delta = output['delta'].squeeze(0).item()  # scalar
                 
                 # 选择最优索引
                 selected_index = torch.argmax(index_logits).item()
@@ -711,13 +832,17 @@ class SolutionBEnvironment:
                 )
                 
                 # 运行timeloop仿真
-                reward = self._run_timeloop_simulation(mapping_path)
+                reward, is_valid_phase2 = self._run_timeloop_simulation(mapping_path)
                 done = True
+        
+        # 🔥 关键修复：基于Timeloop执行成功判断有效性，而非reward阈值
+        final_is_valid = locals().get('is_valid_phase1', locals().get('is_valid_phase2', False))
         
         info = {
             'phase': self.current_phase,
             'mapping_path': mapping_path,
-            'k': output.get('k', 1)
+            'k': output.get('k', 1),
+            'is_valid': final_is_valid  # 基于Timeloop成功判断mapping有效性
         }
         
         if self.current_phase == 2:
@@ -867,7 +992,7 @@ class SolutionBEnvironment:
         except Exception:
             return [0.0] * 20
     
-    def _run_timeloop_simulation(self, mapping_path: str) -> float:
+    def _run_timeloop_simulation(self, mapping_path: str) -> Tuple[float, bool]:
         """
         运行Timeloop仿真并返回奖励 - 使用统一的TimeloopRunner
         """
@@ -907,20 +1032,29 @@ class SolutionBEnvironment:
                 # 运行仿真并获取指标
                 metrics = runner.run()
                 
-                # 使用增强奖励函数计算奖励
-                reward_fn = get_reward_function(mode="edp_util", normalization="log_scale")
-                reward_result = reward_fn.compute_reward(metrics, is_valid=True)
+                # 🔥 关键修复：基于Timeloop成功与否判断有效性
+                is_valid = (
+                    metrics is not None and 
+                    metrics.get('cycles', 0) > 0 and 
+                    metrics.get('energy', 0) > 0 and
+                    metrics.get('utilization', 0) > 0
+                )
+                
+                # 🔥 关键修复：使用log_scale归一化避免常数序列被压零
+                reward_fn = get_reward_function(mode="multi_objective", normalization="log_scale")
+                reward_result = reward_fn.compute_reward(metrics, is_valid=is_valid)
                 reward = reward_result["reward"]
                 
-                print(f"[INFO] Timeloop指标: EDP={metrics['edp']:.0f}, Util={metrics['utilization']:.3f}, "
-                      f"Energy/Compute={metrics['energy_per_compute']:.3f}, Reward={reward:.3f}")
-                print(f"      分解: EDP={reward_result['edp_component']:.2f}, Util={reward_result['util_component']:.2f}")
+                print(f"[INFO] Timeloop指标: Util={metrics['utilization']:.3f}, "
+                      f"Energy={metrics['energy']:.0f}, Energy/Compute={metrics['energy_per_compute']:.6f}, Reward={reward:.3f}")
+                print(f"      奖励分解: Util_reward={reward_result['util_component']:.2f}, Energy_reward={reward_result['energy_component']:.2f}, Valid={is_valid}")
+                print(f"      原始指标: Util_raw={metrics['utilization']:.3f}, Energy_raw={metrics['energy']:.1f}")
+                
+                return reward, is_valid
                 
         except Exception as e:
             print(f"[ERROR] Timeloop仿真失败: {e}")
-            reward = -1000.0  # 严格惩罚
-        
-        return reward
+            return -1000.0, False  # 严格惩罚，标记为无效
 
 
 def create_solution_b_environment(

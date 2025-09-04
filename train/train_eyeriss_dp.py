@@ -132,20 +132,18 @@ def main():
         return
 
     if os.environ.get('EX930_QGPO_SAMPLE', '0') == '1':
-        # 从GenerativeRL加载QGPO策略，若失败请检查EX930_QGPO_CONFIG/EX930_QGPO_CHECKPOINT
+        # 严格QGPO采样：不回退Baseline，失败直接记负奖励
         try:
             sim = TimeloopSimulator(in_config_dir=os.path.join(base_cfg.paths.eyeriss_root, 'in_config'), arch_file='eyeriss')
-            # 惰性导入，避免环境缺依赖时报错中断
             from policy.qgpo_policy_bridge import QGPOPolicyBridge
             qgpo = QGPOPolicyBridge(device=base_cfg.device)
             results = sim.evaluate(qgpo.act, num_episodes=1)
             print(f"[QGPO] Results: {results}")
         except Exception as e:
-            print(f"[QGPO] 加载或采样失败，回退Baseline。err={e}")
-            sim = TimeloopSimulator(in_config_dir=os.path.join(base_cfg.paths.eyeriss_root, 'in_config'), arch_file='eyeriss')
-            policy = BaselinePolicy()
-            results = sim.evaluate(policy.act, num_episodes=1)
-            print(f"[QGPO->Baseline] Results: {results}")
+            print(f"[QGPO] 采样失败，记录非法样本负奖励。err={e}")
+            # 不回退Baseline，直接返回失败结果
+            results = [{'latency': -1, 'energy': -1, 'edp': -1, 'total_return': -1000.0, 'is_valid': False}]
+            print(f"[QGPO] Invalid sample result: {results}")
         return
 
     if os.environ.get('EX930_DIFF_SAMPLE', '0') == '1':

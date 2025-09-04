@@ -40,7 +40,9 @@ class EnhancedQGPOTrainer:
                  buffer_size: int = 10000,
                  batch_size: int = 32,
                  cfg_prob: float = 0.3,  # CFG训练概率
-                 constraint_loss_weight: float = 0.1):
+                 constraint_loss_weight: float = 0.1,
+                 cql_weight: float = 0.1,  # CQL正则权重
+                 bc_schedule: str = "linear"):  # BC权重调度策略
         
         self.device = device
         self.gamma = gamma
@@ -48,6 +50,9 @@ class EnhancedQGPOTrainer:
         self.batch_size = batch_size
         self.cfg_prob = cfg_prob
         self.constraint_loss_weight = constraint_loss_weight
+        self.cql_weight = cql_weight
+        self.bc_schedule = bc_schedule
+        self.training_step = 0
         
         # 网络组件
         self.policy = ConditionalDiffusionPolicy(device=device)
@@ -70,7 +75,7 @@ class EnhancedQGPOTrainer:
         # 环境
         adapter = SolutionBTimeloopAdapter(device=device)
         self.env = SolutionBEnvironment(self.policy, adapter)
-        self.reward_function = get_reward_function()
+        self.reward_function = get_reward_function(mode="multi_objective", normalization="log_scale")
         
         # 统计信息
         self.training_stats = {
@@ -125,8 +130,8 @@ class EnhancedQGPOTrainer:
                 action = policy_output['action'].squeeze(0)
                 constraint_mask = policy_output['constraint_mask'].squeeze(0)
             
-            # 环境步进
-            next_state, reward, done, info = self.env.step(state)
+            # 🔥 关键修复：将已采样的动作传入环境，避免数据通路脱钩
+            next_state, reward, done, info = self.env.step(state, external_output=policy_output)
             
             # 计算约束准确性（valid mapping的比例）
             constraint_acc = 1.0 if info.get('is_valid', False) else 0.0
@@ -184,25 +189,32 @@ class EnhancedQGPOTrainer:
         return stats
     
     def _sample_batch(self) -> Dict[str, torch.Tensor]:
-        """从经验回放中采样batch"""
-        # 优先采样：偏向valid经验
+        """优先级经验回放：基于valid/utilization/energy/novelty采样"""
         experiences = list(self.replay_buffer)
-        valid_experiences = [exp for exp in experiences if exp['is_valid']]
-        invalid_experiences = [exp for exp in experiences if not exp['is_valid']]
         
-        # 平衡采样：70% valid + 30% invalid
-        valid_count = min(int(self.batch_size * 0.7), len(valid_experiences))
-        invalid_count = self.batch_size - valid_count
+        # 计算采样优先级
+        priorities = []
+        for exp in experiences:
+            # 基础优先级：valid mapping权重更高
+            priority = 2.0 if exp['is_valid'] else 0.5
+            
+            # 奖励导向：高utilization/低energy的经验优先级更高
+            reward = exp['reward']
+            if reward > -100:  # 排除严重惩罚的样本
+                priority += max(0, reward / 100.0)  # 奖励归一化加权
+            
+            # 新颖度：最近的经验优先级略高
+            priority += 0.1
+            
+            priorities.append(max(priority, 0.01))  # 避免零概率
         
-        batch_experiences = []
-        if valid_count > 0:
-            batch_experiences.extend(random.sample(valid_experiences, valid_count))
-        if invalid_count > 0 and invalid_experiences:
-            batch_experiences.extend(random.sample(invalid_experiences, min(invalid_count, len(invalid_experiences))))
+        # 转换为采样概率
+        priorities = np.array(priorities)
+        probs = priorities / priorities.sum()
         
-        # 如果不够，从所有经验中随机采样补充
-        while len(batch_experiences) < self.batch_size:
-            batch_experiences.append(random.choice(experiences))
+        # 按概率采样
+        indices = np.random.choice(len(experiences), size=self.batch_size, replace=True, p=probs)
+        batch_experiences = [experiences[i] for i in indices]
         
         # 转换为张量
         batch = {}
@@ -216,7 +228,7 @@ class EnhancedQGPOTrainer:
         return batch
     
     def _update_q_network(self, batch: Dict[str, torch.Tensor]) -> torch.Tensor:
-        """更新Q网络"""
+        """更新Q网络（加入CQL正则）"""
         state = batch['state']
         action = batch['action'] 
         reward = batch['reward']
@@ -243,16 +255,53 @@ class EnhancedQGPOTrainer:
             
             target_q = reward_adjusted + self.gamma * (1 - done.float()) * next_q
         
-        # Q损失
+        # 标准Q损失
         q_loss = F.mse_loss(current_q, target_q)
+        
+        # CQL正则：抑制OOD Q值高估
+        cql_loss = self._compute_cql_loss(state, action, current_q)
+        
+        # 总Q损失
+        total_q_loss = q_loss + self.cql_weight * cql_loss
         
         # 更新
         self.q_optimizer.zero_grad()
-        q_loss.backward()
+        total_q_loss.backward()
         torch.nn.utils.clip_grad_norm_(self.q_network.parameters(), 1.0)
         self.q_optimizer.step()
         
-        return q_loss
+        return total_q_loss
+    
+    def _compute_cql_loss(self, state: torch.Tensor, action: torch.Tensor, current_q: torch.Tensor) -> torch.Tensor:
+        """计算CQL正则损失：抑制OOD Q值高估"""
+        batch_size = state.shape[0]
+        
+        # 生成随机动作作为负样本
+        random_actions = torch.randn_like(action)
+        
+        # 计算随机动作的Q值
+        random_q_input = torch.cat([state, random_actions], dim=-1)
+        random_q = self.q_network(random_q_input).squeeze(-1)
+        
+        # CQL损失：max(0, random_q - data_q)的期望
+        cql_loss = torch.logsumexp(random_q, dim=0) - current_q.mean()
+        
+        return torch.clamp(cql_loss, min=0.0)
+    
+    def _get_bc_weight(self) -> float:
+        """获取当前的BC权重（随训练步数衰减）"""
+        if self.bc_schedule == "linear":
+            # 线性衰减：从1.0衰减到0.1
+            max_steps = 1000
+            progress = min(self.training_step / max_steps, 1.0)
+            return 1.0 - 0.9 * progress
+        elif self.bc_schedule == "cosine":
+            # 余弦衰减
+            max_steps = 1000
+            progress = min(self.training_step / max_steps, 1.0)
+            return 0.1 + 0.9 * (1 + np.cos(np.pi * progress)) / 2
+        else:
+            return 0.5  # 固定权重
     
     def _update_policy_network(self, batch: Dict[str, torch.Tensor]) -> Dict[str, torch.Tensor]:
         """更新策略网络（扩散+约束损失）"""
@@ -283,8 +332,12 @@ class EnhancedQGPOTrainer:
         # 策略梯度：最大化Q值（对valid mapping）
         policy_loss = -(q_values * is_valid.float()).mean()
         
+        # BC权重调度：前期偏向模仿学习，后期增强Q引导
+        bc_weight = self._get_bc_weight()
+        q_weight = 1.0 - bc_weight
+        
         # 总损失
-        total_loss = policy_loss + denoising_loss + self.constraint_loss_weight * constraint_loss
+        total_loss = q_weight * policy_loss + bc_weight * denoising_loss + self.constraint_loss_weight * constraint_loss
         
         # 更新
         self.policy_optimizer.zero_grad()
@@ -322,6 +375,7 @@ class EnhancedQGPOTrainer:
             
             # 训练步骤
             train_stats = self.train_step()
+            self.training_step += 1
             
             if 'skipped' not in train_stats and iteration % log_freq == 0:
                 print(f"[迭代 {iteration}] 训练统计: "
@@ -353,7 +407,8 @@ class EnhancedQGPOTrainer:
                 )
                 action = policy_output['action'].squeeze(0)
             
-            next_state, reward, done, info = self.env.step(state)
+            # 🔥 关键修复：评估使用外部动作，与训练保持一致
+            next_state, reward, done, info = self.env.step(state, external_output=policy_output)
             
             rewards.append(reward)
             constraint_accuracies.append(1.0 if info.get('is_valid', False) else 0.0)

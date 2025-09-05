@@ -17,6 +17,7 @@ sys.path.append('/root/GRL-tensortuing/experiment930')
 from policy.diffusion_policy import DiffusionColdStartPolicy
 from runner.timeloop_simulator import TimeloopSimulator
 from config.eyeriss_dp_config import config as base_cfg
+from utils.factor_tensor_representation import FactorTensorRepresentation, FeasibilityProjector
 
 
 class QGPOTrainer:
@@ -42,6 +43,17 @@ class QGPOTrainer:
         pretrain_ckpt = os.getenv('PRETRAIN_CKPT', 
                                  '/root/GRL-tensortuing/experiment930/checkpoints/best_diffusion_model.pth')
         self.policy = DiffusionColdStartPolicy(device=device, checkpoint=pretrain_ckpt)
+        
+        # 硬投影组件
+        self.factor_repr = FactorTensorRepresentation(device=device)
+        self.feasibility_projector = FeasibilityProjector(
+            factor_repr=self.factor_repr,
+            device=device
+        )
+        
+        # 启用PMDP硬投影模式
+        self.enable_pmdp = bool(os.getenv('ENABLE_PMDP', '1'))
+        print(f"PMDP硬投影模式: {'启用' if self.enable_pmdp else '禁用'}")
         
         # 简化的Q网络（用于QGPO的Q-guided采样）
         self.q_network = self._create_q_network()
@@ -98,17 +110,85 @@ class QGPOTrainer:
             for _ in range(samples_per_layer):
                 # 策略采样
                 obs = {}  # 简化观测
-                action_2d = self.policy.act(obs)  # (21, 16)
                 
-                if action_2d is None:
-                    continue
+                if self.enable_pmdp:
+                    # PMDP模式：采样连续动作用于硬投影
+                    action_continuous = self.policy.sample_continuous(obs)  # (336,)
+                    if action_continuous is None:
+                        continue
+                    action_flat = action_continuous  # 连续动作
+                else:
+                    # 传统模式：采样离散动作
+                    action_2d = self.policy.act(obs)  # (21, 16)
+                    if action_2d is None:
+                        continue
+                    action_flat = action_2d.reshape(-1)  # (336,)
+                
+                # PMDP硬投影验证
+                if self.enable_pmdp:
+                    # 读取问题维度
+                    import yaml
+                    with open(problem_path, 'r') as f:
+                        problem_data = yaml.load(f, Loader=yaml.SafeLoader)
                     
-                # 扁平化动作用于Q网络
-                action_flat = action_2d.reshape(-1)  # (336,)
+                    problem_sizes = {}
+                    for dim_name, dim_data in problem_data['problem']['shape']['dimensions'].items():
+                        problem_sizes[dim_name] = dim_data
+                    
+                    # 硬投影验证
+                    action_tensor = torch.tensor(action_flat, dtype=torch.float32, device=self.device).unsqueeze(0)
+                    
+                    try:
+                        # 执行硬投影
+                        projected_action, is_feasible = self.feasibility_projector(
+                            action_tensor, 
+                            problem_sizes=problem_sizes,
+                            projection_mode="hard"
+                        )
+                        
+                        if not is_feasible:
+                            # 投影失败，给予负奖励，跳过Timeloop调用
+                            experience = {
+                                'state': np.zeros(252),
+                                'action': action_flat,
+                                'reward': -5.0,  # 硬约束违反惩罚
+                                'next_state': np.zeros(252),
+                                'done': True,
+                                'layer': layer,
+                                'feasible': False
+                            }
+                            experiences.append(experience)
+                            print(f"[收集经验] {layer}: 硬投影失败, reward=-5.0")
+                            continue
+                        
+                        # 使用投影后的动作
+                        projected_action_2d = projected_action.squeeze(0).reshape(21, 16).cpu().numpy()
+                        
+                    except Exception as e:
+                        print(f"[硬投影错误] {layer}: {e}")
+                        # 投影出错，给予负奖励
+                        experience = {
+                            'state': np.zeros(252),
+                            'action': action_flat,
+                            'reward': -5.0,
+                            'next_state': np.zeros(252),
+                            'done': True,
+                            'layer': layer,
+                            'feasible': False
+                        }
+                        experiences.append(experience)
+                        continue
+                else:
+                     # 传统模式：直接使用原始动作
+                     if self.enable_pmdp:
+                         # 这种情况不应该发生，但为了安全起见
+                         projected_action_2d = action_flat.reshape(21, 16)
+                     else:
+                         projected_action_2d = action_2d
                 
-                # 环境交互
+                # 环境交互（只对通过硬投影的动作调用Timeloop）
                 results = self.simulator.evaluate(
-                    lambda _obs: action_2d, 
+                    lambda _obs: projected_action_2d, 
                     num_episodes=1, 
                     problem_path=problem_path
                 )
@@ -117,18 +197,45 @@ class QGPOTrainer:
                     result = results[0]
                     reward = result['total_return']
                     
-                    # 构建经验
+                    # 构建经验 - 使用投影后的动作进行价值学习
+                    if self.enable_pmdp:
+                        # PMDP模式下，使用投影后的动作进行价值学习
+                        projected_action_flat = projected_action_2d.reshape(-1)
+                    else:
+                        # 传统模式，使用原始动作
+                        projected_action_flat = action_flat
+                        
                     experience = {
                         'state': np.zeros(252),  # 简化状态
-                        'action': action_flat,   # 扁平化动作
+                        'action': projected_action_flat,   # 使用投影后的动作
                         'reward': reward,
                         'next_state': np.zeros(252),  # 简化
                         'done': True,
-                        'layer': layer
+                        'layer': layer,
+                        'feasible': True  # 通过硬投影的都是可行的
                     }
                     experiences.append(experience)
                     
-                    print(f"[收集经验] {layer}: reward={reward:.3f}")
+                    feasible_status = "(硬投影通过)" if self.enable_pmdp else ""
+                    print(f"[收集经验] {layer}: reward={reward:.3f} {feasible_status}")
+                else:
+                    # Timeloop执行失败，给予负奖励
+                    if self.enable_pmdp:
+                        action_for_failed = projected_action_2d.reshape(-1)
+                    else:
+                        action_for_failed = action_flat
+                        
+                    experience = {
+                        'state': np.zeros(252),
+                        'action': action_for_failed,
+                        'reward': -3.0,  # Timeloop失败惩罚
+                        'next_state': np.zeros(252),
+                        'done': True,
+                        'layer': layer,
+                        'feasible': False
+                    }
+                    experiences.append(experience)
+                    print(f"[收集经验] {layer}: Timeloop失败, reward=-3.0")
         
         return experiences
     
@@ -181,8 +288,21 @@ class QGPOTrainer:
             
         # 准备数据
         states = torch.tensor([exp['state'] for exp in batch], dtype=torch.float32, device=self.device)
-        good_actions = torch.tensor([exp['action'] for exp in batch if exp['reward'] > -3.0], 
-                                   dtype=torch.float32, device=self.device)
+        
+        # 优先选择可行且高奖励的动作
+        if self.enable_pmdp:
+            # PMDP模式：优先学习可行的动作
+            feasible_good_actions = [exp['action'] for exp in batch 
+                                   if exp.get('feasible', True) and exp['reward'] > -3.0]
+            if len(feasible_good_actions) == 0:
+                # 如果没有可行的好动作，降低标准
+                feasible_good_actions = [exp['action'] for exp in batch 
+                                       if exp.get('feasible', True)]
+            good_actions = torch.tensor(feasible_good_actions, dtype=torch.float32, device=self.device)
+        else:
+            # 传统模式：选择高奖励动作
+            good_actions = torch.tensor([exp['action'] for exp in batch if exp['reward'] > -3.0], 
+                                       dtype=torch.float32, device=self.device)
         
         if len(good_actions) == 0:
             return 0.0, 0.0
@@ -255,7 +375,16 @@ class QGPOTrainer:
             # 4. 评估当前策略
             if iteration % 5 == 0:
                 avg_reward = np.mean([exp['reward'] for exp in experiences[-max_layers:]])
-                print(f"平均奖励: {avg_reward:.3f}")
+                
+                # 可行性统计
+                if self.enable_pmdp:
+                    feasible_count = sum(1 for exp in experiences if exp.get('feasible', True))
+                    feasible_ratio = feasible_count / len(experiences) if experiences else 0.0
+                    feasible_avg_reward = np.mean([exp['reward'] for exp in experiences 
+                                                 if exp.get('feasible', True)]) if feasible_count > 0 else 0.0
+                    print(f"平均奖励: {avg_reward:.3f}, 可行率: {feasible_ratio:.3f}, 可行动作平均奖励: {feasible_avg_reward:.3f}")
+                else:
+                    print(f"平均奖励: {avg_reward:.3f}")
                 
                 # 保存检查点
                 ckpt_path = f"/root/GRL-tensortuing/experiment930/checkpoints/qgpo_iter_{iteration}.pth"

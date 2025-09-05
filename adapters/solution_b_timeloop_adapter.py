@@ -16,6 +16,8 @@ from runner.timeloop_runner import TimeloopRunner, CachedTimeloopRunner
 from reward.reward_fn import get_reward_function
 from utils.prime_registry import get_prime_registry
 from utils.soter_inspired_mapping import get_soter_inspired_mapper
+from models.factor_tensor_representation import FactorTensorRepresentation
+from models.feasibility_projector import FeasibilityProjector
 
 
 class SolutionBTimeloopAdapter:
@@ -27,11 +29,23 @@ class SolutionBTimeloopAdapter:
     2. 阶段2：根据index+delta生成增量式mapping配置
     """
     
-    def __init__(self, device: str = "cuda:0"):
+    def __init__(self, device: str = "cuda:0", enable_pmdp: bool = True):
         self.device = device
+        self.enable_pmdp = enable_pmdp
+        
         # 使用统一的素因子注册表
         self.prime_registry = get_prime_registry()
         self.prime_factors = self.prime_registry.get_primes()[:7]  # 取前7个
+        
+        # PMDP组件初始化
+        if self.enable_pmdp:
+            self.factor_repr = FactorTensorRepresentation(device=device)
+            self.feasibility_projector = FeasibilityProjector(device=device)
+            print(f"[PMDP] SolutionBTimeloopAdapter启用硬约束投影")
+        else:
+            self.factor_repr = None
+            self.feasibility_projector = None
+            print(f"[PMDP] SolutionBTimeloopAdapter使用传统软映射")
         
         # mapping维度配置 (基于实际的eyeriss配置)
         self.mapping_dims = {
@@ -50,7 +64,8 @@ class SolutionBTimeloopAdapter:
         action: torch.Tensor,
         arch_path: str,
         problem_path: str,
-        output_dir: str
+        output_dir: str,
+        problem_sizes: Dict[str, int] = None
     ) -> str:
         """
         阶段1：将336维动作转换为完整mapping配置
@@ -60,55 +75,194 @@ class SolutionBTimeloopAdapter:
             arch_path: 架构配置文件路径
             problem_path: 问题配置文件路径  
             output_dir: 输出目录
+            problem_sizes: 可选的问题维度大小，如果提供则直接使用
             
         Returns:
             生成的mapping.yaml文件路径
         """
-        action_np = action.detach().cpu().numpy()
+        # 获取问题维度信息
+        if problem_sizes is None:
+            # 尝试从配置文件中读取
+            try:
+                # 首先尝试YAML格式
+                with open(problem_path, 'r') as f:
+                    problem_config = yaml.safe_load(f)
+                problem_dims = problem_config['problem']['instance']
+                problem_sizes = {
+                    'N': problem_dims.get('N', 1),
+                    'K': problem_dims.get('K', 1), 
+                    'C': problem_dims.get('C', 1),
+                    'P': problem_dims.get('P', 1),
+                    'Q': problem_dims.get('Q', 1),
+                    'R': problem_dims.get('R', 1),
+                    'S': problem_dims.get('S', 1)
+                }
+            except (yaml.YAMLError, TypeError, KeyError):
+                # 如果YAML解析失败，尝试从CFG格式中提取
+                import re
+                with open(problem_path, 'r') as f:
+                    cfg_content = f.read()
+                
+                # 使用正则表达式提取维度值
+                problem_sizes = {}
+                for dim in ['N', 'K', 'C', 'P', 'Q', 'R', 'S']:
+                    match = re.search(rf'{dim}\s*=\s*(\d+)', cfg_content)
+                    if match:
+                        problem_sizes[dim] = int(match.group(1))
+                    else:
+                        problem_sizes[dim] = 1
         
-        # 分解动作向量
-        dims = self.mapping_dims
-        start_idx = 0
+        print(f"[DEBUG] Problem dimensions: {problem_sizes}")
         
-        order_action = action_np[start_idx:start_idx + dims['order']]
-        start_idx += dims['order']
-        
-        parallel_action = action_np[start_idx:start_idx + dims['parallel']]
-        start_idx += dims['parallel']
-        
-        tile_action = action_np[start_idx:start_idx + dims['tile']]
-        start_idx += dims['tile']
-        
-        sp_tile_action = action_np[start_idx:start_idx + dims['sp_tile']]
-        
-        # 从problem.yaml中读取维度信息
-        with open(problem_path, 'r') as f:
-            problem_config = yaml.safe_load(f)
-        problem_dims = problem_config['problem']['instance']
-        dimension_use = [
-            problem_dims.get('N', 1), problem_dims.get('K', 1), problem_dims.get('C', 1),
-            problem_dims.get('P', 1), problem_dims.get('Q', 1), problem_dims.get('R', 1), problem_dims.get('S', 1)
-        ]
-        
-        print(f"[DEBUG] Problem dimensions: N={dimension_use[0]}, K={dimension_use[1]}, C={dimension_use[2]}, "
-              f"P={dimension_use[3]}, Q={dimension_use[4]}, R={dimension_use[5]}, S={dimension_use[6]}")
-        
-        # 创建输出目录并基于动作生成映射配置
+        # 创建输出目录
         os.makedirs(output_dir, exist_ok=True)
         
-        # 🔥 关键修复：使用动作驱动mapping生成，而非固定维度映射
-        print(f"[DEBUG] 使用动作生成mapping: order={order_action[:5]}, parallel={parallel_action[:5]}")
-        mapping_config = self._create_mapping_config(
-            order_action, parallel_action, tile_action, sp_tile_action,
-            arch_path, problem_path
-        )
+        if self.enable_pmdp:
+            # PMDP路径：使用硬约束投影生成合法映射
+            mapping_config = self._generate_pmdp_mapping(action, problem_sizes, arch_path, problem_path)
+            print(f"[PMDP] 使用硬约束投影生成mapping")
+        else:
+            # 传统路径：使用软映射
+            action_np = action.detach().cpu().numpy()
+            
+            # 分解动作向量
+            dims = self.mapping_dims
+            start_idx = 0
+            
+            order_action = action_np[start_idx:start_idx + dims['order']]
+            start_idx += dims['order']
+            
+            parallel_action = action_np[start_idx:start_idx + dims['parallel']]
+            start_idx += dims['parallel']
+            
+            tile_action = action_np[start_idx:start_idx + dims['tile']]
+            start_idx += dims['tile']
+            
+            sp_tile_action = action_np[start_idx:start_idx + dims['sp_tile']]
+            
+            mapping_config = self._create_mapping_config(
+                order_action, parallel_action, tile_action, sp_tile_action,
+                arch_path, problem_path
+            )
+            print(f"[传统] 使用软映射生成mapping")
         
-        # 保存mapping文件
-        mapping_path = os.path.join(output_dir, "map.yaml")  # 统一文件名
+        # 保存mapping文件（YAML格式）
+        mapping_path = os.path.join(output_dir, "map.yaml")  # 使用YAML格式
+        
+        # 直接保存YAML格式的映射配置
         with open(mapping_path, 'w') as f:
             yaml.dump(mapping_config, f, default_flow_style=False)
         
         return mapping_path
+    
+    def _convert_mapping_to_cfg(self, mapping_config: Dict[str, Any]) -> str:
+        """
+        将YAML格式的映射配置转换为CFG格式
+        
+        Args:
+            mapping_config: YAML格式的映射配置
+            
+        Returns:
+            CFG格式的映射配置字符串
+        """
+        cfg_lines = ["mapping = ("]
+        
+        # 处理mapspace格式或mapping格式
+        if 'mapspace' in mapping_config:
+            mapping_list = mapping_config['mapspace'].get('constraints', [])
+        else:
+            mapping_list = mapping_config.get('mapping', [])
+        
+        for i, mapping_item in enumerate(mapping_list):
+            cfg_lines.append("  {")
+            
+            # 添加target
+            if 'target' in mapping_item:
+                # 直接使用target名称，不转换为数字索引
+                cfg_lines.append(f'    target = "{mapping_item["target"]}";')
+
+            
+            # 添加type
+            if 'type' in mapping_item:
+                cfg_lines.append(f'    type = "{mapping_item["type"]}";')
+            
+            # 添加factors
+            if 'factors' in mapping_item:
+                factors = mapping_item['factors']
+                # 转换factors格式：从 'R=1 S=1 P=1...' 到 'R1 S1 P1...'
+                factors_formatted = factors.replace('=', '').replace(' ', ' ')
+                cfg_lines.append(f'    factors = "{factors_formatted}";')
+            
+            # 添加permutation
+            if 'permutation' in mapping_item:
+                cfg_lines.append(f'    permutation = "{mapping_item["permutation"]}";')
+            
+            # 添加keep
+            if 'keep' in mapping_item:
+                keep_list = ', '.join([f'"{item}"' for item in mapping_item['keep']])
+                cfg_lines.append(f'    keep = [ {keep_list} ];')
+            
+            # 添加bypass
+            if 'bypass' in mapping_item:
+                bypass_list = ', '.join([f'"{item}"' for item in mapping_item['bypass']])
+                cfg_lines.append(f'    bypass = [ {bypass_list} ];')
+            
+            # 添加split（如果存在）
+            if 'split' in mapping_item:
+                cfg_lines.append(f'    split = {mapping_item["split"]};')
+            
+            # 结束当前映射项
+            if i < len(mapping_list) - 1:
+                cfg_lines.append("  }, ")
+            else:
+                cfg_lines.append("  }")
+        
+        cfg_lines.append(");")
+        
+        return "\n".join(cfg_lines)
+    
+    def _generate_pmdp_mapping(
+        self,
+        action: torch.Tensor,
+        problem_sizes: Dict[str, int],
+        arch_path: str,
+        problem_path: str
+    ) -> Dict[str, Any]:
+        """
+        PMDP路径：从动作生成硬约束满足的mapping配置
+        
+        Args:
+            action: (336,) 动作向量
+            problem_sizes: 问题维度大小
+            arch_path: 架构配置文件路径
+            problem_path: 问题配置文件路径
+            
+        Returns:
+            mapping配置字典
+        """
+        # 1. 硬投影确保约束满足
+        projected_action, projection_info = self.feasibility_projector(
+            action, problem_sizes, projection_mode="hard"
+        )
+        
+        print(f"[PMDP] 投影信息: {projection_info}")
+        
+        # 2. 转换为因子张量
+        factor_tensor = self.factor_repr.action_to_factor_tensor(projected_action, problem_sizes)
+        
+        # 3. 离散化为整数素因子计数
+        prime_counts = self.factor_repr.discretize_to_prime_counts(factor_tensor, problem_sizes)
+        
+        # 4. 验证约束满足
+        validation_results = self.factor_repr.validate_factor_allocation(prime_counts, problem_sizes)
+        print(f"[PMDP] 约束验证: {validation_results}")
+        
+        # 5. 构建Timeloop映射配置
+        print(f"[DEBUG] 即将调用build_mapping_from_exponents")
+        mapping_config = self.factor_repr.build_mapping_from_exponents(prime_counts, problem_sizes)
+        print(f"[DEBUG] build_mapping_from_exponents返回: {type(mapping_config)}")
+        
+        return mapping_config
     
     def _generate_valid_mapping_for_dimensions(self, dimension_use: list) -> dict:
         """基于实际维度动态生成有效mapping，确保因子乘积精确匹配"""
@@ -1107,9 +1261,9 @@ if __name__ == "__main__":
     try:
         mapping_path = adapter.convert_phase1_action_to_mapping(
             test_action,
-            arch_path="/tmp/test_arch.yaml",
-            problem_path="/tmp/test_problem.yaml", 
-            output_dir="/tmp/test_output"
+            arch_path="/root/GRL-tensortuing/experiment930/test_arch.yaml",
+            problem_path="/root/GRL-tensortuing/experiment930/test_problem.yaml", 
+            output_dir="/root/GRL-tensortuing/experiment930/test_output"
         )
         print(f"✅ 阶段1转换成功: {mapping_path}")
     except Exception as e:
@@ -1119,13 +1273,13 @@ if __name__ == "__main__":
     try:
         # 创建一个虚拟的基础mapping文件
         base_config = {'mapping': [{'target': 'test', 'factors': {'P2': 2, 'P3': 3}}]}
-        base_path = "/tmp/base_mapping.yaml"
+        base_path = "/root/GRL-tensortuing/experiment930/base_mapping.yaml"
         with open(base_path, 'w') as f:
             yaml.dump(base_config, f)
         
         modified_path = adapter.convert_phase2_action_to_mapping(
             index=42, delta=0.1, base_mapping_path=base_path,
-            output_dir="/tmp/test_output"
+            output_dir="/root/GRL-tensortuing/experiment930/test_output"
         )
         print(f"✅ 阶段2转换成功: {modified_path}")
     except Exception as e:
@@ -1134,7 +1288,7 @@ if __name__ == "__main__":
     print("测试完整环境...")
     try:
         env = SolutionBEnvironment(policy, adapter)
-        state = env.reset("/tmp/test_arch.yaml", "/tmp/test_problem.yaml")
+        state = env.reset("/root/GRL-tensortuing/experiment930/test_arch.yaml", "/root/GRL-tensortuing/experiment930/test_problem.yaml")
         
         # 阶段1
         next_state, reward1, done1, info1 = env.step(state)

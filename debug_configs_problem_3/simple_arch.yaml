@@ -1,0 +1,53 @@
+architecture:
+  version: 0.4
+  subtree:
+  - name: System
+    local:
+    - name: DRAM
+      class: DRAM
+      attributes:
+        type: LPDDR4
+        width: 128
+        block-size: 8
+        word-bits: 16
+        technology: 45nm
+    subtree:
+    - name: Chip
+      local:
+      - name: GlobalBuffer
+        class: smartbuffer_SRAM
+        attributes:
+          memory_depth: 65536
+          memory_width: 128
+          n_banks: 32
+          block-size: 8
+          word-bits: 16
+          technology: 45nm
+      subtree:
+      - name: PE
+        local:
+        - name: PsumRegFile
+          class: regfile
+          attributes:
+            entries: 1
+            instances: 1
+            block-size: 1
+            word-bits: 16
+        - name: WeightRegFile
+          class: regfile
+          attributes:
+            entries: 224
+            instances: 1
+            block-size: 1
+            word-bits: 16
+        - name: InputRegFile
+          class: regfile
+          attributes:
+            entries: 12
+            instances: 1
+            block-size: 1
+            word-bits: 16
+        - name: MAC
+          class: intmac
+          attributes:
+            word-bits: 16

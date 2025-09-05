@@ -1,0 +1,55 @@
+architecture:
+  subtree:
+  - attributes:
+      technology: 45nm
+    local:
+    - attributes:
+        block-size: 8
+        type: LPDDR4
+        width: 64
+        word-bits: 16
+      class: DRAM
+      name: DRAM
+    name: System
+    subtree:
+    - attributes:
+        technology: 45nm
+      local:
+      - attributes:
+          block-size: 8
+          memory_depth: 65536
+          memory_width: 64
+          n_banks: 32
+          word-bits: 16
+        class: smartbuffer_SRAM
+        name: GlobalBuffer
+      name: Eyeriss
+      subtree:
+      - local:
+        - attributes:
+            block-size: 1
+            entries: 1
+            instances: 1
+            word-bits: 16
+          class: regfile
+          name: PsumRegFile
+        - attributes:
+            block-size: 1
+            entries: 224
+            instances: 1
+            word-bits: 16
+          class: regfile
+          name: WeightRegFile
+        - attributes:
+            block-size: 1
+            entries: 12
+            instances: 1
+            word-bits: 16
+          class: regfile
+          name: InputRegFile
+        - attributes:
+            word-bits: 16
+          class: intmac
+          name: MAC
+        name: PE[0..167]
+  version: 0.3

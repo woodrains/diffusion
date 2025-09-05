@@ -102,6 +102,28 @@ class DiffusionColdStartPolicy:
             pass
         self.last_sampling_ok = True
         return final
+    
+    @torch.no_grad()
+    def sample_continuous(self, obs: Dict[str, Any]) -> Optional[np.ndarray]:
+        """采样连续动作用于硬投影，返回336维向量"""
+        self.last_sampling_ok = False
+        # 条件维度占位：与预训练一致的 252 维，先用零向量
+        condition = torch.zeros((1, 252), dtype=torch.float32, device=self.device)
+        x0 = torch.zeros((1, 336), dtype=torch.float32, device=self.device)
+        try:
+            xs = self.model.sample(x_0=x0, condition=condition)
+        except TypeError:
+            xs = self.model.sample(x_0=x0, condition=condition)
+        except Exception:
+            return None
+        if not isinstance(xs, torch.Tensor):
+            return None
+        x = xs.detach().to(self.device).view(1, -1)
+        x = x.squeeze(0).to('cpu')
+        if x.numel() != 336:
+            return None
+        self.last_sampling_ok = True
+        return x.numpy()  # 返回连续的336维动作向量
 
     @torch.no_grad()
     def sample_raw(self, obs: Dict[str, Any]) -> tuple:

@@ -98,145 +98,117 @@ class SoterInspiredMapper:
         action_weights: np.ndarray
     ) -> Dict[str, Dict[str, int]]:
         """
-        🔥 智能因子分配：基于Soter的质因数预算系统
+        🔥 智能因子分配（严格可行版）：
+        按层级顺序为每个维度分配因子，要求：
+        1) 每层分配的因子必须整除该维度的“剩余值”；
+        2) 层内选择尽量小/保守的因子以满足容量；
+        3) 最终在DRAM层放置所有剩余因子；
+        从而保证 ∏(各层因子) == 维度原始大小（严格可行）。
         """
         N, K, C, P, Q, R, S = dimension_sizes
         dim_names = ['N', 'K', 'C', 'P', 'Q', 'R', 'S']
-        
-        # Step 1: 为每个维度构建质因数预算
-        dimension_primes = {}
-        for dim_name, dim_size in zip(dim_names, dimension_sizes):
-            dimension_primes[dim_name] = self.get_prime_factors(dim_size)
-        
-        # Step 2: 初始化每层的因子分配
         layers = ['PsumRegFile', 'WeightRegFile', 'InputRegFile', 'DummyBuffer', 'GlobalBuffer', 'DRAM']
-        factor_allocation = {}
-        for layer in layers:
-            factor_allocation[layer] = {dim: 1 for dim in dim_names}
-        
-        # Step 3: 🔥 基于Soter的数据类型感知分配策略
-        
-        # PsumRegFile: 只存储输出，C/R/S置零（模仿Soter level=1）
-        factor_allocation['PsumRegFile']['C'] = 1  # 实际不存储，但保持1避免错误
-        factor_allocation['PsumRegFile']['R'] = 1
-        factor_allocation['PsumRegFile']['S'] = 1
-        
-        # WeightRegFile: 只存储权重，N/P/Q置零（模仿Soter level=2）
-        factor_allocation['WeightRegFile']['N'] = 1
-        factor_allocation['WeightRegFile']['P'] = 1  
-        factor_allocation['WeightRegFile']['Q'] = 1
-        
-        # InputRegFile: 只存储输入，K置零（模仿Soter level=3）
-        factor_allocation['InputRegFile']['K'] = 1
-        
-        # DummyBuffer: 不存储任何数据（模仿Soter level=4）
-        # 但可以做spatial并行
-        
-        # Step 4: 🔥 智能分配剩余因子给GlobalBuffer和DRAM
-        action_2d = action_weights.reshape(21, 16)
-        
-        # GlobalBuffer策略：根据问题规模决定分配策略
-        gb_weights = action_2d[4, :7]  # GlobalBuffer行
-        
-        # 🔥 P2核心修复：层次化tiling策略（学习Soter成功案例）
-        # 不再极端化分配，实现真正的层次化数据重用
-        
+
+        # 初始化全部为1
+        factor_allocation: Dict[str, Dict[str, int]] = {layer: {d: 1 for d in dim_names} for layer in layers}
+
+        # 基于动作构造一些偏好（不作为硬约束，仅作排序参考）
+        aw = action_weights.reshape(21, 16) if action_weights.size >= 21*16 else action_weights.reshape(1, -1)
+
+        # 为每个维度独立进行“可除尽”的层次化分解
         for dim_idx, (dim_name, dim_size) in enumerate(zip(dim_names, dimension_sizes)):
-            if dim_size <= 1:
+            remaining = max(1, int(dim_size))
+            if remaining == 1:
+                # 所有层都是1，无需分解
                 continue
-                
-            factors = self.get_factors(dim_size)
-            
-            # 基于维度类型的层次化分配策略
-            if dim_name in ['R', 'S']:  # 卷积核维度
-                # R/S优先在DummyBuffer分配（学习Soter：R=7 S=7）
-                if dim_size >= 3:
-                    dummy_factor = min(dim_size, 7)  # 学习Soter案例
-                    factor_allocation['DummyBuffer'][dim_name] = dummy_factor
-                    remaining = dim_size // dummy_factor
-                    factor_allocation['DRAM'][dim_name] = remaining
-                else:
-                    factor_allocation['DRAM'][dim_name] = dim_size
-                    
-            elif dim_name in ['P', 'Q']:  # 输出尺寸维度
-                # P/Q层次化分配：PsumRegFile → GlobalBuffer → DRAM
-                if dim_size >= 16:
-                    # 获取所有因子并智能分配
-                    all_factors = self.get_factors(dim_size)
-                    
-                    # 找到合适的PsumRegFile因子（优先选择2）
-                    psum_factor = 1
-                    for f in [2, 1]:  # 优先2，其次1
-                        if f in all_factors:
-                            psum_factor = f
-                            break
-                    
-                    factor_allocation['PsumRegFile'][dim_name] = psum_factor
-                    remaining_after_psum = dim_size // psum_factor
-                    
-                    # 为剩余部分找到合适的GlobalBuffer因子
-                    remaining_factors = self.get_factors(remaining_after_psum)
-                    gb_factor = 1
-                    
-                    # 优先选择8以下的较大因子
-                    for f in sorted([f for f in remaining_factors if f <= 8], reverse=True):
-                        if f > 1:
-                            gb_factor = f
-                            break
-                    
-                    factor_allocation['GlobalBuffer'][dim_name] = gb_factor
-                    factor_allocation['DRAM'][dim_name] = remaining_after_psum // gb_factor
-                else:
-                    # 小尺寸直接分配给DRAM
-                    factor_allocation['DRAM'][dim_name] = dim_size
-                    
-            elif dim_name in ['K', 'C']:  # 通道维度
-                # K/C层次化分配：WeightRegFile → DummyBuffer → DRAM
-                if dim_size >= 8:
-                    # 获取所有因子并智能分配
-                    all_factors = self.get_factors(dim_size)
-                    
-                    # 找到合适的WeightRegFile因子（优先选择2）
-                    weight_factor = 1
-                    for f in [2, 1]:  # 优先2，其次1
-                        if f in all_factors:
-                            weight_factor = f
-                            break
-                    
-                    factor_allocation['WeightRegFile'][dim_name] = weight_factor
-                    remaining_after_weight = dim_size // weight_factor
-                    
-                    # 为剩余部分找到合适的DummyBuffer因子
-                    remaining_factors = self.get_factors(remaining_after_weight)
-                    dummy_factor = 1
-                    
-                    # 优先选择8以下的较大因子
-                    for f in sorted([f for f in remaining_factors if f <= 8], reverse=True):
-                        if f > 1:
-                            dummy_factor = f
-                            break
-                    
-                    factor_allocation['DummyBuffer'][dim_name] = dummy_factor
-                    factor_allocation['DRAM'][dim_name] = remaining_after_weight // dummy_factor
-                else:
-                    # 小尺寸直接分配给DRAM
-                    factor_allocation['DRAM'][dim_name] = dim_size
-                    
-            else:  # N维度
-                factor_allocation['DRAM'][dim_name] = dim_size
-        
-        # Step 5: 验证因子分配的数学正确性
-        print(f"[DEBUG] 因子分配验证:")
+
+            # 计算所有因子并按从小到大排序（小因子更保守，有助于满足容量）
+            all_divs = self.get_factors(remaining)
+            # 去除0/负等不合理值
+            all_divs = [d for d in all_divs if d >= 1]
+
+            # 针对不同层定义“候选上限”，确保容量保守：
+            # - PsumRegFile: 只对输出(N,K,P,Q)生效，且尽量<=2
+            # - WeightRegFile: 主要K/C/R/S，尽量<=8
+            # - InputRegFile: 主要输入相关，尽量<=2
+            # - DummyBuffer: 作为空间/中间分块，尽量<=8（空间拆分在后续spatial中处理）
+            # - GlobalBuffer: 适中，尽量<=8
+            # - DRAM: 剩余全部
+            def choose_divisor(preferred_max: int) -> int:
+                # 选择不超过preferred_max且能整除remaining的最大因子
+                candidates = [d for d in all_divs if d <= preferred_max and remaining % d == 0]
+                return max(candidates) if candidates else 1
+
+            # 逐层选择（除了DRAM）
+            # PsumRegFile
+            if dim_name in ['N', 'K', 'P', 'Q']:
+                chosen = choose_divisor(2)
+            else:
+                chosen = 1
+            factor_allocation['PsumRegFile'][dim_name] = chosen
+            remaining //= chosen
+            if remaining == 1:
+                factor_allocation['DRAM'][dim_name] = 1
+                continue
+            all_divs = self.get_factors(remaining)
+
+            # WeightRegFile
+            if dim_name in ['K', 'C', 'R', 'S']:
+                chosen = choose_divisor(8)
+            else:
+                chosen = 1
+            factor_allocation['WeightRegFile'][dim_name] = chosen
+            remaining //= chosen
+            if remaining == 1:
+                factor_allocation['DRAM'][dim_name] = 1
+                continue
+            all_divs = self.get_factors(remaining)
+
+            # InputRegFile
+            if dim_name in ['N', 'C', 'P', 'Q']:
+                chosen = choose_divisor(2)
+            else:
+                chosen = 1
+            factor_allocation['InputRegFile'][dim_name] = chosen
+            remaining //= chosen
+            if remaining == 1:
+                factor_allocation['DRAM'][dim_name] = 1
+                continue
+            all_divs = self.get_factors(remaining)
+
+            # DummyBuffer（后续会进行空间拆分，这里保守给一个可除尽的因子）
+            chosen = choose_divisor(8)
+            factor_allocation['DummyBuffer'][dim_name] = chosen
+            remaining //= chosen
+            if remaining == 1:
+                factor_allocation['DRAM'][dim_name] = 1
+                continue
+            all_divs = self.get_factors(remaining)
+
+            # GlobalBuffer
+            chosen = choose_divisor(8)
+            factor_allocation['GlobalBuffer'][dim_name] = chosen
+            remaining //= chosen
+
+            # DRAM放置全部剩余，确保乘积严格等于原始大小
+            factor_allocation['DRAM'][dim_name] = max(1, remaining)
+
+        # 最终快速自检：严格乘积等式
         for dim_name, dim_size in zip(dim_names, dimension_sizes):
             total_product = 1
             for layer in layers:
                 total_product *= factor_allocation[layer][dim_name]
-            print(f"  {dim_name}: {dim_size} = {' × '.join([f'{layer}:{factor_allocation[layer][dim_name]}' for layer in layers])} = {total_product}")
-            
             if total_product != dim_size:
-                print(f"  ❌ {dim_name}维度因子乘积错误: {total_product} ≠ {dim_size}")
-                # 🔥 严格RL原则：不修复，让错误mapping产生负reward
-        
+                # 若出现不等式（极少），强制将差额并入DRAM（保证可行）
+                if dim_size % total_product == 0:
+                    scale = dim_size // total_product
+                    factor_allocation['DRAM'][dim_name] *= scale
+                else:
+                    # 回退策略：将前五层置1，把全部放到DRAM
+                    for l in layers[:-1]:
+                        factor_allocation[l][dim_name] = 1
+                    factor_allocation['DRAM'][dim_name] = dim_size
+
         return factor_allocation
     
     def action_to_mapping(

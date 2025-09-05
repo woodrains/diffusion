@@ -53,9 +53,14 @@ class EnhancedQGPOTrainer:
         self.cql_weight = cql_weight
         self.bc_schedule = bc_schedule
         self.training_step = 0
+        self.feasibility_loss_weight = 2.0  # PMDP可行性损失权重
         
-        # 网络组件
-        self.policy = ConditionalDiffusionPolicy(device=device)
+        # 网络组件（启用PMDP）
+        self.policy = ConditionalDiffusionPolicy(
+            device=device,
+            enable_pmdp=True,  # 启用PMDP
+            projection_temperature=0.1
+        )
         
         # Q网络：评估状态-动作对
         self.q_network = self._build_q_network()
@@ -110,7 +115,8 @@ class EnhancedQGPOTrainer:
     def collect_experience(self, 
                           arch_path: str, 
                           problem_path: str,
-                          num_episodes: int = 10) -> Dict[str, float]:
+                          num_episodes: int = 10,
+                          problem_sizes: Optional[Dict[str, int]] = None) -> Dict[str, float]:
         """收集经验数据"""
         episode_rewards = []
         constraint_accuracies = []
@@ -119,13 +125,14 @@ class EnhancedQGPOTrainer:
             # 重置环境
             state = self.env.reset(arch_path, problem_path)
             
-            # 策略输出
+            # 策略输出（传入问题大小用于PMDP投影）
             self.policy.eval()
             with torch.no_grad():
                 policy_output = self.policy(
                     state.unsqueeze(0), 
                     training=False,
-                    cfg_guidance=random.random() < 0.5  # 随机使用CFG
+                    cfg_guidance=random.random() < 0.5,  # 随机使用CFG
+                    problem_sizes=problem_sizes  # PMDP投影需要
                 )
                 action = policy_output['action'].squeeze(0)
                 constraint_mask = policy_output['constraint_mask'].squeeze(0)
@@ -144,7 +151,8 @@ class EnhancedQGPOTrainer:
                 'next_state': next_state.cpu(),
                 'done': done,
                 'constraint_mask': constraint_mask.cpu(),
-                'is_valid': info.get('is_valid', False)
+                'is_valid': info.get('is_valid', False),
+                'problem_sizes': problem_sizes  # 存储问题大小用于训练
             }
             self.replay_buffer.append(experience)
             
@@ -304,16 +312,26 @@ class EnhancedQGPOTrainer:
             return 0.5  # 固定权重
     
     def _update_policy_network(self, batch: Dict[str, torch.Tensor]) -> Dict[str, torch.Tensor]:
-        """更新策略网络（扩散+约束损失）"""
+        """更新策略网络（扩散+约束+PMDP可行性损失）"""
         state = batch['state']
         constraint_mask = batch['constraint_mask']
         is_valid = batch['is_valid']
         
+        # 获取问题大小（从batch中的第一个样本）
+        problem_sizes = None
+        if hasattr(self, 'current_problem_sizes'):
+            problem_sizes = self.current_problem_sizes
+        
         # CFG训练：随机选择是否使用条件
         use_cfg = random.random() < self.cfg_prob
         
-        # 策略前向传播
-        policy_output = self.policy(state, training=True, cfg_guidance=use_cfg)
+        # 策略前向传播（传入问题大小用于PMDP）
+        policy_output = self.policy(
+            state, 
+            training=True, 
+            cfg_guidance=use_cfg,
+            problem_sizes=problem_sizes
+        )
         predicted_noise = policy_output['action']
         predicted_constraint_mask = policy_output['constraint_mask']
         
@@ -324,7 +342,14 @@ class EnhancedQGPOTrainer:
         constraint_target = is_valid.float().unsqueeze(-1).expand(-1, self.policy.action_dim)
         constraint_loss = self.constraint_loss_fn(predicted_constraint_mask, constraint_target)
         
-        # 3. Q值引导损失（QGPO核心）
+        # 3. PMDP可行性损失：鼓励网络内化硬件约束
+        feasibility_loss = torch.tensor(0.0, device=self.device)
+        if problem_sizes is not None and self.policy.enable_pmdp:
+            feasibility_loss = self.policy.compute_feasibility_loss(
+                predicted_noise, problem_sizes, self.feasibility_loss_weight
+            )
+        
+        # 4. Q值引导损失（QGPO核心）
         with torch.no_grad():
             q_input = torch.cat([state, predicted_noise], dim=-1)
             q_values = self.q_network(q_input).squeeze(-1)
@@ -336,8 +361,13 @@ class EnhancedQGPOTrainer:
         bc_weight = self._get_bc_weight()
         q_weight = 1.0 - bc_weight
         
-        # 总损失
-        total_loss = q_weight * policy_loss + bc_weight * denoising_loss + self.constraint_loss_weight * constraint_loss
+        # 总损失（集成PMDP可行性损失）
+        total_loss = (
+            q_weight * policy_loss + 
+            bc_weight * denoising_loss + 
+            self.constraint_loss_weight * constraint_loss +
+            feasibility_loss  # PMDP可行性损失
+        )
         
         # 更新
         self.policy_optimizer.zero_grad()
@@ -349,7 +379,8 @@ class EnhancedQGPOTrainer:
             'total': total_loss,
             'policy': policy_loss,
             'denoising': denoising_loss,
-            'constraint': constraint_loss
+            'constraint': constraint_loss,
+            'feasibility': feasibility_loss  # 新增可行性损失记录
         }
     
     def train(self, 
@@ -357,18 +388,31 @@ class EnhancedQGPOTrainer:
              problem_path: str, 
              num_iterations: int = 1000,
              collect_freq: int = 10,
-             log_freq: int = 50):
+             log_freq: int = 50,
+             problem_sizes: Optional[Dict[str, int]] = None):
         """执行训练循环"""
         
         print(f"开始增强QGPO训练 - 设备: {self.device}")
         print(f"arch: {arch_path}")
         print(f"problem: {problem_path}")
         
+        # 存储问题大小用于训练
+        if problem_sizes is not None:
+            self.current_problem_sizes = problem_sizes
+            print(f"PMDP问题大小: {problem_sizes}")
+        else:
+            # 默认问题大小（可根据实际情况调整）
+            self.current_problem_sizes = {'N': 1, 'K': 64, 'C': 32, 'P': 56, 'Q': 56, 'R': 3, 'S': 3}
+            print(f"使用默认PMDP问题大小: {self.current_problem_sizes}")
+        
         for iteration in range(num_iterations):
             
             # 定期收集新经验
             if iteration % collect_freq == 0:
-                collect_stats = self.collect_experience(arch_path, problem_path, num_episodes=5)
+                collect_stats = self.collect_experience(
+                    arch_path, problem_path, num_episodes=5, 
+                    problem_sizes=self.current_problem_sizes
+                )
                 print(f"[迭代 {iteration}] 收集经验: "
                       f"平均奖励={collect_stats['avg_reward']:.2f}, "
                       f"约束准确性={collect_stats['constraint_accuracy']:.3f}")
@@ -378,17 +422,19 @@ class EnhancedQGPOTrainer:
             self.training_step += 1
             
             if 'skipped' not in train_stats and iteration % log_freq == 0:
+                feasibility_info = f", 可行性损失={train_stats.get('feasibility_loss', 0.0):.4f}" if 'feasibility_loss' in train_stats else ""
                 print(f"[迭代 {iteration}] 训练统计: "
                       f"Q损失={train_stats['q_loss']:.4f}, "
                       f"策略损失={train_stats['policy_loss']:.4f}, "
                       f"去噪损失={train_stats['denoising_loss']:.4f}, "
-                      f"约束损失={train_stats['constraint_loss']:.4f}")
+                      f"约束损失={train_stats['constraint_loss']:.4f}"
+                      f"{feasibility_info}")
         
         print("✅ 增强QGPO训练完成")
         
         return self.training_stats
     
-    def evaluate(self, arch_path: str, problem_path: str, num_eval_episodes: int = 20) -> Dict[str, float]:
+    def evaluate(self, arch_path: str, problem_path: str, num_eval_episodes: int = 20, problem_sizes: Optional[Dict[str, int]] = None) -> Dict[str, float]:
         """评估策略性能"""
         self.policy.eval()
         
@@ -399,11 +445,13 @@ class EnhancedQGPOTrainer:
             state = self.env.reset(arch_path, problem_path)
             
             with torch.no_grad():
-                # 使用CFG进行高质量生成
+                # 使用CFG进行高质量生成（传入问题大小用于PMDP投影）
+                eval_problem_sizes = problem_sizes or getattr(self, 'current_problem_sizes', None)
                 policy_output = self.policy(
                     state.unsqueeze(0),
                     training=False, 
-                    cfg_guidance=True
+                    cfg_guidance=True,
+                    problem_sizes=eval_problem_sizes
                 )
                 action = policy_output['action'].squeeze(0)
             

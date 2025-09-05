@@ -552,7 +552,6 @@ def _evaluate_with_real_soter(problem_config: Dict[str, int]) -> Dict[str, float
                 # 计算奖励（与训练中的奖励函数保持一致）
                 reward = -edp / 1e6  # 简化的奖励计算
                 
-                print(f"Debug: Successful evaluation - Util={utilization:.3f}, Energy={energy:.1f}, EDP={edp:.1f}, Reward={reward:.3f}")
                 return {
                     'utilization': utilization,
                     'energy': energy,
@@ -560,23 +559,13 @@ def _evaluate_with_real_soter(problem_config: Dict[str, int]) -> Dict[str, float
                     'reward': reward
                 }
             else:
-                # 评估失败 - 尝试简化的Soter评估
-                print(f"Debug: Standard evaluation failed, trying simplified approach...")
-                
-                # 简化的性能估算（基于维度大小）
-                total_ops = N * K * C * P * Q * R * S
-                estimated_cycles = max(1000, total_ops // 1000)  # 简化估算
-                estimated_energy = estimated_cycles * 0.1  # 简化能耗模型
-                estimated_edp = estimated_cycles * estimated_energy
-                estimated_util = min(1.0, 10000.0 / estimated_cycles)
-                estimated_reward = max(-100.0, -estimated_edp / 1e6)
-                
-                print(f"Debug: Simplified evaluation - Util={estimated_util:.3f}, Energy={estimated_energy:.1f}, EDP={estimated_edp:.1f}, Reward={estimated_reward:.3f}")
+                # 评估失败
+                print(f"Debug: Evaluation failed with fitness: {fitness}")
                 return {
-                    'utilization': estimated_util,
-                    'energy': estimated_energy,
-                    'edp': estimated_edp,
-                    'reward': estimated_reward
+                    'utilization': 0.0,
+                    'energy': 10000.0,
+                    'edp': 100000.0,
+                    'reward': -1000.0
                 }
                 
     except Exception as e:

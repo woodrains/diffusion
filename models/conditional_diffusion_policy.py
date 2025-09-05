@@ -13,6 +13,11 @@ import torch.nn.functional as F
 import numpy as np
 from typing import Dict, Any, Optional, Tuple
 import math
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from .factor_tensor_representation import FactorTensorRepresentation
+from .feasibility_projector import FeasibilityProjector
 
 
 class ConditionalDiffusionPolicy(nn.Module):
@@ -26,7 +31,9 @@ class ConditionalDiffusionPolicy(nn.Module):
                  num_diffusion_steps: int = 50,
                  cfg_scale: float = 1.5,
                  constraint_temperature: float = 0.1,
-                 device: str = "cuda:0"):
+                 device: str = "cuda:0",
+                 enable_pmdp: bool = True,
+                 projection_temperature: float = 0.1):
         super().__init__()
         
         self.state_dim = state_dim
@@ -37,6 +44,17 @@ class ConditionalDiffusionPolicy(nn.Module):
         self.cfg_scale = cfg_scale
         self.constraint_temperature = constraint_temperature
         self.device = device
+        self.enable_pmdp = enable_pmdp
+        
+        # PMDP组件初始化
+        if self.enable_pmdp:
+            self.factor_repr = FactorTensorRepresentation(device=device)
+            self.feasibility_projector = FeasibilityProjector(device=device)
+            print(f"[PMDP] 启用逐步约束投影的全局扩散策略")
+        else:
+            self.factor_repr = None
+            self.feasibility_projector = None
+            print(f"[PMDP] 禁用，使用原始扩散策略")
         
         # 时间嵌入：Sinusoidal位置编码
         self.time_embed = self._build_time_embedding(time_embed_dim)
@@ -111,7 +129,8 @@ class ConditionalDiffusionPolicy(nn.Module):
                state: torch.Tensor,
                training: bool = True,
                cfg_guidance: bool = True,
-               phase: int = 1) -> Dict[str, torch.Tensor]:
+               phase: int = 1,
+               problem_sizes: Optional[Dict[str, int]] = None) -> Dict[str, torch.Tensor]:
         """
         前向传播：条件化扩散生成
         
@@ -138,7 +157,7 @@ class ConditionalDiffusionPolicy(nn.Module):
             action = self._training_forward(condition_features, constraint_mask)
         else:
             # 推理时：多步采样生成
-            action = self._sampling_forward(condition_features, constraint_mask, cfg_guidance)
+            action = self._sampling_forward(condition_features, constraint_mask, cfg_guidance, problem_sizes)
         
         return {
             'action': action,
@@ -178,14 +197,14 @@ class ConditionalDiffusionPolicy(nn.Module):
         
         return predicted_noise
     
-    def _sampling_forward(self, condition: torch.Tensor, constraint_mask: torch.Tensor, cfg_guidance: bool) -> torch.Tensor:
-        """采样前向传播：多步去噪生成"""
+    def _sampling_forward(self, condition: torch.Tensor, constraint_mask: torch.Tensor, cfg_guidance: bool, problem_sizes: Optional[Dict[str, int]] = None) -> torch.Tensor:
+        """采样前向传播：多步去噪生成，集成PMDP可行性投影"""
         B = condition.shape[0]
         
         # 从纯噪声开始
         x_t = torch.randn(B, self.action_dim, device=self.device)
         
-        # DDPM采样循环
+        # DDMP采样循环
         for i in reversed(range(self.num_diffusion_steps)):
             t = torch.full((B,), i, device=self.device, dtype=torch.long)
             
@@ -221,6 +240,18 @@ class ConditionalDiffusionPolicy(nn.Module):
             # 计算x_{t-1}
             pred_x0 = (x_t - torch.sqrt(1 - alpha_cumprod_t) * eps) / torch.sqrt(alpha_cumprod_t)
             
+            # PMDP: 可行性投影（强制硬投影确保约束满足）
+            if self.enable_pmdp and problem_sizes is not None:
+                # 对每个样本进行投影
+                projected_pred_x0 = []
+                for j in range(B):
+                    # 强制硬投影：确保100%约束满足率
+                    projected_sample, _ = self.feasibility_projector(
+                        pred_x0[j], problem_sizes, projection_mode="hard"
+                    )
+                    projected_pred_x0.append(projected_sample)
+                pred_x0 = torch.stack(projected_pred_x0, dim=0)
+            
             # 约束pred_x0到可行域
             pred_x0 = pred_x0 * constraint_mask
             
@@ -230,10 +261,59 @@ class ConditionalDiffusionPolicy(nn.Module):
                 sigma_t = torch.sqrt((1 - alpha_cumprod_prev) / (1 - alpha_cumprod_t) * self.betas[i])
                 
                 x_t = torch.sqrt(alpha_cumprod_prev) * pred_x0 + torch.sqrt(1 - alpha_cumprod_prev - sigma_t**2) * eps + sigma_t * noise
+                
+                # PMDP: 对中间状态也进行硬投影（确保约束满足）
+                if self.enable_pmdp and problem_sizes is not None and i % 5 == 0:  # 每5步投影一次，更频繁
+                    projected_x_t = []
+                    for j in range(B):
+                        projected_sample, _ = self.feasibility_projector(
+                            x_t[j], problem_sizes, projection_mode="hard"
+                        )
+                        projected_x_t.append(projected_sample)
+                    x_t = torch.stack(projected_x_t, dim=0)
             else:
+                # 最后一步：强制硬投影，确保输出合法
+                if self.enable_pmdp and problem_sizes is not None:
+                    projected_pred_x0 = []
+                    for j in range(B):
+                        projected_sample, _ = self.feasibility_projector(
+                            pred_x0[j], problem_sizes, projection_mode="hard"
+                        )
+                        projected_pred_x0.append(projected_sample)
+                    pred_x0 = torch.stack(projected_pred_x0, dim=0)
+                
                 x_t = pred_x0
         
         return x_t
+    
+    def compute_feasibility_loss(self, 
+                                 action: torch.Tensor, 
+                                 problem_sizes: Dict[str, int],
+                                 loss_weight: float = 1.0) -> torch.Tensor:
+        """
+        计算可行性损失L_feas，基于整数指数约束违反度
+        
+        Args:
+            action: (batch_size, action_dim) 生成的动作
+            problem_sizes: 问题维度大小
+            loss_weight: 损失权重
+            
+        Returns:
+            feasibility_loss: 标量损失
+        """
+        if not self.enable_pmdp:
+            return torch.tensor(0.0, device=self.device)
+        
+        batch_size = action.shape[0]
+        total_loss = 0.0
+        
+        for i in range(batch_size):
+            # 使用FeasibilityProjector计算损失
+            loss = self.feasibility_projector.compute_feasibility_loss(action[i], problem_sizes)
+            total_loss += loss.item()
+        
+        feasibility_loss = torch.tensor(total_loss / batch_size * loss_weight, device=self.device, requires_grad=True)
+        return feasibility_loss
     
     def compute_denoising_loss(self, predicted_noise: torch.Tensor) -> torch.Tensor:
         """计算去噪损失"""

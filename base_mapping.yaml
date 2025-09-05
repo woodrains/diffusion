@@ -1,0 +1,5 @@
+mapping:
+- factors:
+    P2: 2
+    P3: 3
+  target: test
